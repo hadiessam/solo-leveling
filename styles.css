@@ -1734,8 +1734,8 @@ body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:1
    SOLO LEVELING PERSONAL LIFE OS STYLES
    ===================================================================== */
 
-/* 1. SAUDI MISSION HERO CARD */
-.saudi-hero-card {
+/* 1. CAREER ROADMAP HERO CARD */
+.career-hero-card {
   background: linear-gradient(135deg, rgba(8, 20, 48, 0.95) 0%, rgba(18, 10, 42, 0.95) 100%);
   border: 1.5px solid rgba(0, 240, 255, 0.4);
   border-radius: 8px;
@@ -1746,7 +1746,7 @@ body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:1
   overflow: hidden;
 }
 
-.saudi-hero-card::before {
+.career-hero-card::before {
   content: '';
   position: absolute;
   top: 0;

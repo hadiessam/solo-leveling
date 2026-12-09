@@ -37,12 +37,12 @@
 
       // 1. Check if daily rollover or midnight reflection needed (22:00 - 05:00)
       if (hour >= 22 || hour < 5) {
-        if (window.FinanceSystem && S.expenses && (!S.expenses.history || S.expenses.history.length === 0)) {
+        if (window.FinanceSystem && !S.expenses?.[SystemClock.dayKey()]?.length) {
           return {
             title: 'Daily Expense Audit & Night Log',
             category: 'Finance & Recovery',
             icon: '💰',
-            reason: 'Cairo night wind-down: audit today’s spending to safeguard your runway before sleep.',
+            reason: 'Cairo night wind-down: review spending and protect your financial runway before sleep.',
             actionLabel: 'Audit Expenses',
             actionFn: "window.goTab('expenses')"
           };
@@ -57,38 +57,45 @@
         };
       }
 
-      // 2. High Energy & Morning (06:00 - 13:00): Core Deep Work
-      // Prioritize Bassem Raid Boss or Saudi Relocation CV/Portfolio
+      // 2. Income-generating daily missions always outrank passive learning.
+      if (window.getDailyPriorities) {
+        const priorities = window.getDailyPriorities();
+        const pending = priorities.find(p => !(S.daily && S.daily[p.id]));
+        if (pending) {
+          return {
+            title: pending.name,
+            category: pending.sub || 'Daily Execution',
+            icon: '🎯',
+            reason: pending.guide || 'Complete the highest-priority practical mission before optional learning.',
+            actionLabel: 'Complete Mission',
+            actionFn: `window.toggleLifeOSTask('${pending.id}', event)`
+          };
+        }
+      }
+
+      // 3. High Energy: use the remaining deep-work capacity for technical mastery.
       if (energy === 'high') {
         if (window.BassemEngine && S.bassemProgress) {
           const nextLesson = window.BassemEngine.getNextIncompleteLesson();
           if (nextLesson) {
             return {
-              title: `Bassem Raid Boss: ${nextLesson.title}`,
+              title: `Bassem School: ${nextLesson.title}`,
               category: 'AI Digital Marketing',
               icon: '⚔️',
-              reason: `Deal damage to Raid Boss (${nextLesson.xp} XP). Phase: ${nextLesson.phaseTitle || 'Mastery'}. High cognitive energy match.`,
-              actionLabel: 'Attack Boss (Lesson)',
+              reason: `Use remaining high-focus time to strengthen a skill that improves client delivery (${nextLesson.xp} XP).`,
+              actionLabel: 'Open Lesson',
               actionFn: `window.BassemEngine.completeLesson('${nextLesson.id}')`
             };
           }
         }
-
-        // Check if top daily priority incomplete
-        if (window.getDailyPriorities) {
-          const priorities = window.getDailyPriorities();
-          const pending = priorities.find(p => !(S.daily && S.daily[p.id]));
-          if (pending) {
-            return {
-              title: pending.name,
-              category: 'Daily Priority',
-              icon: '🎯',
-              reason: `Foundation Day Task: ${pending.why || 'Core daily progression objective'}. Takes ~${pending.duration || '25 min'}.`,
-              actionLabel: 'Complete Quest',
-              actionFn: `window.toggleLifeOSTask('${pending.id}', event)`
-            };
-          }
-        }
+        return {
+          title: 'Build a Client Acquisition Asset',
+          category: 'Business Development',
+          icon: '📈',
+          reason: 'Use your best focus window to improve an offer, audit template, proposal, or case study that supports paid work.',
+          actionLabel: 'Open Business Projects',
+          actionFn: "window.goTab('roadmap')"
+        };
       }
 
       // 3. Medium Energy: English Practice or Daily Missions
@@ -208,7 +215,7 @@
       let blockName = 'Afternoon Focus & Execution';
       const hr = now.getHours();
       if (hr >= 6 && hr < 12) blockName = 'Morning Foundation & English';
-      else if (hr >= 12 && hr < 17) blockName = 'Deep Marketing & Saudi Prep';
+      else if (hr >= 12 && hr < 17) blockName = 'Client Acquisition & Business Development';
       else if (hr >= 17 && hr < 21) blockName = 'Bassem School & Content';
       else blockName = 'Night Wind-down & Recovery';
 
@@ -221,7 +228,7 @@
             <span style="color: #f59e0b; font-weight: 700;">CURRENT BLOCK:</span> ${blockName}
           </div>
           <div>
-            <span style="color: #10b981; font-weight: 700;">SYSTEM:</span> v52 UNIFIED ENGINE (OFFLINE-FIRST)
+            <span style="color: #10b981; font-weight: 700;">SYSTEM:</span> v53 AGENCY WORKSPACE
           </div>
         </div>
       `;

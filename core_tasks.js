@@ -118,12 +118,12 @@ const TaskEngine = (function(){
 
     // Ensure healthy daily category balance across 6 missions
     const pillarFilters = [
+      m => m.sub === 'Client Acquisition',
       m => m.sub === 'English',
       m => m.sub === 'Learning',
       m => m.sub === 'Career' || m.sub === 'Projects',
       m => m.sub === 'Health',
-      m => m.sub === 'Skills',
-      m => m.sub === 'Reading' || m.sub === 'Productivity' || m.sub === 'Discipline'
+      m => m.sub === 'Skills' || m.sub === 'Reading' || m.sub === 'Productivity' || m.sub === 'Discipline'
     ];
 
     const selected = [];

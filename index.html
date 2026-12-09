@@ -3,23 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>SOLO LEVELING &mdash; Player System</title>
+<title>SOLO LEVELING — Egypt & Remote Life OS</title>
 
 <!-- install as a phone app -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#04060c">
+<meta name="theme-color" content="#0b1016">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SOLO LEVELING">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/x-icon" sizes="any" href="assets/jinwoo.ico">
-<meta name="description" content="Gamified self-development system. Missions, levels, ranks and boss raids.">
+<meta name="description" content="A gamified personal operating system for client acquisition, remote career growth, financial stability, health, and skill progression from Egypt.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="workspace.css">
 </head>
 <body>
 
@@ -97,7 +98,7 @@
             <option value="CAPI & Tracking">CAPI & Tracking</option>
             <option value="English Fluency">English Fluency</option>
             <option value="AI & Video Ads">AI & Video Ads</option>
-            <option value="Saudi Outreach">Saudi Outreach</option>
+            <option value="Client Outreach">Client Outreach</option>
             <option value="Finance & Runway">Finance & Runway</option>
           </select>
         </div>
@@ -129,14 +130,14 @@
           <option value="p_capi">CAPI & Server-Side Tracking</option>
           <option value="p_video">AI Video Ad Production</option>
           <option value="p_linkedin">LinkedIn Thought Leadership</option>
-          <option value="p_pipeline">Gulf Agency Pipeline</option>
-          <option value="p_runway">Saudi Relocation Runway Fund</option>
+          <option value="p_pipeline">Egypt &amp; Remote Client Pipeline</option>
+          <option value="p_runway">Emergency Savings Fund</option>
           <option value="p_english">English Fluency Drills</option>
         </select>
       </div>
       <div class="lo-form-group">
         <label>Strategic Why / Outcome Target:</label>
-        <textarea id="tmWhy" placeholder="Why does this move the needle for your Saudi Arabia readiness?"></textarea>
+        <textarea id="tmWhy" placeholder="How does this task support your income, clients, or career goals?"></textarea>
       </div>
       <button class="btn" style="width:100%;margin-top:10px;" onclick="submitTaskModal()">Create Task</button>
     </div>
@@ -194,6 +195,17 @@
 </div>
 
 <div class="wrap">
+  <button class="ws-skip" onclick="document.querySelector('#workspace-nav nav button')?.focus()">Skip to navigation</button>
+  <aside tabindex="-1" id="workspace-nav" aria-label="Workspace"></aside>
+  <main class="page workspace-page" id="overview" tabindex="-1"></main>
+  <main class="page workspace-page" id="agency" tabindex="-1"></main>
+  <main class="page workspace-page" id="academy" tabindex="-1"></main>
+  <main class="page workspace-page" id="english" tabindex="-1"></main>
+  <main class="page workspace-page" id="reading" tabindex="-1"></main>
+  <main class="page workspace-page" id="accounts" tabindex="-1"></main>
+  <dialog id="workspace-dialog" aria-labelledby="workspace-dialog-title"></dialog>
+  <input hidden type="file" accept=".json,application/json" id="workspace-import" onchange="DiagnosticsModal.handleFileImport(event)">
+  <div id="workspace-notice" role="status"></div>
 
   <!-- ============ SYSTEM HUD (STATUS WINDOW) ============ -->
   <div class="panel system-hud-panel">
@@ -273,36 +285,36 @@
 
   <!-- ============ MASTER SYSTEM PORTALS DOCK ============ -->
   <div class="portal-dock">
-    <div class="portal-btn active" data-portal="dash" onclick="switchPortal('dash', 'dash')">
+    <button type="button" class="portal-btn active" data-portal="dash" onclick="switchPortal('dash', 'dash')">
       <span class="p-icon">⚡</span>
       <span class="p-name">COMMAND</span>
       <span class="p-desc">Today &amp; Progress</span>
-    </div>
-    <div class="portal-btn" data-portal="quests" onclick="switchPortal('quests', 'daily')">
+    </button>
+    <button type="button" class="portal-btn" data-portal="quests" onclick="switchPortal('quests', 'daily')">
       <span class="p-icon">⚔️</span>
       <span class="p-name">MISSIONS</span>
       <span class="p-desc">Daily, Weekly &amp; Raids</span>
-    </div>
-    <div class="portal-btn" data-portal="habits" onclick="switchPortal('habits', 'habits')">
+    </button>
+    <button type="button" class="portal-btn" data-portal="habits" onclick="switchPortal('habits', 'habits')">
       <span class="p-icon">🔄</span>
       <span class="p-name">HABITS</span>
       <span class="p-desc">Habits, Health &amp; Insights</span>
-    </div>
-    <div class="portal-btn" data-portal="roadmap" onclick="switchPortal('roadmap', 'roadmap')">
+    </button>
+    <button type="button" class="portal-btn" data-portal="roadmap" onclick="switchPortal('roadmap', 'roadmap')">
       <span class="p-icon">🎯</span>
       <span class="p-name">PROGRESS</span>
       <span class="p-desc">Roadmap, Projects &amp; Courses</span>
-    </div>
-    <div class="portal-btn" data-portal="knowledge" onclick="switchPortal('knowledge', 'vocab')">
+    </button>
+    <button type="button" class="portal-btn" data-portal="knowledge" onclick="switchPortal('knowledge', 'vocab')">
       <span class="p-icon">🧠</span>
       <span class="p-name">KNOWLEDGE</span>
       <span class="p-desc">Vocab (15/day) &amp; Skills</span>
-    </div>
-    <div class="portal-btn" data-portal="resources" onclick="switchPortal('resources', 'expenses')">
+    </button>
+    <button type="button" class="portal-btn" data-portal="resources" onclick="switchPortal('resources', 'expenses')">
       <span class="p-icon">💎</span>
       <span class="p-name">SYSTEM</span>
       <span class="p-desc">Runway, Journal &amp; Shadows</span>
-    </div>
+    </button>
   </div>
 
   <!-- SUB-NAV PILLS BAR -->
@@ -507,8 +519,8 @@
   <!-- ============ MONEY ============ -->
   <div class="page" id="money">
     <div class="panel">
-      <div class="st"><h2>Money From Home</h2><span class="tag">UNTIL RIYADH</span></div>
-      <div class="hint">Practical ways to earn income from home while you prepare for Saudi Arabia. Each idea has steps — complete them to earn <b>+50 XP</b> per idea.</div>
+      <div class="st"><h2>Income Opportunities</h2><span class="tag">EGYPT + REMOTE</span></div>
+      <div class="hint">Practical ways to earn income from Egypt through local clients, remote work, and digital services. Each idea has steps — complete them to earn <b>+50 XP</b> per idea.</div>
       <div id="moneyList"></div>
     </div>
   </div>
@@ -730,9 +742,9 @@
     </div>
   </div>
 
-  <!-- ============ EXPENSES & RELOCATION ============ -->
+  <!-- ============ EXPENSES & FINANCIAL PLANNING ============ -->
   <div class="page" id="expenses">
-    <div id="relocationRunwayContainer"></div>
+    <div id="financialRunwayContainer"></div>
     <div class="panel">
       <div class="st"><h2>Money Expenses Calendar</h2><span class="tag">DAILY TRACKER</span></div>
       <div class="hint">Track every pound you spend. Awareness is the first step to control. Select a date, add a note, and watch your spending patterns.</div>
@@ -791,14 +803,16 @@
 
   <div class="foot">
     <b>&ldquo;ARISE.&rdquo;</b><br>
-    Solo Leveling Player System &middot; built for Hadi &middot; v5.2
+    Solo Leveling Life OS &middot; Egypt & Remote Edition &middot; v6.0
   </div>
 </div>
 
-<script src="seed_data.js"></script>
+
 <script src="data.js"></script>
 <script src="core_system.js"></script>
 <script src="core_storage.js"></script>
+<script src="workspace_catalog.js"></script>
+<script src="workspace_model.js"></script>
 <script src="app.js"></script>
 <script src="core_xp.js"></script>
 <script src="vocab.js"></script>
@@ -821,8 +835,21 @@
 <script src="ui_command_center.js"></script>
 <script src="ui_command_palette.js"></script>
 <script src="ui_diagnostics.js"></script>
+<script src="workspace_ui.js"></script>
 <script>
-boot();
+StorageManager.ready.then(async () => {
+  if(storageProblem) throw new Error(storageProblem);
+  const durable = await StorageManager.load();
+  if (durable && (!S || !localStorage.getItem(SAVE_KEY) || durable.lastModified > (S.lastModified || 0))) S = finalizeLoadedState(durable);
+  if (!S) throw new Error('Saved data could not be read. Restore your backup before continuing.');
+  boot();
+}).catch(error => {
+  const message = document.createElement('p'); message.setAttribute('role','alert');
+  message.textContent = 'Workspace could not open. ' + error.message;
+  document.body.replaceChildren(message);
+  const restore = document.createElement('input'); restore.type = 'file'; restore.accept = '.json'; restore.setAttribute('aria-label','Restore a player backup');
+  restore.onchange = event => DiagnosticsModal.handleFileImport(event); document.body.append(restore);
+});
 
 /* ------------------------------------------------------------------
    SERVICE WORKER REGISTRATION + AUTO-UPDATE
@@ -842,6 +869,7 @@ boot();
 
   let reg = null;
   let refreshing = false;
+  let updateRequested = false;
 
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then(r => {
@@ -855,6 +883,7 @@ boot();
           if(sw.state === 'installed' && navigator.serviceWorker.controller){
             showUpdateBar(() => {
               /* let the new worker take over, then reload once */
+              updateRequested = true;
               sw.postMessage({ type: 'SKIP_WAITING' });
             });
           }
@@ -863,7 +892,7 @@ boot();
 
       /* the new worker took control — reload once so the new code runs */
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if(refreshing) return;
+        if(refreshing || !updateRequested) return;
         refreshing = true;
         window.location.reload();
       });
@@ -900,11 +929,9 @@ boot();
   }
 })();
 
-/* Open a specific tab straight from the URL, e.g. #daily */
-window.addEventListener('load', () => {
-  const h = (location.hash || '').replace('#', '');
-  if (!h) return;
-  if (typeof switchTab === 'function') switchTab(h);
+window.addEventListener('popstate', () => {
+  const target = document.getElementById(location.hash.slice(1));
+  switchTab(target?.classList.contains('page') ? target.id : 'overview', false);
 });
 </script>
 </body>

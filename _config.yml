@@ -1,0 +1,13 @@
+# GitHub Pages builds the static app from master. Keep these classic scripts
+# despite Jekyll's default exclusion of underscore-prefixed paths.
+include:
+  - _features1.js
+  - _features2.js
+  - _features3.js
+exclude:
+  - seed_data.js
+  - archive
+  - tests
+  - test_master_life_os.js
+  - node_modules
+  - "*.md"

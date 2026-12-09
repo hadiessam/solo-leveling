@@ -11,24 +11,25 @@ const PlannerSystem = (function(){
     if(!S.planner){
       S.planner = {
         timeBlocks: {
-          '08:00': { category: 'Health & Spiritual', title: 'Fajr, Morning Routine & Movement', active: true },
-          '09:00': { category: 'English Lab', title: 'Speaking Drill & Recorded Campaign Defense', active: true },
-          '10:30': { category: 'Deep Work', title: 'Portfolio Case Study & Technical Skill Expansion', active: true },
-          '13:00': { category: 'Bassem School', title: 'Daily Raid Training (60+ min Mastery Course)', active: true },
-          '16:00': { category: 'Saudi Transition', title: 'Travel Logistics & ATS CV Optimization', active: true },
+          '08:00': { category: 'Health & Spiritual', title: 'Morning Routine, Fajr & Movement', active: true },
+          '09:00': { category: 'Client Acquisition', title: 'Prospecting, Personalized Outreach & Follow-ups', active: true },
+          '12:00': { category: 'Client Delivery', title: 'Campaign Setup, Optimization & Client Reporting', active: true },
+          '14:00': { category: 'Remote Job Pipeline', title: 'Remote Applications, Agency Partnerships & Interviews', active: true },
+          '15:00': { category: 'Business Operations', title: 'Portfolio, Proposals, Case Studies & Service Improvement', active: true },
+          '16:00': { category: 'AI & English Development', title: 'Practical Automation, Client Pitch & Communication Practice', active: true },
           '18:00': { category: 'Physical Workout', title: 'Functional Calisthenics / Strength Routine', active: true },
-          '20:00': { category: 'Evening Review', title: 'Daily Expense Logging & Reflection Checkpoint', active: true }
+          '20:00': { category: 'Evening Review', title: 'Income Review, Expense Logging & Reflection', active: true }
         },
         goalsHierarchy: {
-          vision: 'Elite Saudi-Based Performance Marketing Lead & Future Digital Agency Sovereign',
+          vision: 'Independent Performance Marketing Professional & Future Digital Agency Founder',
           yearly: [
             {
               id: 'g_year_1',
-              title: 'Secure High-Value Media Buyer Role in Riyadh / Jeddah (SAR 12k - 16k+)',
-              targetDate: 'Late 2026 / Early 2027',
-              progress: 75,
+              title: 'Build a Hybrid Career with 30,000–50,000 EGP Monthly Income',
+              targetDate: '2027',
+              progress: 0,
               status: 'in_progress',
-              why: 'Establishes stable Gulf compensation, residency, and senior agency credential.'
+              why: 'Builds reliable income through Egyptian clients, remote employment, and recurring freelance retainers.'
             },
             {
               id: 'g_year_2',
@@ -42,9 +43,9 @@ const PlannerSystem = (function(){
           quarterly: [
             {
               id: 'g_q4_1',
-              title: 'Finalize Saudi Relocation Logistics (Flight & Departure Readiness)',
-              targetDate: 'Late November 2026',
-              progress: 85,
+              title: 'Acquire the First Two Paying Egyptian Clients',
+              targetDate: 'January 2027',
+              progress: 0,
               status: 'in_progress'
             },
             {
@@ -76,8 +77,12 @@ const PlannerSystem = (function(){
   const BLOCK_CATEGORIES = {
     'Deep Work': '#3fa9ff',
     'Bassem School': '#a855f7',
+    'Client Delivery': '#25e07a',
+    'Remote Job Pipeline': '#3fa9ff',
+    'Business Operations': '#c084fc',
+    'AI & English Development': '#ffd700',
     'English Lab': '#25e07a',
-    'Saudi Transition': '#ffd700',
+    'Client Acquisition': '#ffd700',
     'Physical Workout': '#ff4d5e',
     'Health & Spiritual': '#00d4ff',
     'Evening Review': '#8b949e',
@@ -249,7 +254,7 @@ const PlannerSystem = (function(){
     const worked = prompt(`[${cadence.toUpperCase()} REVIEW]\n\n1. What worked best and generated real traction?`, 'Consistent 60m Bassem School study and recorded interview defense drill');
     if(!worked) return;
     const failed = prompt('2. What caused friction or wasted time?', 'Unfocused phone scrolling during morning transition');
-    const highLeverage = prompt('3. What is the single highest-leverage priority next?', 'Finalize flight ticket and complete IRA case study');
+    const highLeverage = prompt('3. What is the single highest-leverage priority next?', 'Send 5 personalized client outreach messages and complete one portfolio case study');
     submitReview(cadence, { whatWorked: worked, whatFailed: failed, highLeverage: highLeverage });
     if(typeof renderEverything === 'function') renderEverything();
   }
@@ -265,10 +270,14 @@ const PlannerSystem = (function(){
       initState();
       const now = typeof SystemClock !== 'undefined' ? SystemClock.nowCairo() : new Date();
       const hr = now.getHours();
-      if(hr >= 6 && hr < 10) return { name: 'Morning Routine & Movement', category: 'Health & Spiritual' };
-      if(hr >= 10 && hr < 14) return { name: 'Deep Work & Portfolio', category: 'Deep Work' };
-      if(hr >= 14 && hr < 18) return { name: 'Bassem School & Skills', category: 'Bassem School' };
-      if(hr >= 18 && hr < 22) return { name: 'Saudi Transition & Outreach', category: 'Saudi Transition' };
+      if(hr >= 6 && hr < 9) return { name: 'Morning Routine & Movement', category: 'Health & Spiritual' };
+      if(hr >= 9 && hr < 12) return { name: 'Client Acquisition Sprint', category: 'Client Acquisition' };
+      if(hr >= 12 && hr < 14) return { name: 'Client Delivery & Campaign Work', category: 'Client Delivery' };
+      if(hr >= 14 && hr < 15) return { name: 'Remote Job Pipeline', category: 'Remote Job Pipeline' };
+      if(hr >= 15 && hr < 16) return { name: 'Portfolio & Business Operations', category: 'Business Operations' };
+      if(hr >= 16 && hr < 18) return { name: 'AI & English Development', category: 'AI & English Development' };
+      if(hr >= 18 && hr < 20) return { name: 'Physical Workout & Recovery', category: 'Physical Workout' };
+      if(hr >= 20 && hr < 22) return { name: 'Evening Review & Financial Check', category: 'Evening Review' };
       return { name: 'Night Reflection & Recovery', category: 'Health & Spiritual' };
     },
     render: function(containerId){

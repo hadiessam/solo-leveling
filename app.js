@@ -46,7 +46,7 @@ const MILESTONES  = {5:'TIER 2 UNLOCKED', 10:'COURSE STAGE 2', 15:'TIER 3 UNLOCK
    --------------------------------------------------------------------- */
 function blank(){
   return {
-    ver: 52,
+    ver: 53,
     stateVersion: 6,
     xp: 0, level: 1, streak: 0, best: 0,
     lastActive: '', lastDay: '', lastProcessedDate: '', lastStreakDate: '', lastWeek: '',
@@ -96,29 +96,27 @@ function blank(){
     podcastCat: 'all', podcastsListened: [],
     projects: {}, customTasks: [], taskStatus: {}, habitNotifications: [],
     knowledgeNotes: [], journal: {},
-    relocationFund: { target: 120000, current: 0, currency: 'EGP' },
-    activeRoadmap: 'saudi',
+    emergencyFund: { target: 0, current: 0, currency: 'EGP' },
+    activeRoadmap: 'egypt_remote',
     questRerollsRemaining: 1
   };
 }
 
+let storageProblem = '';
 var S = read();
 if(typeof window !== 'undefined') window.S = S;
 if(!S.lifeStatus){
   S.lifeStatus = {
-    location: 'Cairo, Egypt',
-    destination: 'Saudi Arabia (Riyadh / Jeddah)',
-    travelStatus: 'imminent',
-    targetTravelDate: 'Late November 2026',
-    expensesPaid: true,
-    flightBooked: false,
-    flightDetails: '',
-    documentsReady: true,
-    saudiPhone: false,
-    saudiPhoneNumber: '',
+    homeBase: 'Egypt',
+    city: 'Cairo',
+    workMode: 'Hybrid',
+    careerRoute: 'Freelance + Remote Employment',
+    monthlyIncomeTargetMin: 30000,
+    monthlyIncomeTargetMax: 50000,
+    activeFocus: 'Client Acquisition',
     currentDifficulty: 1,
     difficultyName: 'Level 1 — Normal',
-    activeBossFocus: 'b2',
+    activeBossFocus: 'b5',
     checkinHistory: []
   };
 }
@@ -128,7 +126,7 @@ if(!S.foundationProfile){
     dayIndex: 1,
     foundationActive: true,
     recoveryMode: false,
-    totalMandatoryMinutes: 220,
+    totalMandatoryMinutes: 480,
     englishAssessed: false,
     englishEstimatedLevel: 'B1/B2',
     completedFoundationDays: 0,
@@ -138,57 +136,34 @@ if(!S.foundationProfile){
 
 function finalizeLoadedState(rawState){
   if(!rawState || typeof rawState !== 'object') return blank();
+  try {
+    if(!rawState.agencyWorkspace && !localStorage.getItem('sl_before_agency_v1'))
+      localStorage.setItem('sl_before_agency_v1', JSON.stringify(rawState));
+  } catch(error) { console.warn('Could not store local pre-upgrade copy.', error); }
   let src = Object.assign({}, rawState);
   if(typeof migrateState === 'function'){
     src = migrateState(src);
   }
   const o = Object.assign(blank(), src || {});
+  if(window.AgencyOS) AgencyOS.initialize(o);
   o.level = Math.max(1, Math.floor((o.xp || 0) / LEVEL_XP) + 1);
   return o;
 }
 
 function read(){
-  try{
-    let raw = localStorage.getItem(SAVE_KEY);
-    if(raw){
-      try{
-        const parsed = JSON.parse(raw);
-        if(parsed && typeof parsed.xp === 'number'){
-          return finalizeLoadedState(parsed);
-        }
-      }catch(e){}
+  try {
+    for (const key of [SAVE_KEY,'soloAutoState','soloV5','soloV4','soloV3']) {
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (!Number.isFinite(parsed?.xp)) throw new Error('Invalid player save in '+key);
+      return finalizeLoadedState(parsed);
     }
-
-    if(typeof DEV_SEED_STATE !== 'undefined' && DEV_SEED_STATE && (DEV_SEED_STATE.xp >= 1000 || DEV_SEED_STATE.streak >= 20)){
-      const seeded = finalizeLoadedState(DEV_SEED_STATE);
-      try{ localStorage.setItem(SAVE_KEY, JSON.stringify(seeded)); }catch(e){}
-      return seeded;
-    }
-
-    if(!raw) raw = localStorage.getItem('soloAutoState');
-    if(raw){
-      try{
-        const parsed = JSON.parse(raw);
-        if(parsed && typeof parsed.xp === 'number'){
-          return finalizeLoadedState(parsed);
-        }
-      }catch(e){}
-    }
-
-    const old = localStorage.getItem('soloV5') || localStorage.getItem('soloV4') || localStorage.getItem('soloV3');
-    if(old){
-      try{
-        const parsedOld = JSON.parse(old);
-        if(parsedOld && typeof parsedOld.xp === 'number'){
-          return finalizeLoadedState(parsedOld);
-        }
-      }catch(e){}
-    }
-
-    return blank();
-  }catch(e){
-    return blank();
+  } catch(error) {
+    // Keep the stored original intact, including saves from a newer version.
+    storageProblem = error.message;
   }
+  return blank();
 }
 /* ---------------------------------------------------------------------
    SHADOW — grows automatically as you complete missions
@@ -566,6 +541,7 @@ function upgradeCharacter(charId){
 /* Vocabulary unified in vocab.js */
 
 function save(){
+  if(storageProblem) throw new Error(storageProblem);
   if(typeof S === 'undefined' || !S) return;
   if(!S.speaking) S.speaking = {wordsDone:[], recordings:[]};
   if(!S.expenses) S.expenses = {};
@@ -577,7 +553,10 @@ function save(){
 
   S.lastModified = Date.now();
   if(typeof StorageManager !== 'undefined' && StorageManager.save){
-    StorageManager.save(S).catch(()=>{});
+    StorageManager.save(S).catch(error=>{
+      const notice=document.getElementById('workspace-notice');
+      if(notice) notice.textContent=error.message;
+    });
   } else {
     try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){}
   }
@@ -587,7 +566,7 @@ function save(){
 /* ---------------------------------------------------------------------
    AUTO-UPDATE SYSTEM — checks for new features and applies them
    --------------------------------------------------------------------- */
-const APP_VERSION = 23;
+const APP_VERSION = 24;
 function checkForUpdates(){
   const lastVer = parseInt(localStorage.getItem('soloAppVer') || '0', 10);
   if(lastVer >= APP_VERSION) return;
@@ -645,33 +624,33 @@ function formedHabits(){ return []; }
 function checkHabitFormation(){ return false; }
 
 /* ---------------------------------------------------------------------
-   MONEY TRACKER — practical ideas to earn from home until Riyadh.
+   INCOME TRACKER — practical Egypt-based and remote income opportunities.
    --------------------------------------------------------------------- */
 const MONEY_IDEAS = [
-  {id:'m1', n:'Freelance on Mostaql/Upwork', cat:'Freelance', diff:'Easy', time:'1-2 weeks',
-   why:'You already have Meta ads experience. Offer campaign setup and management on Mostaql (Saudi platform) or Upwork. Start with small projects, build reviews, raise prices.',
-   steps:['Create profile on Mostaql and Upwork','List 3 services you can offer (Meta Ads, GA4 setup, reporting)','Apply to 5 jobs daily for 1 week','Deliver excellent work to get 5-star reviews','Raise prices after 10 completed jobs']},
-  {id:'m2', n:'Sell digital products on Gumroad', cat:'Digital', diff:'Medium', time:'2-4 weeks',
-   why:'Create once, sell forever. Make a Meta Ads checklist, a GA4 setup guide, or a media buying template. You know this stuff — package it.',
-   steps:['Pick one skill you are confident in','Create a checklist/template/guide (Canva is free)','List it on Gumroad for $10-25','Share on LinkedIn and Twitter','Iterate based on buyer feedback']},
-  {id:'m3', n:'Content creation for Saudi brands', cat:'Content', diff:'Medium', time:'2-4 weeks',
-   why:'Saudi brands need Arabic + English content. You understand the Gulf market. Offer social media management or content creation.',
-   steps:['Identify 10 Saudi brands with weak social media','Create sample posts for 3 of them','Reach out with your samples','Offer a 1-month trial at a discount','Scale to monthly retainers']},
-  {id:'m4', n:'Online tutoring (English/Meta)', cat:'Teaching', diff:'Easy', time:'1-2 weeks',
-   why:'Your English is B1/C1. Teach English to Arabic speakers, or teach Meta ads to beginners. Platforms: Preply, Italki, or even WhatsApp groups.',
-   steps:['Choose what to teach (English or Meta Ads)','Create a simple curriculum','List on Preply/Italki or advertise in Facebook groups','Offer first session free to get reviews','Charge $10-20/hour after 5 students']},
-  {id:'m5', n:'Affiliate marketing', cat:'Affiliate', diff:'Medium', time:'1-3 months',
-   why:'Recommend tools you already use (Canva, Make, hosting). Earn commission on every sale. Start with a LinkedIn post or a simple landing page.',
-   steps:['Pick 3 tools you use and love','Sign up for their affiliate programs','Create content reviewing/comparing tools','Share on LinkedIn and Twitter','Track clicks and optimize']},
-  {id:'m6', n:'Remote part-time for a company', cat:'Remote Job', diff:'Hard', time:'1-2 months',
-   why:'Many companies hire remote part-time. Your Meta ads experience is valuable. Look for "remote" + "media buyer" or "performance marketing" on LinkedIn and Indeed.',
-   steps:['Update LinkedIn headline to include "Remote"','Set job alerts on LinkedIn and Indeed','Apply to 5 remote jobs daily','Tailor CV for each application','Follow up after 1 week']},
-  {id:'m7', n:'Build a personal brand on LinkedIn', cat:'Brand', diff:'Easy', time:'Ongoing',
-   why:'Post daily about what you are learning. Document your journey to Riyadh. People hire people they know. Your content attracts opportunities.',
-   steps:['Post 1 LinkedIn post daily (even a short one)','Comment on 5 posts daily in your niche','Share your learning journey honestly','Engage with comments on your posts','Review monthly: what worked?']},
-  {id:'m8', n:'Offer local services (social media)', cat:'Local', diff:'Easy', time:'1-2 weeks',
-   why:'Local businesses need social media help. Offer to manage their Instagram/Facebook for a monthly fee. Start with 1-2 clients.',
-   steps:['Identify 5 local businesses with weak social media','Create sample content for them','Offer 1-month trial at 500-1000 EGP','Deliver results and testimonials','Scale to 5+ clients at 2000-3000 EGP/month']}
+  {id:'m1', n:'Sell a Meta Ads Audit to an Egyptian Business', cat:'Client Service', diff:'Easy', time:'3-7 days',
+   why:'Turn your existing campaign experience into a low-risk first offer. Audit one account, identify wasted spend and lead-quality gaps, then present a prioritized action plan.',
+   steps:['Choose one Egyptian business niche','Create a one-page audit checklist','Review 5 public ad libraries and business pages','Send 5 personalized audit offers','Convert one audit into a monthly management proposal']},
+  {id:'m2', n:'Build a Monthly Lead Generation Retainer', cat:'Recurring Revenue', diff:'Medium', time:'2-4 weeks',
+   why:'Recurring campaign management is the most direct route toward a predictable monthly income target.',
+   steps:['Define one clear lead-generation package','Set deliverables, reporting cadence and fee','Prepare an anonymized IRA Academy case study','Contact 10 qualified Egyptian businesses','Close a paid pilot and propose a 3-month retainer']},
+  {id:'m3', n:'Become a White-Label Media Buyer for Agencies', cat:'Agency Partnerships', diff:'Medium', time:'2-4 weeks',
+   why:'Egyptian agencies and international agencies may need reliable campaign execution without hiring full-time staff.',
+   steps:['Build a concise service capability sheet','List 15 Egyptian and remote-first agencies','Identify founders or performance leads','Send tailored partnership messages','Offer a clearly scoped paid trial']},
+  {id:'m4', n:'Create a Remote Freelance Service Profile', cat:'Remote Freelance', diff:'Medium', time:'1-2 weeks',
+   why:'Package Meta Ads management, campaign audits, reporting and tracking into clear services for clients anywhere.',
+   steps:['Choose two services with verifiable proof','Create profile descriptions and portfolio samples','Publish on Upwork, Mostaql and Khamsat','Submit 5 tailored proposals per week','Track replies, interviews and paid conversions']},
+  {id:'m5', n:'Sell a Practical Marketing Template', cat:'Digital Product', diff:'Medium', time:'2-4 weeks',
+   why:'Turn repeatable knowledge into a small product: campaign launch checklist, lead tracker, reporting sheet or creative testing planner.',
+   steps:['Choose one recurring problem you can solve','Build and test a useful template','Create a short demo and instruction page','Publish it on a suitable digital storefront','Collect feedback and improve the product']},
+  {id:'m6', n:'Secure a Remote Performance Marketing Role', cat:'Remote Employment', diff:'Hard', time:'1-3 months',
+   why:'A stable remote position can complement freelance income and reduce dependence on individual clients.',
+   steps:['Set alerts for remote paid-media roles','Prepare one CV version for performance marketing','Build a target list of 20 relevant employers','Submit 5 tailored applications weekly','Track follow-ups, screenings and interviews']},
+  {id:'m7', n:'Build a Proof-Driven LinkedIn Presence', cat:'Personal Brand', diff:'Medium', time:'Ongoing',
+   why:'Publish useful breakdowns of real campaign decisions, lead-generation lessons and practical AI workflows to attract clients and employers.',
+   steps:['Choose 3 content pillars','Publish 2 useful posts each week','Share one anonymized campaign breakdown','Engage with 5 relevant decision-makers weekly','Review profile visits and qualified inquiries monthly']},
+  {id:'m8', n:'Offer Social Media & Content Packages to Local SMEs', cat:'Egyptian Clients', diff:'Easy', time:'1-2 weeks',
+   why:'Local clinics, education centers, service businesses and retailers may need consistent content and paid campaign support.',
+   steps:['Choose one local business segment','Find 10 businesses with clear content gaps','Prepare 2 sample creative concepts','Offer a scoped starter package with a written fee','Deliver, measure results and request a testimonial']}
 ];
 
 function drawMoney(){
@@ -714,7 +693,7 @@ function advanceMoneyStep(ideaId){
   const idea = MONEY_IDEAS.find(m => m.id === ideaId);
   if(idea && S.moneyProgress[ideaId] >= idea.steps.length){
     addXP(50, 'money', false, 'money');
-    overlay('MONEY IDEA COMPLETE', idea.n, '+50 XP — You are building income from home!', false);
+    overlay('MONEY IDEA COMPLETE', idea.n, '+50 XP — You are building income from Egypt with remote reach!', false);
     log('MONEY', 'Completed: <b>' + esc(idea.n) + '</b> (+50 XP)');
   }
   save();
@@ -848,48 +827,9 @@ function cloudLoad(){
       const localIsFresh = !S.started || S.xp < 1000 || (S.streak < 10 && cloud.streak >= 10);
       const cloudWins = localIsFresh || (cloud.xp > S.xp) || (cloud.streak > S.streak) || (cloudTime > localTime) || (cloudTime === localTime && cloud.xp >= S.xp);
       if(cloudWins){
-        /* merge: keep all new blank() fields, override with cloud data */
-        const fresh = blank();
-        S = Object.assign(fresh, cloud);
-        /* ensure all new fields exist even if cloud has old data */
-        if(!S.speaking) S.speaking = {wordsDone:[], recordings:[]};
-        if(!S.expenses) S.expenses = {};
-        if(!S.uptodate) S.uptodate = {readNews:[]};
-        if(!S.habits) S.habits = {};
-        if(!S.habitDays) S.habitDays = {};
-        if(!S.formedHabits) S.formedHabits = {};
-        if(!S.moneyProgress) S.moneyProgress = {};
-        if(!S.projects) S.projects = {};
-        if(!S.customTasks) S.customTasks = [];
-        if(!S.taskStatus) S.taskStatus = {};
-        if(!S.lifeStatus) S.lifeStatus = {
-          location: 'Cairo, Egypt',
-          destination: 'Saudi Arabia (Riyadh / Jeddah)',
-          travelStatus: 'imminent',
-          targetTravelDate: 'Late November 2026',
-          expensesPaid: true,
-          flightBooked: false,
-          flightDetails: '',
-          documentsReady: true,
-          saudiPhone: false,
-          saudiPhoneNumber: '',
-          currentDifficulty: 1,
-          difficultyName: 'Level 1 — Normal',
-          activeBossFocus: 'b2',
-          checkinHistory: []
-        };
-        if(!S.foundationProfile) S.foundationProfile = {
-          dayIndex: 1,
-          foundationActive: true,
-          recoveryMode: false,
-          totalMandatoryMinutes: 220,
-          englishAssessed: false,
-          englishEstimatedLevel: 'B1/B2',
-          completedFoundationDays: 0,
-          weeklyReviewsCount: 0
-        };
-        S.level = Math.floor(S.xp / LEVEL_XP) + 1;
-        S.ver = 6;
+        if(S.agencyWorkspace && (!cloud.agencyWorkspace || cloudTime <= localTime)) return false;
+        try { localStorage.setItem('sl_before_cloud_restore',JSON.stringify(S)); } catch(error) { return false; }
+        S = finalizeLoadedState(cloud);
         try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){}
         return true;
       }
@@ -1195,13 +1135,6 @@ function toggleStep(bossId, i){
   if(!b) return;
   if(!S.boss[bossId]) S.boss[bossId] = b.steps.map(()=>false);
 
-  // GATING CHECK FOR BOSS RAID 02 (Saudi Arabia Professional Transition)
-  // Steps 9-14 correspond to Stage 3: Professional Job Search
-  if(bossId === 'b2' && i >= 9 && (!S.lifeStatus || !S.lifeStatus.saudiPhone)){
-    alert("⚠️ [SYSTEM GATE: STAGE 3 LOCKED]\n\nStage 3: Professional Job Search is locked until you arrive in Saudi Arabia and confirm your local Saudi phone number in the Life Command Center.\n\nSubmitting applications without a local Saudi phone number drastically lowers response rates. Focus on CV tailoring, case studies, and out-loud English defense drills first!");
-    return;
-  }
-
   const on = !S.boss[bossId][i];
   S.boss[bossId][i] = on;
 
@@ -1220,7 +1153,7 @@ if(!S.foundationProfile){
     dayIndex: 1,
     foundationActive: true,
     recoveryMode: false,
-    totalMandatoryMinutes: 220,
+    totalMandatoryMinutes: 480,
     englishAssessed: false,
     englishEstimatedLevel: 'B1/B2',
     completedFoundationDays: 0,
@@ -1235,24 +1168,6 @@ if(!S.foundationProfile){
       date: new Date().toLocaleDateString(),
       timestamp: Date.now()
     });
-
-    // Special trigger: Stage 2 step 6 (index 6: Obtain local Saudi mobile SIM)
-    if(bossId === 'b2' && i === 6){
-      if(!S.lifeStatus) S.lifeStatus = {};
-      S.lifeStatus.saudiPhone = true;
-      setTimeout(()=>{
-        if(typeof ceremonyCard === 'function'){
-          ceremonyCard({
-            kicker: 'SYSTEM MILESTONE UNLOCKED',
-            big: 'Stage 3: Saudi Job Search Activated!',
-            sub: 'Local Saudi phone number verified. Direct application and outreach quests are now unlocked.',
-            stat: 'Unlocked: Riyadh & Jeddah direct agency recruitment pipelines',
-            rare: true
-          });
-        }
-      }, 500);
-      log('SYSTEM UNLOCK', '<b>Stage 3 Unlocked:</b> Saudi phone number active. Job search gates cleared.');
-    }
 
     // Special trigger: Content Boss b3 step 4 (Master video scripting)
     if(bossId === 'b3' && i === 4){
@@ -1639,10 +1554,10 @@ function toggleRecoveryMode(){
 
 /* Returns the active daily priorities list:
    - If Recovery Mode is active: returns 2-3 gentle tasks (~35 min) to protect streak
-   - Days 1-14 Foundation Phase: strictly 3-5 tasks (target 4) matching ~220 min budget
+   - Days 1-14 Foundation Phase: strictly 3-5 priority missions within an 8-hour workday
    - Days 15+: 5-7 tasks upon verified consistency
    - Hard cap: Never exceeds 10 tasks
-   - Strictly enforces Saudi Phone gating policy: Zero direct applications until phone is active */
+   - Prioritizes income-generating missions, client outreach and practical career execution */
 function getDailyPriorities(){
   if(typeof TaskEngine !== 'undefined' && TaskEngine.getDailyMissions){
     return TaskEngine.getDailyMissions();
@@ -1660,25 +1575,6 @@ function updateLifeStatus(key, value){
     S.lifeStatus.currentDifficulty = levelNum;
     S.lifeStatus.difficultyName = names[levelNum] || 'Level 1 — Normal';
     log('DIFFICULTY UPDATED', 'Progression calibrated to <b>' + S.lifeStatus.difficultyName + '</b>');
-  }
-
-  if(key === 'saudiPhone'){
-    const on = !!value;
-    S.lifeStatus.saudiPhone = on;
-    if(on){
-      log('CONTACT VERIFIED', 'Saudi phone confirmed active. <b>Stage 3 Job Search unlocked!</b>');
-      if(typeof ceremonyCard === 'function'){
-        ceremonyCard({
-          kicker: 'SYSTEM RECONFIGURATION',
-          big: 'Saudi Contact Verified',
-          sub: 'Local phone active. Direct job search gates and recruiter outreach quests are now unlocked.',
-          stat: 'Stage 3: Professional Job Search Active',
-          rare: true
-        });
-      }
-    } else {
-      log('GATE RE-APPLIED', 'Saudi phone marked inactive. Stage 3 direct job applications gated.');
-    }
   }
 
   save();
@@ -1850,7 +1746,7 @@ function advanceProject(projectId, increment){
   log('PROJECT ADVANCE', 'Project progress: <b>' + p.progress + '%</b>');
   if(p.progress === 100){
     addXP(100, 'career', true, 'project');
-    overlay('PROJECT COMPLETED', projectId, 'Outstanding execution. Saudi roadmap milestone updated.', false);
+    overlay('PROJECT COMPLETED', projectId, 'Outstanding execution. career roadmap milestone updated.', false);
   }
   save();
 }
@@ -1927,10 +1823,18 @@ function saveJournalReflection(wins, blockers, lessons){
   log('JOURNAL SAVED', 'Daily reflection recorded (+15 XP).');
 }
 
-function updateRelocationBuffer(amount){
-  if(!S.relocationFund) S.relocationFund = { target: 120000, current: 0, currency: 'EGP' };
-  S.relocationFund.current = Math.max(0, parseInt(amount, 10) || 0);
+function updateEmergencyFund(amount){
+  if(!S.emergencyFund) S.emergencyFund = { target: 0, current: 0, currency: 'EGP' };
+  S.emergencyFund.current = Math.max(0, Number(amount) || 0);
   save();
   renderAll();
-  log('FINANCE SAVED', 'Saudi relocation runway: <b>' + S.relocationFund.current.toLocaleString() + ' EGP</b>.');
+  log('FINANCE SAVED', 'Emergency savings updated: <b>' + S.emergencyFund.current.toLocaleString() + ' EGP</b>.');
+}
+
+function updateEmergencyFundTarget(amount){
+  if(!S.emergencyFund) S.emergencyFund = { target: 0, current: 0, currency: 'EGP' };
+  S.emergencyFund.target = Math.max(0, Number(amount) || 0);
+  save();
+  renderAll();
+  log('FINANCE TARGET UPDATED', 'Emergency savings target set to <b>' + S.emergencyFund.target.toLocaleString() + ' EGP</b>.');
 }

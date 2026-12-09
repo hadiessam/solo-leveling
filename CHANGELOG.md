@@ -3,6 +3,30 @@ All notable changes to the Solo Leveling Life OS project are documented in this 
 
 ---
 
+## Agency workspace (v53 engine, workspace schema 1) — development branch
+
+- Added a responsive command center and six workspace routes tied to the original mission, XP and storage systems.
+- Added the fifteen-milestone advertising agency raid, verified official courses, professional English review and a structured reading library.
+- Added an EGP cash ledger with distinct expected, invoiced and received income, expense refunds, reports, monthly budgets, savings goals and verified opening balances.
+- Preserved historical expense records, corrected rolling runway and zero-spend handling, and added backup integrity checks and offline recovery coverage.
+- See [architecture and recovery](SYSTEM_ARCHITECTURE.md), [learning sources](COURSE_SOURCES.md) and [verification results](TESTING.md).
+
+## [v53.0 — Egypt & Remote Life OS] - 2026-12-09
+
+### Career & Income Strategy
+- Recentered the system on Egypt as the home base, with a hybrid freelance + remote employment route.
+- Added a daily Client Acquisition Sprint and a new Egypt & Remote Income Breakthrough boss raid.
+- Reworked weekly missions, career planning, time blocks, skill content, and the command center around paid clients, remote opportunities, and recurring income.
+- Reframed overseas study goals into online business strategy and leadership development.
+
+### Financial & Data Safety
+- Replaced travel-fund tracking with emergency savings and a calculated financial runway.
+- Removed hard-coded runway figures and known placeholder balances from active financial reporting.
+- Added a safe migration that archives retired career and raid progress, preserves XP and historical records, and asks the player to verify legacy savings before counting them.
+
+### Platform
+- Updated app version, core system version, service-worker cache, page metadata, and installed-app manifest.
+
 ## [v50.0 Master Life OS] - 2026-11-08
 
 ### 🌟 Core Architectural Upgrades
@@ -25,7 +49,7 @@ All notable changes to the Solo Leveling Life OS project are documented in this 
   - Workout logger (sets, reps, exercise weight).
   - Sleep duration & quality tracker with 0–100 deterministic Recovery Score.
 - **Career & Job Hunt HQ (`life_career.js`):**
-  - Target agency pipeline for Riyadh & Jeddah.
+  - Target agency and employer pipeline for local and remote opportunities.
   - Interview Arena question bank with performance marketing drills (Meta Ads scaling, CAPI, attribution).
   - Portfolio HQ documenting Turkish TL 171K spend and 11,406 leads generated.
   - Networking CRM with follow-up reminders and +15 XP rewards.
@@ -35,7 +59,7 @@ All notable changes to the Solo Leveling Life OS project are documented in this 
   - Multi-cadence review system (Daily, Weekly, Monthly, Quarterly, Yearly).
 - **Finance & Liquid Runway (`life_finance.js`):**
   - Liquid savings runway in months and days.
-  - Saudi Relocation Fund milestone tracker (100% Cleared & Paid).
+  - Financial runway and savings milestone tracker.
 - **Second Brain, ADRs & Lessons Learned (`life_brain.js`):**
   - Playbook notes with full-text search and tag filtering.
   - Architectural Decision Records (ADRs) tracking decisions and outcomes.

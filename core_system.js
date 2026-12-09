@@ -1,10 +1,10 @@
 /* =====================================================================
-   SOLO LEVELING — CORE SYSTEM ENGINE (v52 UNIFIED)
+   SOLO LEVELING — CORE SYSTEM ENGINE (v53 EGYPT & REMOTE EDITION)
    System Versioning, Safe Versioned Migrations (v1 -> v6),
    Cairo Timezone SystemClock Authority, Event Bus, and Error Isolation.
    ===================================================================== */
 
-const SYSTEM_VERSION = 52;
+const SYSTEM_VERSION = 53;
 const CURRENT_STATE_VERSION = 6;
 
 /* ---------------------------------------------------------------------
@@ -225,10 +225,171 @@ function repairState(state){
 
   if(!state.dailyMissions || typeof state.dailyMissions !== 'object') state.dailyMissions = { date: '', ids: [] };
   if(!state.dailyVocabulary || typeof state.dailyVocabulary !== 'object') state.dailyVocabulary = { date: '', words: [] };
-  if(!state.relocationFund) state.relocationFund = { target: 120000, current: 0, currency: 'EGP' };
+  // Migrate the retired travel fund without treating its old default as verified savings.
+  if (state.ver >= SYSTEM_VERSION && state.stateVersion >= CURRENT_STATE_VERSION) return state;
+  if(!state.emergencyFund) state.emergencyFund = { target: 0, current: 0, currency: 'EGP' };
+  if(state.relocationFund){
+    const oldFund = state.relocationFund;
+    const oldCurrent = Math.max(0, Number(oldFund.current) || 0);
+    if(oldCurrent > 0 && Number(state.emergencyFund.current || 0) === 0){
+      state.emergencyFund.previousBalanceNeedsVerification = true;
+      state.emergencyFund.previousUnverifiedBalance = oldCurrent;
+    }
+    delete state.relocationFund;
+  }
+  // Preserve any non-placeholder legacy savings figure for manual verification.
+  if(state.financialPlan){
+    const fp = state.financialPlan;
+    const fpSavings = Math.max(0, Number(fp.liquidSavings) || 0);
+    const looksLikeFinancialPlaceholder = Number(fp.expectedMonthlyIncome) === 12000 &&
+      fpSavings === 45000 && Array.isArray(fp.fixedOverhead) && fp.fixedOverhead.length === 3 &&
+      Array.isArray(fp.subscriptions) && fp.subscriptions.length === 2;
+    if(fpSavings > 0 && !looksLikeFinancialPlaceholder &&
+       Number(state.emergencyFund.current || 0) === 0 &&
+       !state.emergencyFund.previousBalanceNeedsVerification){
+      state.emergencyFund.previousBalanceNeedsVerification = true;
+      state.emergencyFund.previousUnverifiedBalance = fpSavings;
+    }
+  }
+  // Remove known placeholder financial defaults from the previous version.
+  if(state.financialPlan &&
+     Number(state.financialPlan.expectedMonthlyIncome) === 12000 &&
+     Number(state.financialPlan.liquidSavings) === 45000 &&
+     Array.isArray(state.financialPlan.fixedOverhead) &&
+     state.financialPlan.fixedOverhead.length === 3 &&
+     Array.isArray(state.financialPlan.subscriptions) &&
+     state.financialPlan.subscriptions.length === 2){
+    state.financialPlan.expectedMonthlyIncome = 0;
+    state.financialPlan.liquidSavings = 0;
+    state.financialPlan.fixedOverhead = [];
+    state.financialPlan.subscriptions = [];
+  }
   if(!state.healthData) state.healthData = { weightLog: [], workouts: [], sleepLog: [], waterLog: {}, stepsLog: {} };
   if(!state.planner) state.planner = { timeBlocks: {}, goalsHierarchy: { vision: '', yearly: [], quarterly: [], monthly: [] }, reviews: {} };
-  if(!state.lifeStatus) state.lifeStatus = { location: 'Cairo, Egypt', destination: 'Saudi Arabia', targetTravelDate: 'Late November 2026', expensesPaid: true, flightBooked: false, saudiPhone: false, currentDifficulty: 1, difficultyName: 'Level 1 — Normal' };
+  if(!state.lifeStatus) state.lifeStatus = {};
+  const oldLifeStatus = state.lifeStatus;
+  state.lifeStatus = {
+    homeBase: 'Egypt',
+    city: 'Cairo',
+    workMode: 'Hybrid',
+    careerRoute: 'Freelance + Remote Employment',
+    monthlyIncomeTargetMin: 30000,
+    monthlyIncomeTargetMax: 50000,
+    activeFocus: 'Client Acquisition',
+    currentDifficulty: oldLifeStatus.currentDifficulty || 1,
+    difficultyName: oldLifeStatus.difficultyName || 'Level 1 — Normal',
+    activeBossFocus: 'b5',
+    checkinHistory: Array.isArray(oldLifeStatus.checkinHistory) ? oldLifeStatus.checkinHistory : []
+  };
+  state.activeRoadmap = 'egypt_remote';
+  if(state.foundationProfile && Number(state.foundationProfile.totalMandatoryMinutes) === 220) state.foundationProfile.totalMandatoryMinutes = 480;
+  // Retire destination-specific records from active career views while preserving them in an archive.
+  const archived = state.archivedCareerRecords || {};
+  archived.applications = Array.isArray(archived.applications) ? archived.applications : [];
+  archived.contacts = Array.isArray(archived.contacts) ? archived.contacts : [];
+  archived.customTasks = Array.isArray(archived.customTasks) ? archived.customTasks : [];
+  const isLegacyDestinationRecord = value => /saudi|riyadh|jeddah|ksa|السعودية|الرياض|جدة|سعودي/i.test(JSON.stringify(value || {}));
+  if(state.jobHunt && Array.isArray(state.jobHunt.applications)){
+    const oldApps = state.jobHunt.applications.filter(isLegacyDestinationRecord);
+    if(oldApps.length) archived.applications.push(...oldApps);
+    state.jobHunt.applications = state.jobHunt.applications.filter(app => !isLegacyDestinationRecord(app));
+  }
+  if(state.network && Array.isArray(state.network.contacts)){
+    const oldContacts = state.network.contacts.filter(isLegacyDestinationRecord);
+    if(oldContacts.length) archived.contacts.push(...oldContacts);
+    state.network.contacts = state.network.contacts.filter(contact => !isLegacyDestinationRecord(contact));
+  }
+  if(Array.isArray(state.customTasks)){
+    const oldTasks = state.customTasks.filter(isLegacyDestinationRecord);
+    if(oldTasks.length) archived.customTasks.push(...oldTasks);
+    state.customTasks = state.customTasks.filter(task => !isLegacyDestinationRecord(task));
+  }
+  state.archivedCareerRecords = archived;
+  if(state.moneyProgress && Object.keys(state.moneyProgress).length){
+    state.archivedMoneyProgress = state.archivedMoneyProgress || state.moneyProgress;
+    state.moneyProgress = {};
+  }
+  if(state.planner){
+    const blocks = state.planner.timeBlocks || {};
+    Object.keys(blocks).forEach(key => {
+      const block = blocks[key];
+      if(block && /saudi|riyadh|jeddah|السعودية|الرياض|جدة/i.test(JSON.stringify(block))){
+        block.category = 'Client Acquisition';
+        block.title = 'Prospecting, Outreach & Proposal Follow-ups';
+      }
+    });
+    const isLegacyDefaultSchedule = Object.keys(blocks).length === 7 &&
+      blocks['13:00'] && blocks['13:00'].category === 'Bassem School' &&
+      blocks['16:00'] && blocks['16:00'].title === 'Prospecting, Outreach & Proposal Follow-ups';
+    if(isLegacyDefaultSchedule){
+      state.planner.timeBlocks = {
+        '08:00': { category: 'Health & Spiritual', title: 'Morning Routine, Fajr & Movement', active: true },
+        '09:00': { category: 'Client Acquisition', title: 'Prospecting, Personalized Outreach & Follow-ups', active: true },
+        '12:00': { category: 'Client Delivery', title: 'Campaign Setup, Optimization & Client Reporting', active: true },
+        '14:00': { category: 'Remote Job Pipeline', title: 'Remote Applications, Agency Partnerships & Interviews', active: true },
+        '15:00': { category: 'Business Operations', title: 'Portfolio, Proposals, Case Studies & Service Improvement', active: true },
+        '16:00': { category: 'AI & English Development', title: 'Practical Automation, Client Pitch & Communication Practice', active: true },
+        '18:00': { category: 'Physical Workout', title: 'Functional Calisthenics / Strength Routine', active: true },
+        '20:00': { category: 'Evening Review', title: 'Income Review, Expense Logging & Reflection', active: true }
+      };
+    }
+    const hierarchy = state.planner.goalsHierarchy || {};
+    ['yearly','quarterly','monthly'].forEach(tier => {
+      (Array.isArray(hierarchy[tier]) ? hierarchy[tier] : []).forEach(goal => {
+        if(goal && /saudi|riyadh|jeddah|السعودية|الرياض|جدة/i.test(JSON.stringify(goal))){
+          goal.title = tier === 'yearly' ? 'Build a Hybrid Career with 30,000–50,000 EGP Monthly Income' : 'Acquire Paying Egyptian Clients and Build Remote Income';
+          goal.why = 'Build reliable income through Egyptian clients, remote employment, and recurring freelance retainers.';
+          goal.progress = 0;
+          goal.status = 'in_progress';
+          goal.targetDate = tier === 'yearly' ? '2027' : 'January 2027';
+        }
+      });
+    });
+    if(hierarchy.vision && /saudi|riyadh|jeddah|السعودية|الرياض|جدة/i.test(hierarchy.vision)) hierarchy.vision = 'Independent Performance Marketing Professional & Future Digital Agency Founder';
+  }
+  if(state.weeklyBoss && typeof state.weeklyBoss === 'object'){
+    state.archivedWeeklyBossProgress = state.archivedWeeklyBossProgress || {};
+    ['wb3','wb5'].forEach(id => {
+      if(typeof state.weeklyBoss[id] !== 'undefined'){
+        state.archivedWeeklyBossProgress[id] = state.weeklyBoss[id];
+        delete state.weeklyBoss[id];
+      }
+    });
+  }
+  if(state.boss && state.boss.b1){
+    state.archivedRaidProgress = state.archivedRaidProgress || {};
+    state.archivedRaidProgress.legacyOverseasStudy = {
+      completedSteps: Array.isArray(state.boss.b1) ? state.boss.b1.filter(Boolean).length : 0,
+      totalSteps: Array.isArray(state.boss.b1) ? state.boss.b1.length : 0,
+      archived: true
+    };
+    delete state.boss.b1;
+  }
+  if(Array.isArray(state.systemUnlocks)){
+    const oldStudyUnlocks = state.systemUnlocks.filter(item => item && (item.bossId === 'b1' || item.bossId === 'b2'));
+    if(oldStudyUnlocks.length){
+      state.archivedSystemUnlocks = Array.isArray(state.archivedSystemUnlocks) ? state.archivedSystemUnlocks : [];
+      state.archivedSystemUnlocks.push(...oldStudyUnlocks);
+      state.systemUnlocks = state.systemUnlocks.filter(item => !item || (item.bossId !== 'b1' && item.bossId !== 'b2'));
+    }
+  }
+  if(state.boss && state.boss.b2){
+    state.archivedRaidProgress = state.archivedRaidProgress || {};
+    state.archivedRaidProgress.legacyRaid02 = {
+      completedSteps: Array.isArray(state.boss.b2) ? state.boss.b2.filter(Boolean).length : 0,
+      totalSteps: Array.isArray(state.boss.b2) ? state.boss.b2.length : 0,
+      archived: true
+    };
+    delete state.boss.b2;
+  }
+  if(state.projects){
+    if(state.projects.prj_linkedin_saudi && !state.projects.prj_linkedin_authority) state.projects.prj_linkedin_authority = state.projects.prj_linkedin_saudi;
+    if(state.projects.prj_linkedin_egypt && !state.projects.prj_linkedin_authority) state.projects.prj_linkedin_authority = state.projects.prj_linkedin_egypt;
+    delete state.projects.prj_linkedin_saudi;
+    delete state.projects.prj_linkedin_egypt;
+    if(state.projects.prj_relocation_fund && !state.projects.prj_emergency_fund) state.projects.prj_emergency_fund = state.projects.prj_relocation_fund;
+    delete state.projects.prj_relocation_fund;
+  }
 
   state.ver = SYSTEM_VERSION;
   state.lastModified = Date.now();
