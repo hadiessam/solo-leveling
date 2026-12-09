@@ -1884,3 +1884,11 @@ function updateEmergencyFund(amount){
   renderAll();
   log('FINANCE SAVED', 'Emergency savings updated: <b>' + S.emergencyFund.current.toLocaleString() + ' EGP</b>.');
 }
+
+function updateEmergencyFundTarget(amount){
+  if(!S.emergencyFund) S.emergencyFund = { target: 0, current: 0, currency: 'EGP' };
+  S.emergencyFund.target = Math.max(0, Number(amount) || 0);
+  save();
+  renderAll();
+  log('FINANCE TARGET UPDATED', 'Emergency savings target set to <b>' + S.emergencyFund.target.toLocaleString() + ' EGP</b>.');
+}
