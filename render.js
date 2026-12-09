@@ -2563,7 +2563,7 @@ function drawFinanceSection(){
       + '<div class="rb-item"><span class="rb-title">Home base</span><span class="rb-val">Egypt</span><span class="rb-sub">Local and remote work model</span></div>'
       + '<div class="rb-item"><span class="rb-title">Financial priority</span><span class="rb-val">Emergency reserve</span><span class="rb-sub">Build toward 3 months of essential expenses</span></div>'
       + '</div>'
-      + '<div class="runway-update-row"><input type="number" id="runwayInput" placeholder="Enter actual emergency savings (EGP)" value="' + current + '"><button class="btn" onclick="const val=$(\'runwayInput\').value; updateEmergencyFund(val);">Update Savings</button></div>'
+      + '<div class="runway-update-row"><input type="number" id="runwayInput" placeholder="Actual savings (EGP)" value="' + current + '"><input type="number" id="runwayTargetInput" placeholder="Savings target (EGP)" value="' + target + '"><button class="btn" onclick="updateEmergencyFund($(\'runwayInput\').value);">Update Savings</button><button class="btn secondary" onclick="updateEmergencyFundTarget($(\'runwayTargetInput\').value);">Update Target</button></div>'
       + '</div></div>';
     runwayContainer.innerHTML = html;
   }
