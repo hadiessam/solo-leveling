@@ -1877,10 +1877,10 @@ function saveJournalReflection(wins, blockers, lessons){
   log('JOURNAL SAVED', 'Daily reflection recorded (+15 XP).');
 }
 
-function updateRelocationBuffer(amount){
-  if(!S.relocationFund) S.relocationFund = { target: 120000, current: 0, currency: 'EGP' };
-  S.relocationFund.current = Math.max(0, parseInt(amount, 10) || 0);
+function updateEmergencyFund(amount){
+  if(!S.emergencyFund) S.emergencyFund = { target: 0, current: 0, currency: 'EGP' };
+  S.emergencyFund.current = Math.max(0, Number(amount) || 0);
   save();
   renderAll();
-  log('FINANCE SAVED', 'Saudi relocation runway: <b>' + S.relocationFund.current.toLocaleString() + ' EGP</b>.');
+  log('FINANCE SAVED', 'Emergency savings updated: <b>' + S.emergencyFund.current.toLocaleString() + ' EGP</b>.');
 }
