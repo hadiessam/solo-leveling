@@ -35,7 +35,7 @@ const COURSES = [
    practicalExercise:'Structure a mock Google Search campaign for a B2B SaaS or Education client with 3 ad groups and negative keywords.',
    status:'not_started', relatedGoal:'b2',
    url:'https://skillshop.withgoogle.com/', hours:'4-6h',
-   why:'You list Google Ads on your CV but your experience is Meta-first. This closes that gap and is the most expected credential for a media buyer in Egypt and the international remote.',
+   why:'You list Google Ads on your CV but your experience is Meta-first. This closes that gap for Egyptian employers and remote-first companies.',
    proof:'Free certificate, add to LinkedIn.'},
 
   {id:'c2', stage:1, name:'Google Analytics Certification (GA4)', platform:'Google Skillshop',
@@ -62,7 +62,7 @@ const COURSES = [
    provider:'TikTok Academy', category:'Paid Media',
    objective:'Understand short-form video auction mechanics, Spark Ads configuration, creative codes, and remote and international audience targeting on TikTok.',
    nextLesson:'TikTok Ads Manager: Creative Exchange, Instant Forms, and TikTok Pixel setup.',
-   practicalExercise:'Draft 3 creative concepts for TikTok Spark Ads tailored for Egyptian Gen Z and Millennial audiences.',
+   practicalExercise:'Draft 3 creative concepts for TikTok Spark Ads for an Egyptian e-commerce or education brand.',
    status:'not_started', relatedGoal:'b2',
    url:'https://ads.tiktok.com/business/en-US/academy', hours:'~2h exam',
    why:'TikTok is the fastest-growing paid channel in the remote and international and almost nobody in your market is certified on it. Immediate differentiator.',
@@ -72,10 +72,10 @@ const COURSES = [
    provider:'Snapchat for Business', category:'Paid Media',
    objective:'Master Snap Pixel, Story Ads, Collection Ads, and AR Lens sponsorship strategies dominating remote and international e-commerce and lead generation.',
    nextLesson:'Snap Focus: Snap Ads Formats, Story Ads, and Pixel Event Optimization.',
-   practicalExercise:'Configure a mock Snapchat Lead Generation campaign targeting Egypt and Egypt with Story Ad placements.',
+   practicalExercise:'Configure a mock Snapchat Lead Generation campaign targeting Egypt and remote markets with Story Ad placements.',
    status:'not_started', relatedGoal:'b2',
    url:'https://forbusiness.snapchat.com/resources/snapfocus', hours:'2-4h',
-   why:'Snapchat is a major channel in the remote and international specifically \u2014 far bigger there than in Egypt. Knowing it before you land is a genuine advantage.',
+   why:'Snapchat is a major channel in the international remote markets \u2014 far bigger there than in Egypt. Knowing it before you land is a genuine advantage.',
    proof:'Free certification.'},
 
   {id:'c6', stage:2, name:'Digital Advertising Certification', platform:'HubSpot Academy',
@@ -105,7 +105,7 @@ const COURSES = [
 
   {id:'c9', stage:2, name:'Excel Skills for Business', platform:'Coursera \u00b7 Macquarie University',
    url:'https://www.coursera.org/specializations/excel', hours:'~20h',
-   why:'Every performance marketing job in Egypt and the remote and international will test Excel. Pivot tables and reporting are assumed, not taught. Feeds directly into the automated reporting you will build in Make.',
+   why:'Every performance marketing job and serious client account will test Excel. Pivot tables and reporting are assumed, not taught. Feeds directly into the automated reporting you will build in Make.',
    proof:'Free to audit.'},
 
   {id:'c10', stage:3, name:'Inbound Marketing Certification', platform:'HubSpot Academy',
@@ -207,10 +207,10 @@ const COURSES = [
    why:'You will need to fix a broken landing page at 11pm before a launch. Knowing basic HTML means you can do it yourself instead of losing the client.',
    proof:'Free.'},
 
-  {id:'c27', stage:3, name:'Egyptian Business Culture', platform:'Expatica',
-   url:'https://academy.hubspot.com/courses/sales-training', hours:'~1h',
-   why:'How meetings actually run, how decisions get made, what the hierarchy means, and what is expected of you. Read it before you land, not after your first awkward week.',
-   proof:'Free.'},
+  {id:'c27', stage:3, name:'Egyptian SME Marketing & Client Acquisition', platform:'HubSpot Academy',
+   url:'https://academy.hubspot.com/courses/sales-training', hours:'~2h',
+   why:'Learn to qualify a business, understand its customer journey, run a discovery conversation, and present a practical marketing proposal to a local decision-maker.',
+   proof:'Free learning resources.'},
 
   /* --- NEW: PERFORMANCE MARKETING DEPTH --- */
   {id:'c28', stage:1, name:'Performance Marketing Manager (Full Path)', platform:'Markampus',
@@ -269,7 +269,7 @@ const DAILY_THEMES = [
   { day: 1, dayName: 'الإثنين (Monday)', title: 'Technical Tracking & Conversion Deep Dive', titleAr: 'التعمق التقني في التتبع والـ CAPI' },
   { day: 2, dayName: 'الثلاثاء (Tuesday)', title: 'Interview & Spoken Pitch Fluency', titleAr: 'طلاقة المقابلات والعرض بالإنجليزية' },
   { day: 3, dayName: 'الأربعاء (Wednesday)', title: 'Direct Income Action & Freelance Pitch', titleAr: 'عروض العمل الحر والتحصيل المالي' },
-  { day: 4, dayName: 'الخميس (Thursday)', title: 'Professional Outreach & Networking', titleAr: 'بناء العلاقات وشبكة المعارف الخليجية' },
+  { day: 4, dayName: 'الخميس (Thursday)', title: 'Professional Outreach & Networking', titleAr: 'بناء العلاقات وشبكة العملاء في مصر والعمل عن بُعد' },
   { day: 5, dayName: 'الجمعة (Friday)', title: 'Weekly Performance Audit & Reflection', titleAr: 'مراجعة أداء الأسبوع والتأمل' },
   { day: 6, dayName: 'السبت (Saturday)', title: 'Content Output & Portfolio Proof', titleAr: 'صناعة المحتوى وتوثيق البورتفوليو' }
 ];
@@ -322,8 +322,8 @@ const DAILY = [
    guide:'Open the Course Track tab and work on ONE module from Google Ads, GA4, or Meta Media Buying certification tracks.'},
 
   /* ---------- THEMATIC DAILY ROTATIONS (One dynamic focus per day of week) ---------- */
-  {id:'d13',t:1, name:'Sunday: Egypt & Remote Market Study — 20 min', sub:'Career', stat:'career', xp:10, rotDay:0,
-   guide:'SUNDAY FOCUS: Market Intelligence.\n\n• Search Wuzzuf, LinkedIn Jobs, and Bayt for "Media Buyer" and "Performance Marketer" in Egypt and Egypt.\n• Note salary ranges in EGP / EGP.\n• Identify in-demand keywords (CAPI, ROAS, Advantage+, GA4).\n• Note one gap in your CV to target this week.'},
+  {id:'d13',t:1, name:'Sunday: Egypt & Remote Opportunity Research — 20 min', sub:'Career', stat:'career', xp:10, rotDay:0,
+   guide:'SUNDAY FOCUS: Market Intelligence.\n\n• Search Wuzzuf and LinkedIn for Egyptian performance marketing roles, then review Upwork and remote-first company listings.\n• Record local salary ranges in EGP and remote contract ranges in the quoted currency.\n• Identify in-demand keywords (CAPI, ROAS, Advantage+, GA4).\n• Note one gap in your CV to target this week.'},
 
   {id:'d16',t:1, name:'Monday: Technical Tracking & Course Module', sub:'Skills', stat:'skills', xp:12, rotDay:1,
    guide:'MONDAY FOCUS: Technical Ad Mastery.\n\n• Spend 25 uninterrupted minutes studying Meta Conversions API (CAPI), Pixel deduplication, or Google Ads Search.\n• Complete one quiz or hands-on setup step in the Course Track.\n• High technical competency commands remote and international compensation.'},
@@ -358,10 +358,10 @@ const WEEKLY_THEMES = [
 const WEEKLY = [
   /* ---------- CORE WEEKLY ANCHORS (Active every week) ---------- */
   {id:'w7', t:1, name:'Weekly Strategic Review — Sunday', sub:'System', stat:'selfdev', xp:35, unlock:null, cycle:null,
-   guide:'Fifteen minutes, every Sunday, 5 non-negotiable questions:\n\n1. How many missions did I complete this week?\n2. What tangible progress was made toward Egypt?\n3. What failed or stalled, and why — honestly?\n4. What is the ONE single priority that matters most next week?\n5. What specific behavior or system am I changing?\n\nWrite the answers down in your reflections.'},
+   guide:'Fifteen minutes, every Sunday, 5 non-negotiable questions:\n\n1. How many missions did I complete this week?\n2. What measurable progress did I make in client acquisition, remote opportunities, and collected income?\n3. What failed or stalled, and why — honestly?\n4. What is the ONE single priority that matters most next week?\n5. What specific behavior or system am I changing?\n\nWrite the answers down in your reflections.'},
 
   {id:'w_audit', t:1, name:'7-Day Expense Audit & Budget Leak Check', sub:'Money', stat:'money', xp:30, unlock:null, cycle:null,
-   guide:'Open the Money Expenses Calendar and review every single pound spent over the past 7 days.\n\n• Calculate your total spend for the week.\n• Identify at least ONE unnecessary expense leak.\n• Check your remaining Runway toward the 120,000 EGP Egyptian emergency fund.\n\nFinancial discipline creates the runway for your move.'},
+   guide:'Open the Money Expenses Calendar and review every single pound spent over the past 7 days.\n\n• Calculate your total spend for the week.\n• Identify at least ONE unnecessary expense leak.\n• Check actual emergency savings and compare them with essential monthly expenses.\n\nFinancial discipline creates the runway for your move.'},
 
   {id:'w_eng', t:1, name:'English Writing Benchmark — 2 Submissions', sub:'Self-Development', stat:'selfdev', xp:40, unlock:null, cycle:null,
    guide:'Complete at least TWO full writing submissions on writeandimprove.com (B2 level).\n\n• Focus on eliminating repetitive grammar errors.\n• Note your CEFR score improvement.\n• Writing is your ONLY sub-B1 skill (currently at 33 A2). This weekly drill pushes you directly toward 43+ to achieve B2 overall.'},
@@ -377,7 +377,7 @@ const WEEKLY = [
    guide:'Analyze 2 active campaigns in the Meta Ad Library. Note hook angles, creative formats, and offer structures.'},
 
   {id:'w2', t:1, name:'Reach out to 1 senior media buyer or agency lead', sub:'Relationships', stat:'relations', xp:25, unlock:null, cycle:0,
-   guide:'Send a respectful, specific message to a working remote and international or Egypt media buyer. Ask one actionable question about regional campaign challenges.'},
+   guide:'Send a respectful, specific message to an Egyptian marketer, agency lead, or remote media buyer. Ask one actionable question about client acquisition or campaign delivery.'},
 
   /* ---------- CYCLE 1: Technical Tracking & Conversion Architecture ---------- */
   {id:'w_cyc1_1', t:1, name:'Meta CAPI & Pixel Event Match Quality audit', sub:'Skills', stat:'skills', xp:40, unlock:null, cycle:1,
@@ -389,8 +389,8 @@ const WEEKLY = [
   {id:'w_cyc1_3', t:1, name:'Complete 1 high-value certification module', sub:'Self-Development', stat:'selfdev', xp:30, unlock:null, cycle:1,
    guide:'Complete 1 full module from Google Ads Search, GA4, or Meta Media Buying certification tracks.'},
 
-  {id:'w8', t:1, name:'Research & map 5 target Egyptian agencies', sub:'Egyptian Prep', stat:'career', xp:35, unlock:null, cycle:1,
-   guide:'Identify 5 established performance marketing agencies in Egypt and Egypt. Log decision-makers and client niches in your pipeline database. Do NOT send premature applications until local Egyptian contact details are active.'},
+  {id:'w8', t:1, name:'Research & map 5 Egyptian agencies and remote-first employers', sub:'Client Acquisition', stat:'career', xp:35, unlock:null, cycle:1,
+   guide:'Identify 5 Egyptian agencies or remote-first employers. Record their client niches, services, decision-makers, and current hiring or partnership opportunities.'},
 
   /* ---------- CYCLE 2: Direct Revenue & Market Pitch Execution ---------- */
   {id:'w9', t:1, name:'Pitch 1 paid audit offer to a local business', sub:'Money', stat:'money', xp:45, unlock:null, cycle:2,
@@ -400,7 +400,7 @@ const WEEKLY = [
    guide:'Submit 2 well-crafted freelance proposals. Quote a specific timeline, clear deliverables, and highlight relevant past results.'},
 
   {id:'w6', t:1, name:'Deep research on 2 Egyptian marketing agencies', sub:'Career', stat:'career', xp:30, unlock:null, cycle:2,
-   guide:'Research 2 marketing agencies in Egypt or Egypt: client roster, recent campaigns, leadership team, and current hiring needs.'},
+   guide:'Research 2 Egyptian agencies or remote-first companies: service mix, client roster, recent campaigns, leadership team, and hiring or partnership needs.'},
 
   {id:'w_cyc2_4', t:1, name:'Mock interview technical pitch drill (Spoken English)', sub:'Career', stat:'career', xp:30, unlock:null, cycle:2,
    guide:'Record yourself answering: "Walk me through your campaign management process and how you optimized CPL from 130 to 50." Listen back and refine.'},
@@ -410,7 +410,7 @@ const WEEKLY = [
    guide:'Combine direct-response script, synthetic voiceover, dynamic auto-captions, and B-roll to create a high-converting 9:16 video ad.'},
 
   {id:'w_cyc3_2', t:1, name:'Audit CV for Egypt & Remote ATS Keywords', sub:'Career', stat:'career', xp:30, unlock:null, cycle:3,
-   guide:'Review your English CV against remote and international ATS standards: ensure quantifiable metrics, CAPI expertise, and clear readiness for career transition to Egypt.'},
+   guide:'Review your English CV for Egyptian and remote roles: emphasize verified results, campaign ownership, CAPI/GA4 skills, client communication, and measurable outcomes.'},
 
   {id:'w_cyc3_3', t:1, name:'Build 1 marketing automation workflow (Make / n8n)', sub:'Skills', stat:'skills', xp:35, unlock:null, cycle:3,
    guide:'Create an automated workflow connecting Meta Lead Ads to Google Sheets or CRM with instant notification routing.'},
@@ -456,23 +456,23 @@ const WEEKLY_RAID_BOSSES = [
       { text: 'التحقق من تتبع Meta Pixel و CAPI واختبار Deduplication في Events Manager', dmg: 300, xp: 75 },
       { text: 'مراجعة وتوثيق أحداث التحويل المخصصة (Custom Events) في GA4', dmg: 300, xp: 75 },
       { text: 'بناء شيت متكامل لتوزيع الميزانيات وتوقع الـ CPL و ROAS لكل حملة', dmg: 300, xp: 75 },
-      { text: 'نشر دراسة حالة فنية حول حل مشكلات التتبع في الإعلانات الخليجية', dmg: 300, xp: 75 }
+      { text: 'نشر دراسة حالة فنية حول حل مشكلات التتبع في الإعلانات المحلية والدولية', dmg: 300, xp: 75 }
     ]
   },
   {
     id: 'wb3',
     rank: 'A-RANK GATE',
     name: 'Gate of Ice: The ATS Dreadnought',
-    titleAr: 'فلتر التوظيف الخليجي الصارم (الروبوت الأوتوماتيكي)',
+    titleAr: 'فلتر التوظيف الاحترافي الصارم (الروبوت الأوتوماتيكي)',
     hp: 1200,
     avatar: 'assets/shadows/tusk.png',
-    lore: 'درع رقمي متجمد يستبعد السير الذاتية الضعيفة. يجب أن تثبت جاهزية سيرتك لاختراق أنظمة الفرز في الرياض.',
+    lore: 'درع رقمي متجمد يستبعد السير الذاتية الضعيفة. يجب أن تثبت جاهزية سيرتك لاجتياز أنظمة الفرز لدى الشركات المصرية والجهات التي توظف عن بُعد.',
     reward: 450,
     phases: [
-      { text: 'تحديث الـ CV الإنجليزي ومطابقته لكلمات ATS في 3 وظائف بالرياض', dmg: 300, xp: 75 },
-      { text: 'حصر وتوثيق 5 وكالات وشركات تسويق مستهدفة بالرياض وجدة (قاعدة بيانات الفرص — دون إرسال متسرع)', dmg: 300, xp: 75 },
+      { text: 'تحديث الـ CV الإنجليزي ومطابقته لكلمات ATS في 3 وظائف مصرية أو عن بُعد', dmg: 300, xp: 75 },
+      { text: 'حصر وتوثيق 5 وكالات تسويق مصرية أو شركات توظف عن بُعد (قاعدة بيانات الفرص)', dmg: 300, xp: 75 },
       { text: 'ممارسة 3 إجابات للمقابلات باللغة الإنجليزية بصوت عالٍ وتسجيلها', dmg: 300, xp: 75 },
-      { text: 'التفاعل وبناء تواصل احترافي مع 3 مديري تسويق خليجيين على LinkedIn', dmg: 300, xp: 75 }
+      { text: 'التفاعل وبناء تواصل احترافي مع 3 مديري تسويق أو أصحاب أعمال في مصر أو شركات عن بُعد على LinkedIn', dmg: 300, xp: 75 }
     ]
   },
   {
@@ -503,7 +503,7 @@ const WEEKLY_RAID_BOSSES = [
     phases: [
       { text: 'كتابة 3 سكريبتات إعلانية بزوايا مختلفة (ألم مباشر، إثبات اجتماعي، عرض محدود)', dmg: 300, xp: 75 },
       { text: 'مونتاج فيديو إعلاني قصير كامل على CapCut مع ترجمة ديناميكية وتأثيرات', dmg: 300, xp: 75 },
-      { text: 'تحليل 5 إعلانات ناجحة للمنافسين في مكتبة إعلانات Meta في السوق السعودي', dmg: 300, xp: 75 },
+      { text: 'تحليل 5 إعلانات ناجحة للمنافسين في مكتبة إعلانات Meta في السوق المصري', dmg: 300, xp: 75 },
       { text: 'تصميم قالبين كاروسيل (Carousel) تفاعلية قابلة للنشر على Canva Pro', dmg: 300, xp: 75 }
     ]
   },
@@ -603,7 +603,7 @@ const BOSSES = [
     ]
   },
   {
-    id: 'b4',
+    id: 'b5',
     raidId: 'raid_egypt_remote',
     name: 'BOSS RAID 02 — Egypt & Remote Income Breakthrough',
     nameAr: 'غارة الزعيم الثانية — اختراق الدخل والعمل عن بُعد من مصر',
@@ -651,7 +651,7 @@ const BOSSES = [
     steps: [
       'Define content niche & personal positioning (Performance Marketing & AI-Driven Growth)',
       'Establish 3 core content pillars (Campaign Case Studies, Marketing Breakdown, Building a Remote-Ready Career)',
-      'Research target audience pain points & common questions in the Egyptian and remote and international marketing space',
+      'Research target audience pain points & common questions in the Egyptian and international marketing space',
       'Build a 30-day content ideation repository with hooks and angles',
       'Master direct-response video scripting and structured storytelling frameworks',
       'Record 5 unlisted practice talking-head videos to calibrate eye contact, pacing, and tone',
@@ -708,7 +708,7 @@ const ASSESSMENT = [
   {title:'Your English, measured properly',
    body:'EF SET scored all four skills separately. This is the most useful thing you have learned about yourself this year:\n\nLISTENING 63 \u2014 C1 Advanced. You understand extended speech, films, idiomatic expressions. This is a genuinely strong skill and it is the reason you believed your English was fine. It is \u2014 one part of it.\n\nSPEAKING 50 \u2014 B1. One point from B2. Closer than you thought.\n\nREADING 48 \u2014 B1. Three points from B2.\n\nWRITING 33 \u2014 A2 Elementary. This is the problem. It is a full two levels below your listening.\n\nAverage 49, which reads as B1. But you are not a uniform B1. You are a C1 listener wearing a B1 label because of one skill.\n\nThe math: raise writing from 33 to 43 and your average hits 51. That is B2. One skill. Ten points.'},
   {title:'What is actually blocking you',
-   body:'Three things, in order of severity.\n\n1. MONEY. Two months with no income from the academy. This is the real emergency, not the level system. If it continues, the Egyptian move slips regardless of how good your CV is.\n\n2. HEALTH. 167 cm and 85 kg is a BMI of 30.5 \u2014 clinically obese. This is not a cosmetic issue. It affects energy, sleep quality, and how you perform in interviews and at work.\n\n3. WRITING. Not speaking \u2014 you said speaking was the problem and you were wrong about that. Writing scored 33 (A2) against your listening at 63 (C1). Every CV, every proposal, every LinkedIn post, every client report you will write in Egypt runs through the weakest of your four skills. Fix that one and the B2 label comes with it.'},
+   body:'Three things, in order of severity.\n\n1. MONEY. Two months with no income from the academy. This is the real emergency, not the level system. If it continues, your financial stability is delayed regardless of how good your CV is.\n\n2. HEALTH. 167 cm and 85 kg is a BMI of 30.5 \u2014 clinically obese. This is not a cosmetic issue. It affects energy, sleep quality, and how you perform in interviews and at work.\n\n3. WRITING. Not speaking \u2014 you said speaking was the problem and you were wrong about that. Writing scored 33 (A2) against your listening at 63 (C1). Every CV, every proposal, every LinkedIn post, every client report you will write in Egypt runs through the weakest of your four skills. Fix that one and the B2 label comes with it.'},
   {title:'What you are doing right',
    body:'A 434-day Duolingo streak is not a small thing. It proves you can hold a daily commitment longer than most people hold anything. The entire problem is that this discipline is currently pointed at Duolingo instead of at the things that move your life. Same muscle, wrong target.'},
   {title:'The honest rating',
@@ -1154,7 +1154,7 @@ const BOOKS = [
 
   {cat:'Money \u2014 Read These Two First', items:[
     {t:'The Richest Man in Babylon', a:'George S. Clason', yr:1926, mins:150, xp:300,
-     why:'The best book ever written on the basics: pay yourself first, live below your means, make money work. Told as short parables set in ancient Babylon. This is where your EGYPT FUND comes from.',
+     why:'The best book ever written on the basics: pay yourself first, live below your means, make money work. Told as short parables set in ancient Babylon. This is where your emergency savings habit begins.',
      read:'https://en.wikisource.org/wiki/The_Richest_Man_In_Babylon', src:'Wikisource'},
 
     {t:'The Wealth of Nations (selected chapters)', a:'Adam Smith', yr:1776, mins:'long', xp:250,
@@ -1360,7 +1360,7 @@ const SKILL_TREE = [
 
   {id:'google_sheets', n:'Google Sheets & Excel', type:'tool', priority:3, requires:[],
    target:'Pivot tables + reporting',
-   why:'Every performance marketing role in Egypt and the remote and international tests this. Recruiters assume it, they do not teach it. You already handle TL 171K of spend \u2014 this is how you present it properly.',
+   why:'Every performance marketing role and serious client account tests this. Recruiters assume it, they do not teach it. You already handle TL 171K of spend \u2014 this is how you present it properly.',
    learn:[
      {n:'Google\u2019s official Sheets training', u:'https://support.google.com/a/users/answer/9282959', w:'Free, straight from Google. Covers everything from basics to pivot tables.'},
      {n:'GCFGlobal \u2014 Excel tutorial', u:'https://edu.gcfglobal.org/en/excel/', w:'Gentle, well-made free tutorial. Good if spreadsheets feel intimidating.'},
@@ -1676,9 +1676,9 @@ const BADGES = [
    WEEKLY REVIEW — the Sunday checkpoint
    --------------------------------------------------------------- */
 const REVIEW_QS = [
-  {k:'done',  q:'1. Completed Work & Actual Progress: What did I actually accomplish this week across Egyptian prep and career deliverables?'},
+  {k:'done',  q:'1. Completed Work & Actual Progress: What did I actually accomplish this week across client work, career development, and income generation?'},
   {k:'eng',   q:'2. English Development (Recorded Evidence): Did I record my spoken answers? How did my pacing, pronunciation, and vocabulary sound?'},
-  {k:'egypt', q:'3. Career Readiness & Egyptian Transition Milestones: What progress was made on CV, portfolio case studies, and Egypt agency research?'},
+  {k:'income', q:'3. Client Acquisition & Income: How many qualified prospects, conversations, proposals, new clients, and collected payments did I generate?'},
   {k:'ai_content', q:'4. AI Automation & Content Projects: What scripts, CapCut reels, or automation workflows were tested or built?'},
   {k:'adjust', q:'5. Task Difficulty & Workload Adjustment: Were the tasks too hard, too easy, or just right? Do tasks need to be simplified or split?'},
   {k:'sustain', q:'6. Sustainability Check: Is the current 3.5–4 hour daily mandatory workload sustainable for me, or should I activate Recovery Mode?'}
@@ -1744,7 +1744,7 @@ const HABITS = [
 
 /* =====================================================================
    SOLO LEVELING: PERSONAL LIFE OS DATA ARCHITECTURE
-   Unified Central Strategic Direction: Egypt career transition & Career
+   Unified Central Strategic Direction: Egypt-Based Career & Financial Independence
    ===================================================================== */
 
 /* 1. EGYPT-BASED CAREER & FINANCIAL INDEPENDENCE MILESTONES */
@@ -1779,13 +1779,13 @@ const CAREER_MILESTONES = [
     targetDate: '2027-01-30',
     progress: 55,
     xpReward: 400,
-    desc: 'Establish top-tier positioning among Egyptian media buying agencies and remote and international hiring managers.',
+    desc: 'Establish strong positioning with Egyptian businesses, local agencies, and remote-first employers.',
     icon: 'user',
     projects: ['prj_ats_cv', 'prj_portfolio', 'prj_linkedin_authority'],
     objectives: [
       'Draft 100% ATS-compliant 1-page English resume matching remote and international agency standards.',
       'Launch online portfolio showcasing hero case studies and live analytics.',
-      'Establish weekly LinkedIn authority posting targeting Egypt/Egypt agencies.'
+      'Establish weekly LinkedIn authority posting that attracts Egyptian businesses, agency partners, and remote employers.'
     ],
     deliverables: [
       '100% ATS-friendly 1-page English CV focusing on ROI & scale',
@@ -1849,12 +1849,12 @@ const CAREER_MILESTONES = [
     icon: 'dollar',
     projects: ['prj_emergency_fund', 'prj_freelance_retainers'],
     objectives: [
-      'Accumulate dedicated 120,000 EGP career transition runway fund ($2,500 buffer).',
+      'Build an emergency reserve covering three months of essential living expenses.',
       'Maintain 30-day itemized expense discipline with zero unaccounted spending.',
       'Establish steady dollar freelance retainers on Upwork/Mostaql or direct clients.'
     ],
     deliverables: [
-      '120,000 EGP dedicated Egyptian career transition and emergency reserve',
+      'Emergency reserve covering three months of essential living expenses',
       '30-day itemized expense discipline (zero unaccounted spending)',
       'Established dollar freelance retainers (Upwork / Mostaql / direct)'
     ]
@@ -1947,7 +1947,7 @@ const LIFE_OS_PROJECTS = [
     notes: 'Never list generic duties; always state Action + Metric + Result.'
   },
   {
-    id: 'prj_linkedin_egypt',
+    id: 'prj_linkedin_authority',
     title: 'LinkedIn Authority & Egyptian Recruiter Outreach Pipeline',
     name: 'LinkedIn Authority & Egyptian Recruiter Outreach Pipeline',
     milestoneId: 'm2_brand',
@@ -1956,14 +1956,14 @@ const LIFE_OS_PROJECTS = [
     progress: 40,
     deadline: '2026-12-20',
     targetDate: '2026-12-20',
-    objective: 'Transform LinkedIn into an inbound recruiter magnet targeting Egypt/Egypt agencies and brands.',
-    desc: 'Transform LinkedIn into an inbound recruiter magnet targeting Egypt/Egypt agencies and brands.',
+    objective: 'Transform LinkedIn into a proof-driven professional presence that attracts Egyptian clients, agency partners, and remote employers.',
+    desc: 'Transform LinkedIn into an inbound recruiter magnet targeting Egypt and remote markets agencies and brands.',
     outcome: 'Weekly inbound messages from regional agency recruiters.',
     tasks: [
       { id: 't_li_1', text: 'Update Headline: Performance Marketing Specialist | Meta Ads & Lead Gen | $171K+ Spend Managed', name: 'Update Headline: Performance Marketing Specialist | Meta Ads & Lead Gen | $171K+ Spend Managed', done: true },
       { id: 't_li_2', text: 'Publish Case Study 1 as a LinkedIn carousel', name: 'Publish Case Study 1 as a LinkedIn carousel', done: false },
-      { id: 't_li_3', text: 'Connect with 15 Egyptian media directors and talent acquisition leads per week', name: 'Connect with 15 Egyptian media directors and talent acquisition leads per week', done: false },
-      { id: 't_li_4', text: 'Engage thoughtfully on top 5 Egyptian marketing agency posts daily', name: 'Engage thoughtfully on top 5 Egyptian marketing agency posts daily', done: false }
+      { id: 't_li_3', text: 'Connect with 15 Egyptian business owners, agency leads, and remote-work decision-makers per week', name: 'Connect with 15 Egyptian media directors and talent acquisition leads per week', done: false },
+      { id: 't_li_4', text: 'Engage thoughtfully with 5 relevant Egyptian business or marketing posts daily', name: 'Engage thoughtfully on top 5 Egyptian marketing agency posts daily', done: false }
     ],
     subtasks: [
       { id: 't_li_1', text: 'Update Headline: Performance Marketing Specialist | Meta Ads & Lead Gen | $171K+ Spend Managed', name: 'Update Headline: Performance Marketing Specialist | Meta Ads & Lead Gen | $171K+ Spend Managed', done: true },
@@ -2056,8 +2056,8 @@ const LIFE_OS_PROJECTS = [
   },
   {
     id: 'prj_career transition_fund',
-    title: 'Egyptian career transition Runway & Emergency Capital Buffer',
-    name: 'Egyptian career transition Runway & Emergency Capital Buffer',
+    title: 'Emergency Savings & Financial Stability Buffer',
+    name: 'Emergency Savings & Financial Stability Buffer',
     milestoneId: 'm5_finance',
     category: 'Finance',
     status: 'active',
@@ -2066,7 +2066,7 @@ const LIFE_OS_PROJECTS = [
     targetDate: '2027-06-30',
     objective: 'Accumulate a dedicated 120,000 EGP career transition and emergency runway through expense control and freelance income.',
     desc: 'Accumulate a dedicated 120,000 EGP career transition runway through expense control and freelance income.',
-    outcome: 'Financial peace of mind and flexibility when transitioning to Egypt.',
+    outcome: 'Financial peace of mind and flexibility while building stable income from Egypt.',
     tasks: [
       { id: 't_fin_1', text: 'Track daily itemized expenses consistently for 30 days', name: 'Track daily itemized expenses consistently for 30 days', done: true },
       { id: 't_fin_2', text: 'Identify and eliminate bottom 15% non-essential monthly expenses', name: 'Identify and eliminate bottom 15% non-essential monthly expenses', done: true },
@@ -2377,12 +2377,12 @@ const SKILL_MATRIX_DEF = [
 ];
 
 /* ---------------------------------------------------------------
-   EGYPT ARABIA career transition & LIFE STATUS CONFIGURATION
+   EGYPT-BASED CAREER & LIFE STATUS CONFIGURATION
    Updated to reflect Hadi's real situation:
    - Travel is imminent: Late November 2026 window
    - Major travel expenses ALREADY PAID & CLEARED
    - Flight booking pending final confirmation
-   - Egyptian phone number gated until arrival in Egypt
+   - No location-based restrictions apply to remote work or job applications
    --------------------------------------------------------------- */
 const CAREER_STATUS_CONFIG = {
   homeBase: 'Egypt',
@@ -2407,11 +2407,13 @@ const FOUNDATION_PROFILE = {
   
   /* Initial Daily Time Budgets (Flexible allocations, not rigid lists) */
   timeBudgets: [
-    { domain: 'English Development', minutes: 60, icon: 'mic', color: 'var(--sys-blue)', desc: 'Speaking analysis, interview drills, pronunciation, practical grammar' },
-    { domain: 'Career & Professional Skills', minutes: 60, icon: 'career', color: '#c084fc', desc: 'Case study writeups, ATS CV bullet refinement, campaign metrics' },
-    { domain: 'Egypt Transition', minutes: 45, icon: 'globe', color: 'var(--gold)', desc: 'Travel docs, flight search, Egypt agency mapping (no premature applications)' },
-    { domain: 'AI Automation', minutes: 35, icon: 'skills', color: 'var(--green)', desc: 'Google Sheets scripts, prompt engineering, automated reporting scenarios' },
-    { domain: 'Content Creation', minutes: 20, icon: 'shield', color: '#f472b6', desc: 'Ad script hooks, 60s video outlines, CapCut desktop workflow practice' },
+    { domain: 'English Development', minutes: 45, icon: 'mic', color: 'var(--sys-blue)', desc: 'Client pitches, discovery calls, professional writing, and clear communication' },
+    { domain: 'Career & Professional Skills', minutes: 45, icon: 'career', color: '#c084fc', desc: 'Portfolio proof, proposals, campaign metrics, and client communication' },
+    { domain: 'Client Acquisition & Sales', minutes: 120, icon: 'career', color: 'var(--gold)', desc: 'Prospecting, personalized outreach, discovery calls, proposals, and follow-ups' },
+    { domain: 'Client Delivery & Campaign Work', minutes: 90, icon: 'target', color: 'var(--green)', desc: 'Campaign setup, optimization, reporting, creative feedback, and client communication' },
+    { domain: 'Remote Job Pipeline', minutes: 60, icon: 'briefcase', color: '#38bdf8', desc: 'Remote applications, agency partnerships, networking, and interviews' },
+    { domain: 'AI Automation & Skill Practice', minutes: 45, icon: 'skills', color: 'var(--green)', desc: 'Build practical workflows that improve client delivery and save time' },
+    
     { domain: 'Germany Master\'s Research', minutes: 0, weeklySessions: '2x 30–45 min/week', icon: 'selfdev', color: '#38bdf8', desc: 'Non-daily strategic research (DAAD programs, ECTS requirements)' }
   ],
 
@@ -2428,7 +2430,7 @@ const FOUNDATION_PROFILE = {
     recoveryModeSupported: true
   },
 
-  /* Egypt Transition Pre-Travel Rules */
+  /* Egypt-Based Career Execution Rules */
   careerExecution: {
     currentPhase: 'Egypt-Based Income Generation',
     primaryMarket: 'Egypt',
@@ -2582,7 +2584,7 @@ const B1_B2_ENGLISH_TRACK = [
     duration: '20 min',
     objective: 'Draft a polite, high-converting professional follow-up email after a screening interview.',
     instructions: [
-      '1. Write a 120-word follow-up email to a Egypt agency recruiter.',
+      '1. Write a 120-word follow-up email to an Egyptian agency or remote employer.',
       '2. Include: gratitude for their time, reference to 1 specific topic discussed, reiteration of value.',
       '3. Use professional sign-offs ("Best regards", "Looking forward to hearing from you").'
     ],
