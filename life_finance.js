@@ -1,7 +1,7 @@
 /* =====================================================================
    SOLO LEVELING — EGYPT-BASED FINANCIAL PLANNING & RUNWAY
    Tracks real savings, actual expenses, recurring overhead, and income goals.
-   No relocation assumptions or pre-filled financial claims.
+   No travel assumptions or pre-filled financial claims.
    ===================================================================== */
 
 const FinanceSystem = (function(){
