@@ -1,7 +1,7 @@
 ﻿/* =====================================================================
    SOLO LEVELING — PLAYER SYSTEM  ·  DATA LAYER
    Edit THIS file to change missions, courses, rewards, phrases.
-   Nothing here affects saved progress.
+   XP and historical records are preserved; replaced objectives are archived and new objectives start with fresh progress.
    ===================================================================== */
 
 /* ---------------------------------------------------------------
@@ -1417,7 +1417,7 @@ const SKILL_TREE = [
   /* ---- TIER 5: MARKET (requires all above) ---- */
   {id:'egypt_client_sales', n:'Egyptian Client Acquisition & Business Communication', type:'career', priority:9, requires:['negotiation','pl_cashflow'],
    target:'Learn before your first client meeting',
-   why:'How meetings actually run, how decisions get made, what the hierarchy means, how to qualify prospects and present a clear service offer. Practice before your first discovery call.',
+   why:'Learn how to qualify Egyptian businesses, uncover their acquisition problems, run discovery calls, present a scoped proposal, and agree on measurable outcomes.',
    learn:[
      {n:'Expatica \u2014 Egyptian client communication', u:'https://academy.hubspot.com/courses/sales-training', w:'Practical, honest, free. Read it before your first interview.'},
      {n:'Egyptian market research and business directories', u:'https://www.gafi.gov.eg/', w:'The plan driving every major hiring decision in the country. Know it \u2014 it will come up in interviews.'},
