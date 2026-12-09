@@ -118,6 +118,7 @@ const TaskEngine = (function(){
 
     // Ensure healthy daily category balance across 6 missions
     const pillarFilters = [
+      m => m.sub === 'Client Acquisition',
       m => m.sub === 'English',
       m => m.sub === 'Learning',
       m => m.sub === 'Career' || m.sub === 'Projects',
