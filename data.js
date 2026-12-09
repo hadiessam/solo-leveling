@@ -322,19 +322,19 @@ const DAILY = [
    guide:'Open the Course Track tab and work on ONE module from Google Ads, GA4, or Meta Media Buying certification tracks.'},
 
   /* ---------- THEMATIC DAILY ROTATIONS (One dynamic focus per day of week) ---------- */
-  {id:'d13',t:1, name:'Sunday: Egypt & Remote Opportunity Research — 20 min', sub:'Career', stat:'career', xp:10, rotDay:0,
+  {id:'d13_egypt_remote',t:1, name:'Sunday: Egypt & Remote Opportunity Research — 20 min', sub:'Career', stat:'career', xp:10, rotDay:0,
    guide:'SUNDAY FOCUS: Market Intelligence.\n\n• Search Wuzzuf and LinkedIn for Egyptian performance marketing roles, then review Upwork and remote-first company listings.\n• Record local salary ranges in EGP and remote contract ranges in the quoted currency.\n• Identify in-demand keywords (CAPI, ROAS, Advantage+, GA4).\n• Note one gap in your CV to target this week.'},
 
   {id:'d16',t:1, name:'Monday: Technical Tracking & Course Module', sub:'Skills', stat:'skills', xp:12, rotDay:1,
    guide:'MONDAY FOCUS: Technical Ad Mastery.\n\n• Spend 25 uninterrupted minutes studying Meta Conversions API (CAPI), Pixel deduplication, or Google Ads Search.\n• Complete one quiz or hands-on setup step in the Course Track.\n• Strong technical competency improves your value to Egyptian employers and remote clients.'},
 
-  {id:'d14',t:1, name:'Tuesday: English Interview Answers Out Loud', sub:'Career', stat:'career', xp:10, rotDay:2,
-   guide:'TUESDAY FOCUS: Spoken Pitch Fluency.\n\n• Practise out loud: "Tell me about yourself and your track record."\n• Speak with conviction in English: 27 programs managed, 11,406 leads, TL 15.06 blended CPL.\n• Record 90 seconds, listen back, and eliminate pauses.'},
+  {id:'d14_client_pitch',t:1, name:'Tuesday: English Client Pitch Practice', sub:'Career', stat:'career', xp:10, rotDay:2,
+   guide:'TUESDAY FOCUS: Spoken Pitch Fluency.\n\n• Practise out loud: "How would you help an Egyptian business generate more qualified leads?"\n• Speak with conviction in English: 27 programs managed, 11,406 leads, TL 15.06 blended CPL.\n• Record 90 seconds, listen back, and eliminate pauses.'},
 
-  {id:'d12',t:1, name:'Wednesday: Direct Income Action (100 EGP Test)', sub:'Money', stat:'money', xp:10, rotDay:3,
-   guide:'WEDNESDAY FOCUS: Monetization Action.\n\n• Find ONE realistic way to bring in income: pitch a paid audit, bid on a Mostaql gig, or sell a tailored service.\n• Send the message or submit the proposal today.\n• Proving you can generate income breaks financial paralysis.'},
+  {id:'d12',t:1, name:'Wednesday: Direct Income Action — Paid Offer or Proposal', sub:'Money', stat:'money', xp:10, rotDay:3,
+   guide:'WEDNESDAY FOCUS: Monetization Action.\n\n• Find ONE realistic way to bring in income: pitch a paid audit, bid on a Mostaql gig, or sell a tailored service.\n• Send the message or submit the proposal today.\n• Proving you can generate income builds confidence and a repeatable sales habit.'},
 
-  {id:'d26',t:1, name:'Thursday: Egyptian Client & Agency Outreach', sub:'Relationships', stat:'relations', xp:8, rotDay:4,
+  {id:'d26_egypt_outreach',t:1, name:'Thursday: Egyptian Client & Agency Outreach', sub:'Relationships', stat:'relations', xp:8, rotDay:4,
    guide:'THURSDAY FOCUS: Network Expansion.\n\n• Have ONE real professional conversation today: call or voice-note a fellow marketer, mentor, or family member.\n• Engage meaningfully on a post by a senior marketing leader or media buyer.\n• Genuine professional relationships create referrals, partnerships, and remote opportunities.'},
 
   {id:'d15',t:1, name:'Friday: English Speaking Fluency Drill — 15 min', sub:'Self-Development', stat:'selfdev', xp:10, rotDay:5,
@@ -352,7 +352,7 @@ const WEEKLY_THEMES = [
   { id: 0, name: 'Proof & Case Studies Evolution', nameAr: 'المرحلة الأولى: هندسة دراسات الحالة والإثبات الرقمي' },
   { id: 1, name: 'Technical Tracking & Conversion Architecture', nameAr: 'المرحلة الثانية: البنية التحتية للتتبع و Conversions API' },
   { id: 2, name: 'Direct Revenue & Market Pitch Execution', nameAr: 'المرحلة الثالثة: العروض المباشرة وتحصيل الدخل المستقل' },
-  { id: 3, name: 'Creative Automation & ATS Optimization', nameAr: 'المرحلة الرابعة: الأتمتة الإبداعية وتجهيز السيرة للخليج' }
+  { id: 3, name: 'Creative Automation & ATS Optimization', nameAr: 'المرحلة الرابعة: الأتمتة الإبداعية وتجهيز السيرة للفرص المحلية وعن بُعد' }
 ];
 
 const WEEKLY = [
@@ -361,7 +361,7 @@ const WEEKLY = [
    guide:'Fifteen minutes, every Sunday, 5 non-negotiable questions:\n\n1. How many missions did I complete this week?\n2. What measurable progress did I make in client acquisition, remote opportunities, and collected income?\n3. What failed or stalled, and why — honestly?\n4. What is the ONE single priority that matters most next week?\n5. What specific behavior or system am I changing?\n\nWrite the answers down in your reflections.'},
 
   {id:'w_audit', t:1, name:'7-Day Expense Audit & Budget Leak Check', sub:'Money', stat:'money', xp:30, unlock:null, cycle:null,
-   guide:'Open the Money Expenses Calendar and review every single pound spent over the past 7 days.\n\n• Calculate your total spend for the week.\n• Identify at least ONE unnecessary expense leak.\n• Check actual emergency savings and compare them with essential monthly expenses.\n\nFinancial discipline creates the runway for your move.'},
+   guide:'Open the Money Expenses Calendar and review every single pound spent over the past 7 days.\n\n• Calculate your total spend for the week.\n• Identify at least ONE unnecessary expense leak.\n• Check actual emergency savings and compare them with essential monthly expenses.\n\nFinancial discipline creates stability while you build recurring income.'},
 
   {id:'w_eng', t:1, name:'English Writing Benchmark — 2 Submissions', sub:'Self-Development', stat:'selfdev', xp:40, unlock:null, cycle:null,
    guide:'Complete at least TWO full writing submissions on writeandimprove.com (B2 level).\n\n• Focus on eliminating repetitive grammar errors.\n• Note your CEFR score improvement.\n• Writing is your ONLY sub-B1 skill (currently at 33 A2). This weekly drill pushes you directly toward 43+ to achieve B2 overall.'},
@@ -389,7 +389,7 @@ const WEEKLY = [
   {id:'w_cyc1_3', t:1, name:'Complete 1 high-value certification module', sub:'Self-Development', stat:'selfdev', xp:30, unlock:null, cycle:1,
    guide:'Complete 1 full module from Google Ads Search, GA4, or Meta Media Buying certification tracks.'},
 
-  {id:'w8', t:1, name:'Research & map 5 Egyptian agencies and remote-first employers', sub:'Client Acquisition', stat:'career', xp:35, unlock:null, cycle:1,
+  {id:'w8_egypt_remote_pipeline', t:1, name:'Research & map 5 Egyptian agencies and remote-first employers', sub:'Client Acquisition', stat:'career', xp:35, unlock:null, cycle:1,
    guide:'Identify 5 Egyptian agencies or remote-first employers. Record their client niches, services, decision-makers, and current hiring or partnership opportunities.'},
 
   /* ---------- CYCLE 2: Direct Revenue & Market Pitch Execution ---------- */
@@ -399,7 +399,7 @@ const WEEKLY = [
   {id:'w_cyc2_2', t:1, name:'Submit 2 customized proposals on Mostaql / Upwork', sub:'Money', stat:'money', xp:35, unlock:null, cycle:2,
    guide:'Submit 2 well-crafted freelance proposals. Quote a specific timeline, clear deliverables, and highlight relevant past results.'},
 
-  {id:'w6', t:1, name:'Deep research on 2 Egyptian marketing agencies', sub:'Career', stat:'career', xp:30, unlock:null, cycle:2,
+  {id:'w6_remote_agency_research', t:1, name:'Deep research on 2 Egyptian marketing agencies', sub:'Career', stat:'career', xp:30, unlock:null, cycle:2,
    guide:'Research 2 Egyptian agencies or remote-first companies: service mix, client roster, recent campaigns, leadership team, and hiring or partnership needs.'},
 
   {id:'w_cyc2_4', t:1, name:'Mock interview technical pitch drill (Spoken English)', sub:'Career', stat:'career', xp:30, unlock:null, cycle:2,
@@ -409,7 +409,7 @@ const WEEKLY = [
   {id:'w_cyc3_1', t:1, name:'Produce 1 AI video ad variant in CapCut', sub:'Skills', stat:'skills', xp:35, unlock:null, cycle:3,
    guide:'Combine direct-response script, synthetic voiceover, dynamic auto-captions, and B-roll to create a high-converting 9:16 video ad.'},
 
-  {id:'w_cyc3_2', t:1, name:'Audit CV for Egypt & Remote ATS Keywords', sub:'Career', stat:'career', xp:30, unlock:null, cycle:3,
+  {id:'w_cyc3_2_egypt_remote', t:1, name:'Audit CV for Egypt & Remote ATS Keywords', sub:'Career', stat:'career', xp:30, unlock:null, cycle:3,
    guide:'Review your English CV for Egyptian and remote roles: emphasize verified results, campaign ownership, CAPI/GA4 skills, client communication, and measurable outcomes.'},
 
   {id:'w_cyc3_3', t:1, name:'Build 1 marketing automation workflow (Make / n8n)', sub:'Skills', stat:'skills', xp:35, unlock:null, cycle:3,
@@ -1949,7 +1949,7 @@ const LIFE_OS_PROJECTS = [
   {
     id: 'prj_linkedin_authority',
     title: 'LinkedIn Authority & Egyptian Client and Remote Opportunity Pipeline',
-    name: 'LinkedIn Authority & Egyptian Recruiter Outreach Pipeline',
+    name: 'LinkedIn Authority & Egyptian Client and Remote Opportunity Pipeline',
     milestoneId: 'm2_brand',
     category: 'Career',
     status: 'active',
@@ -2076,7 +2076,7 @@ const LIFE_OS_PROJECTS = [
     subtasks: [
       { id: 't_fin_1', text: 'Track daily itemized expenses consistently for 30 days', name: 'Track daily itemized expenses consistently for 30 days', done: true },
       { id: 't_fin_2', text: 'Identify and eliminate bottom 15% non-essential monthly expenses', name: 'Identify and eliminate bottom 15% non-essential monthly expenses', done: true },
-      { id: 't_fin_3_emergency', text: 'Set up dedicated career transition savings ledger', name: 'Set up dedicated career transition savings ledger', done: false },
+      { id: 't_fin_3_emergency', text: 'Set up an emergency savings ledger and define a three-month reserve target', name: 'Set up an emergency savings ledger and define a three-month reserve target', done: false },
       { id: 't_fin_4', text: 'Generate first 10,000 EGP in freelance retainers', name: 'Generate first 10,000 EGP in freelance retainers', done: false }
     ],
     notes: 'Financial discipline buys career choices and eliminates desperation.'
