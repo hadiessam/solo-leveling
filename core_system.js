@@ -317,12 +317,30 @@ function repairState(state){
         block.title = 'Prospecting, Outreach & Proposal Follow-ups';
       }
     });
+    const isLegacyDefaultSchedule = Object.keys(blocks).length === 7 &&
+      blocks['13:00'] && blocks['13:00'].category === 'Bassem School' &&
+      blocks['16:00'] && blocks['16:00'].title === 'Prospecting, Outreach & Proposal Follow-ups';
+    if(isLegacyDefaultSchedule){
+      state.planner.timeBlocks = {
+        '08:00': { category: 'Health & Spiritual', title: 'Morning Routine, Fajr & Movement', active: true },
+        '09:00': { category: 'Client Acquisition', title: 'Prospecting, Personalized Outreach & Follow-ups', active: true },
+        '12:00': { category: 'Client Delivery', title: 'Campaign Setup, Optimization & Client Reporting', active: true },
+        '14:00': { category: 'Remote Job Pipeline', title: 'Remote Applications, Agency Partnerships & Interviews', active: true },
+        '15:00': { category: 'Business Operations', title: 'Portfolio, Proposals, Case Studies & Service Improvement', active: true },
+        '16:00': { category: 'AI & English Development', title: 'Practical Automation, Client Pitch & Communication Practice', active: true },
+        '18:00': { category: 'Physical Workout', title: 'Functional Calisthenics / Strength Routine', active: true },
+        '20:00': { category: 'Evening Review', title: 'Income Review, Expense Logging & Reflection', active: true }
+      };
+    }
     const hierarchy = state.planner.goalsHierarchy || {};
     ['yearly','quarterly','monthly'].forEach(tier => {
       (hierarchy[tier] || []).forEach(goal => {
         if(goal && /saudi|riyadh|jeddah|السعودية|الرياض|جدة/i.test(JSON.stringify(goal))){
           goal.title = tier === 'yearly' ? 'Build a Hybrid Career with 15,000–25,000 EGP Monthly Income' : 'Acquire Paying Egyptian Clients and Build Remote Income';
           goal.why = 'Build reliable income through Egyptian clients, remote employment, and recurring freelance retainers.';
+          goal.progress = 0;
+          goal.status = 'in_progress';
+          goal.targetDate = tier === 'yearly' ? '2027' : 'January 2027';
         }
       });
     });
