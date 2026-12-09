@@ -314,6 +314,15 @@ function repairState(state){
     });
     if(hierarchy.vision && /saudi|riyadh|jeddah|السعودية|الرياض|جدة/i.test(hierarchy.vision)) hierarchy.vision = 'Independent Performance Marketing Professional & Future Digital Agency Founder';
   }
+  if(state.weeklyBoss && typeof state.weeklyBoss === 'object'){
+    state.archivedWeeklyBossProgress = state.archivedWeeklyBossProgress || {};
+    ['wb2','wb3','wb5'].forEach(id => {
+      if(typeof state.weeklyBoss[id] !== 'undefined'){
+        state.archivedWeeklyBossProgress[id] = state.weeklyBoss[id];
+        delete state.weeklyBoss[id];
+      }
+    });
+  }
   if(state.boss && state.boss.b2){
     state.archivedRaidProgress = state.archivedRaidProgress || {};
     state.archivedRaidProgress.legacyRaid02 = {
