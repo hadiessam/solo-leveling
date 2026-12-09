@@ -2553,9 +2553,11 @@ function drawFinanceSection(){
     const current = Math.max(0, Number(fund.current) || 0);
     const target = Math.max(0, Number(fund.target) || 0);
     const pct = target > 0 ? Math.min(100, Math.round((current / target) * 100)) : 0;
+    const legacyNote = fund.previousBalanceNeedsVerification ? '<div class="hint">A previous savings figure of EGP ' + Number(fund.previousUnverifiedBalance || 0).toLocaleString() + ' was preserved for reference but is not counted until you verify and enter it above.</div>' : '';
     let html = '<div class="panel">'
       + '<div class="st"><h2>Emergency Savings & Financial Runway</h2><span class="tag gold-num">' + (target ? current.toLocaleString() + ' / ' + target.toLocaleString() + ' EGP (' + pct + '%)' : 'SET YOUR REAL TARGET') + '</span></div>'
       + '<div class="hint">Track the money you actually have, your monthly essential expenses, and the savings buffer that protects you while building reliable income. Do not count uncollected invoices as income.</div>'
+      + legacyNote
       + '<div class="runway-widget">'
       + (target ? '<div class="bar" style="height:14px;margin-bottom:14px;"><i style="width:' + pct + '%;background:linear-gradient(90deg,var(--gold),#ffe066);"></i></div>' : '')
       + '<div class="runway-breakdown-grid">'
