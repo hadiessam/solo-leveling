@@ -876,7 +876,7 @@ function cloudLoad(){
           dayIndex: 1,
           foundationActive: true,
           recoveryMode: false,
-          totalMandatoryMinutes: 220,
+          totalMandatoryMinutes: 480,
           englishAssessed: false,
           englishEstimatedLevel: 'B1/B2',
           completedFoundationDays: 0,
@@ -1207,7 +1207,7 @@ if(!S.foundationProfile){
     dayIndex: 1,
     foundationActive: true,
     recoveryMode: false,
-    totalMandatoryMinutes: 220,
+    totalMandatoryMinutes: 480,
     englishAssessed: false,
     englishEstimatedLevel: 'B1/B2',
     completedFoundationDays: 0,
@@ -1608,7 +1608,7 @@ function toggleRecoveryMode(){
 
 /* Returns the active daily priorities list:
    - If Recovery Mode is active: returns 2-3 gentle tasks (~35 min) to protect streak
-   - Days 1-14 Foundation Phase: strictly 3-5 tasks (target 4) matching ~220 min budget
+   - Days 1-14 Foundation Phase: strictly 3-5 priority missions within an 8-hour workday
    - Days 15+: 5-7 tasks upon verified consistency
    - Hard cap: Never exceeds 10 tasks
    - Prioritizes income-generating missions, client outreach and practical career execution */
