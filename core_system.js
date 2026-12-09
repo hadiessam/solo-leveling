@@ -321,7 +321,7 @@ function repairState(state){
   if(state.projects){
     if(state.projects.prj_linkedin_egypt && !state.projects.prj_linkedin_authority) state.projects.prj_linkedin_authority = state.projects.prj_linkedin_egypt;
     delete state.projects.prj_linkedin_egypt;
-    if(state.projects.prj_relocation_fund && !state.projects.prj_emergency_fund) state.projects.prj_emergency_fund = state.projects.prj_career_transition_fund;
+    if(state.projects.prj_relocation_fund && !state.projects.prj_emergency_fund) state.projects.prj_emergency_fund = state.projects.prj_relocation_fund;
     delete state.projects.prj_relocation_fund;
   }
 
