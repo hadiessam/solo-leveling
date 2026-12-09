@@ -1016,7 +1016,7 @@ function drawLibrary(){
         + '<div class="bkFoot">'
         +   '<span class="bkSrc">'+(b.src ? esc(b.src) : '')+'</span>'
         +   '<span class="bkXp">+'+b.xp+' XP</span>'
-        +   (b.read ? '<a class="btn readBtn" href="'+b.read+'" target="_blank" rel="noopener">READ FREE &#8599;</a>' : '')
+        +   (b.read && /^https:\/\/www\.gutenberg\.org\/ebooks\/\d+\/?$/.test(b.read) ? '<a class="btn readBtn" href="'+b.read+'" target="_blank" rel="noopener">READ FREE &#8599;</a>' : '')
         +   '<button class="btn doneBtn '+(done?'on':'')+'" onclick="toggleBook(\''+k+'\')">'
         +     (done ? ic('check',14) + ' READ' : 'MARK AS READ')+'</button>'
         + '</div>'
@@ -1950,8 +1950,10 @@ function switchPortal(portalId, targetTabId){
   switchTab(chosenTab);
 }
 
-function switchTab(tabId){
+function switchTab(tabId, recordHistory = true){
   const cleanId = (tabId === 'tasks') ? 'daily' : tabId;
+  if (!$(cleanId)?.classList.contains('page')) return;
+  if(recordHistory && typeof history !== 'undefined' && location.hash!=='#'+cleanId) history.pushState(null,'','#'+cleanId);
   let ownerPortal = null;
   for(const pid in PORTALS){
     if(PORTALS[pid].tabs.some(t => t.id === cleanId)){
@@ -1960,7 +1962,7 @@ function switchTab(tabId){
     }
   }
 
-  if(ownerPortal && ownerPortal !== currentPortal){
+  if(ownerPortal && (ownerPortal !== currentPortal || !$('subnavContainer')?.children.length)){
     currentPortal = ownerPortal;
     document.querySelectorAll('.portal-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.portal === ownerPortal);
@@ -1974,6 +1976,7 @@ function switchTab(tabId){
   }
 
   currentActiveTab = cleanId;
+  if(window.WorkspaceUI) WorkspaceUI.navigation(cleanId);
 
   document.querySelectorAll('.subnav-pill').forEach(p => {
     p.classList.toggle('active', p.dataset.page === cleanId);
@@ -1984,7 +1987,7 @@ function switchTab(tabId){
   });
 
   const bg = (PORTALS[ownerPortal] && PORTALS[ownerPortal].bg) || 'assets/bg/bg-system-gate.jpg';
-  setBG(bg);
+  if(!window.WorkspaceUI?.pages[cleanId]) setBG(bg);
 
   sfx('tab');
   drawTab(cleanId);
@@ -2004,6 +2007,7 @@ function renderAll(){
 }
 
 function drawTab(page){
+  if(window.WorkspaceUI && WorkspaceUI.pages[page]) { WorkspaceUI.render(page); return; }
   switch(page){
     case 'dash':       drawDashboardLifeOS(); break;
     case 'lifestatus': drawLifeCommandCenter(); break;
@@ -2047,10 +2051,10 @@ function boot(){
 
   /* 2. Render initial portal smoothly */
   const initialHash = (location.hash || '').replace('#','');
-  if (initialHash && $(initialHash)) {
-    switchTab(initialHash);
+  if (initialHash && $(initialHash)?.classList.contains('page')) {
+    switchTab(initialHash, false);
   } else {
-    switchPortal('dash', 'dash');
+    switchTab('overview', false);
   }
   drawHUD();
 

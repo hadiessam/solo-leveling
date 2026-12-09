@@ -20,6 +20,18 @@ let expSelectedDate = null;
 let expSearchQuery = '';
 let expFilterCat = 'all';
 
+function expenseRows(date){
+  const bucket=S.expenses?.[date];
+  if(Array.isArray(bucket)) return bucket;
+  return bucket?.total!=null ? [{amount:Number(bucket.total),category:'other',note:'Historical daily total'}] : [];
+}
+
+function canEditExpenseDay(date) {
+  if(!S.expenses?.[date] || Array.isArray(S.expenses[date])) return true;
+  alert('This date has a historical daily total. Its original record is read-only.');
+  return false;
+}
+
 function initExpenseNav(){
   const now = new Date();
   if(expNavYear === null || expNavMonth === null){
@@ -133,10 +145,10 @@ function drawExpenseCalendar(){
   if(S && S.expenses){
     Object.keys(S.expenses).forEach(function(k){
       if(k.startsWith(mPrefix)){
-        const list = S.expenses[k] || [];
+        const list = expenseRows(k);
         if(list.length > 0){
           loggedDaysCount++;
-          list.forEach(function(e){ monthTotal += (e.amount || 0); });
+          list.forEach(function(e){ monthTotal += AgencyOS.expenseAmount(e); });
         }
       }
     });
@@ -170,8 +182,8 @@ function drawExpenseCalendar(){
   /* days */
   for(let day = 1; day <= daysInMonth; day++){
     const dateKey = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-    const expenses = (S && S.expenses && S.expenses[dateKey]) || [];
-    const total = expenses.reduce(function(sum, e){ return sum + (e.amount || 0); }, 0);
+    const expenses = expenseRows(dateKey);
+    const total = expenses.reduce(function(sum, e){ return sum + AgencyOS.expenseAmount(e); }, 0);
     const isToday = (dateKey === dayKey());
     const isSelected = (dateKey === expSelectedDate);
     const hasExpenses = expenses.length > 0;
@@ -194,7 +206,7 @@ function drawExpenseCalendar(){
     html += '<div class="exp-cal-day-num">' + day + (isToday ? ' <span class="exp-today-badge">TODAY</span>' : '') + '</div>';
 
     if(hasExpenses){
-      if(total <= 0.02){
+      if(total === 0){
         html += '<span class="exp-cal-total zero">0 EGP</span>';
       } else {
         html += '<span class="exp-cal-total">' + total.toFixed(0) + ' EGP</span>';
@@ -214,8 +226,8 @@ function drawExpenseCalendar(){
 
   /* selected date inspector & fast logger */
   const activeSelected = expSelectedDate || dayKey();
-  const selectedExpenses = (S && S.expenses && S.expenses[activeSelected]) || [];
-  const selectedTotal = selectedExpenses.reduce(function(sum, e){ return sum + (e.amount || 0); }, 0);
+  const selectedExpenses = expenseRows(activeSelected);
+  const selectedTotal = selectedExpenses.reduce(function(sum, e){ return sum + AgencyOS.expenseAmount(e); }, 0);
 
   html += '<div class="exp-day-inspector">';
   html += '<div class="exp-inspector-header">';
@@ -234,7 +246,7 @@ function drawExpenseCalendar(){
       html += '<div class="exp-note">' + esc(exp.note || 'No note') + '</div>';
       html += '<div class="exp-cat-badge" style="color:' + cat.color + '">' + cat.label + '</div>';
       html += '</div>';
-      html += '<span class="exp-amount">' + (exp.amount || 0).toFixed(2) + ' EGP</span>';
+      html += '<span class="exp-amount">' + AgencyOS.expenseAmount(exp).toFixed(2) + ' EGP</span>';
       html += '<button class="exp-delete" title="Delete record" onclick="deleteExpense(\'' + activeSelected + '\', ' + i + ')">×</button>';
       html += '</div>';
     });
@@ -282,16 +294,17 @@ function drawExpenseCalendar(){
 function logZeroSpendDay(dateKey){
   const targetDate = dateKey || expSelectedDate || dayKey();
   if(!S.expenses) S.expenses = {};
+  if(!canEditExpenseDay(targetDate)) return;
   if(!S.expenses[targetDate]) S.expenses[targetDate] = [];
   
   // Check if zero spend already logged
-  const hasZero = S.expenses[targetDate].some(e => e.amount <= 0.02);
+  const hasZero = S.expenses[targetDate].some(e => AgencyOS.expenseAmount(e) === 0);
   if(hasZero){
     alert('Zero spend already logged for ' + targetDate + '.');
     return;
   }
   
-  S.expenses[targetDate].push({ amount: 0.01, note: "i didn't spend anything today", category: "other" });
+  S.expenses[targetDate].push({ amount: 0, note: "i didn't spend anything today", category: "other" });
   addXP(5, 'money', false, 'expense');
   log('ZERO SPEND', 'Logged <b>0 EGP</b> on ' + targetDate + '. Financial discipline shield maintained (+5 XP).');
   save();
@@ -324,6 +337,7 @@ function addQuickExpense(dateKey){
   }
 
   if(!S.expenses) S.expenses = {};
+  if(!canEditExpenseDay(dateKey)) return;
   if(!S.expenses[dateKey]) S.expenses[dateKey] = [];
 
   S.expenses[dateKey].push({ amount: amount, note: note, category: category });
@@ -350,6 +364,7 @@ function addExpense(){
   }
 
   if(!S.expenses) S.expenses = {};
+  if(!canEditExpenseDay(date)) return;
   if(!S.expenses[date]) S.expenses[date] = [];
 
   S.expenses[date].push({ amount: amount, note: note, category: category });
@@ -363,7 +378,7 @@ function addExpense(){
 }
 
 function deleteExpense(dateKey, index){
-  if(!S.expenses || !S.expenses[dateKey]) return;
+  if(!S.expenses || !S.expenses[dateKey] || !canEditExpenseDay(dateKey)) return;
   const removed = S.expenses[dateKey][index];
   S.expenses[dateKey].splice(index, 1);
   if(S.expenses[dateKey].length === 0){
@@ -391,10 +406,10 @@ function drawExpenseSummary(){
   const categoryTotals = {};
 
   Object.keys(S.expenses || {}).forEach(function(dateKey){
-    const list = S.expenses[dateKey] || [];
+    const list = expenseRows(dateKey);
     let dayTotal = 0;
     list.forEach(function(exp){
-      const amt = exp.amount || 0;
+      const amt = AgencyOS.expenseAmount(exp);
       dayTotal += amt;
       allTimeTotal += amt;
       if(dateKey.startsWith(viewPrefix)){
@@ -405,7 +420,7 @@ function drawExpenseSummary(){
 
     if(dateKey.startsWith(viewPrefix)){
       loggedDaysInView++;
-      if(dayTotal <= 0.05){
+      if(list.length && dayTotal === 0){
         zeroSpendDays++;
       }
     }
@@ -490,12 +505,12 @@ function drawExpenseSearchLedger(){
   const allEntries = [];
   if(S && S.expenses){
     Object.keys(S.expenses).forEach(function(dateKey){
-      const list = S.expenses[dateKey] || [];
+      const list = expenseRows(dateKey);
       list.forEach(function(e, idx){
         allEntries.push({
           date: dateKey,
           index: idx,
-          amount: e.amount || 0,
+          amount: AgencyOS.expenseAmount(e),
           note: e.note || '',
           category: e.category || 'other'
         });

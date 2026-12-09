@@ -4,14 +4,19 @@
    Bump CACHE when you change any file, otherwise the phone serves the old one.
    ===================================================================== */
 
-const CACHE   = 'solo-leveling-v53-egypt-remote';
+const CACHE   = 'solo-leveling-v53-agency-release-2';
 
 /* code + markup — these MUST always be fresh */
 const CORE = [
   './',
   './index.html',
   './styles.css',
-  './seed_data.js',
+  './workspace.css',
+  './workspace_catalog.js',
+  './workspace_model.js',
+  './workspace_ui.js',
+  './assets/agency-gate.webp',
+  './assets/agency-gate-mobile.webp',
   './data.js',
   './vocab.js',
   './icons.js',
@@ -51,19 +56,6 @@ const MEDIA = [
   './assets/shadows/char4.jpg',
   './assets/shadows/char5.jpg',
   './assets/shadows/char6.jpg',
-  './assets/bg/bg-dashboard.jpg',
-  './assets/bg/bg-system-gate.jpg',
-  './assets/bg/bg-shadow-realm.jpg',
-  './assets/bg/bg-hunter-status.jpg',
-  './assets/bg/bg-academy-training.jpg',
-  './assets/bg/bg-daily.jpg',
-  './assets/bg/bg-weekly.jpg',
-  './assets/bg/bg-boss.jpg',
-  './assets/bg/bg-hunter.jpg',
-  './assets/bg/bg-roadmap.jpg',
-  './assets/bg/bg-vault.jpg',
-  './assets/bg/bg-guide.jpg',
-  './assets/bg/bg-status.jpg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/maskable-512.png',
@@ -86,10 +78,11 @@ self.addEventListener('install', e => {
          app never updates. */
       Promise.all(ALL.map(u =>
         net(new Request(u)).then(res => {
-          if(res && res.status === 200 && res.type === 'basic') cache.put(u, res.clone());
-        }).catch(() => {})
+          if(!res.ok) throw new Error('Could not cache ' + u);
+          return cache.put(u, res.clone());
+        }).catch(error => { if(CORE.includes(u)) throw error; })
       ))
-    ).then(() => self.skipWaiting())
+    )
   );
 });
 
@@ -97,7 +90,7 @@ self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(k => k !== CACHE).map(k => caches.delete(k))
+        keys.filter(k => k.startsWith('solo-leveling-') && k !== CACHE).map(k => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -144,8 +137,8 @@ self.addEventListener('fetch', e => {
         return res;
       }).catch(() =>
         caches.open(CACHE).then(cache =>
-          cache.match(req).then(hit =>
-            hit || (isNavigate ? cache.match('./index.html') : null) ||
+          cache.match(req).then(async hit =>
+            hit || (isNavigate ? await cache.match('./index.html') : null) ||
             new Response('', { status: 504, statusText: 'Offline' })
           )
         )

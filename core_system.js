@@ -226,6 +226,7 @@ function repairState(state){
   if(!state.dailyMissions || typeof state.dailyMissions !== 'object') state.dailyMissions = { date: '', ids: [] };
   if(!state.dailyVocabulary || typeof state.dailyVocabulary !== 'object') state.dailyVocabulary = { date: '', words: [] };
   // Migrate the retired travel fund without treating its old default as verified savings.
+  if (state.ver >= SYSTEM_VERSION && state.stateVersion >= CURRENT_STATE_VERSION) return state;
   if(!state.emergencyFund) state.emergencyFund = { target: 0, current: 0, currency: 'EGP' };
   if(state.relocationFund){
     const oldFund = state.relocationFund;

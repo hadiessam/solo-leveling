@@ -37,7 +37,7 @@
 
       // 1. Check if daily rollover or midnight reflection needed (22:00 - 05:00)
       if (hour >= 22 || hour < 5) {
-        if (window.FinanceSystem && S.expenses && (!S.expenses.history || S.expenses.history.length === 0)) {
+        if (window.FinanceSystem && !S.expenses?.[SystemClock.dayKey()]?.length) {
           return {
             title: 'Daily Expense Audit & Night Log',
             category: 'Finance & Recovery',
@@ -228,7 +228,7 @@
             <span style="color: #f59e0b; font-weight: 700;">CURRENT BLOCK:</span> ${blockName}
           </div>
           <div>
-            <span style="color: #10b981; font-weight: 700;">SYSTEM:</span> v52 UNIFIED ENGINE (OFFLINE-FIRST)
+            <span style="color: #10b981; font-weight: 700;">SYSTEM:</span> v53 AGENCY WORKSPACE
           </div>
         </div>
       `;
