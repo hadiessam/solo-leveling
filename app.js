@@ -115,7 +115,7 @@ if(!S.lifeStatus){
     activeFocus: 'Client Acquisition',
     currentDifficulty: 1,
     difficultyName: 'Level 1 — Normal',
-    activeBossFocus: 'b4',
+    activeBossFocus: 'b5',
     checkinHistory: []
   };
 }
@@ -869,7 +869,7 @@ function cloudLoad(){
           activeFocus: 'Client Acquisition',
           currentDifficulty: 1,
           difficultyName: 'Level 1 — Normal',
-          activeBossFocus: 'b4',
+          activeBossFocus: 'b5',
           checkinHistory: []
         };
         if(!S.foundationProfile) S.foundationProfile = {
