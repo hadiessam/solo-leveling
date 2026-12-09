@@ -4,7 +4,7 @@
    Cairo Timezone SystemClock Authority, Event Bus, and Error Isolation.
    ===================================================================== */
 
-const SYSTEM_VERSION = 52;
+const SYSTEM_VERSION = 53;
 const CURRENT_STATE_VERSION = 6;
 
 /* ---------------------------------------------------------------------
@@ -225,10 +225,52 @@ function repairState(state){
 
   if(!state.dailyMissions || typeof state.dailyMissions !== 'object') state.dailyMissions = { date: '', ids: [] };
   if(!state.dailyVocabulary || typeof state.dailyVocabulary !== 'object') state.dailyVocabulary = { date: '', words: [] };
-  if(!state.relocationFund) state.relocationFund = { target: 120000, current: 0, currency: 'EGP' };
+  // Migrate the retired travel fund without treating its old default as verified savings.
+  if(!state.emergencyFund){
+    const oldFund = state.relocationFund || {};
+    const oldCurrent = Math.max(0, Number(oldFund.current) || 0);
+    state.emergencyFund = {
+      target: 0,
+      current: 0,
+      currency: 'EGP',
+      previousBalanceNeedsVerification: oldCurrent > 0,
+      previousUnverifiedBalance: oldCurrent
+    };
+  }
+  delete state.relocationFund;
   if(!state.healthData) state.healthData = { weightLog: [], workouts: [], sleepLog: [], waterLog: {}, stepsLog: {} };
   if(!state.planner) state.planner = { timeBlocks: {}, goalsHierarchy: { vision: '', yearly: [], quarterly: [], monthly: [] }, reviews: {} };
-  if(!state.lifeStatus) state.lifeStatus = { location: 'Cairo, Egypt', destination: 'Saudi Arabia', targetTravelDate: 'Late November 2026', expensesPaid: true, flightBooked: false, saudiPhone: false, currentDifficulty: 1, difficultyName: 'Level 1 — Normal' };
+  if(!state.lifeStatus) state.lifeStatus = {};
+  const oldLifeStatus = state.lifeStatus;
+  state.lifeStatus = {
+    homeBase: 'Egypt',
+    city: 'Cairo',
+    workMode: 'Hybrid',
+    careerRoute: 'Freelance + Remote Employment',
+    monthlyIncomeTargetMin: 15000,
+    monthlyIncomeTargetMax: 25000,
+    activeFocus: 'Client Acquisition',
+    currentDifficulty: oldLifeStatus.currentDifficulty || 1,
+    difficultyName: oldLifeStatus.difficultyName || 'Level 1 — Normal',
+    activeBossFocus: 'b4',
+    checkinHistory: Array.isArray(oldLifeStatus.checkinHistory) ? oldLifeStatus.checkinHistory : []
+  };
+  state.activeRoadmap = 'egypt_remote';
+  if(state.boss && state.boss.b2){
+    state.archivedRaidProgress = state.archivedRaidProgress || {};
+    state.archivedRaidProgress.legacyRaid02 = {
+      completedSteps: Array.isArray(state.boss.b2) ? state.boss.b2.filter(Boolean).length : 0,
+      totalSteps: Array.isArray(state.boss.b2) ? state.boss.b2.length : 0,
+      archived: true
+    };
+    delete state.boss.b2;
+  }
+  if(state.projects){
+    if(state.projects.prj_linkedin_egypt && !state.projects.prj_linkedin_authority) state.projects.prj_linkedin_authority = state.projects.prj_linkedin_egypt;
+    delete state.projects.prj_linkedin_egypt;
+    if(state.projects.prj_career_transition_fund && !state.projects.prj_emergency_fund) state.projects.prj_emergency_fund = state.projects.prj_career_transition_fund;
+    delete state.projects.prj_career_transition_fund;
+  }
 
   state.ver = SYSTEM_VERSION;
   state.lastModified = Date.now();
