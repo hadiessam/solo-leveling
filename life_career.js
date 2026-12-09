@@ -10,23 +10,7 @@ const CareerSystem = (function(){
     if(!S) return;
     if(!S.jobHunt){
       S.jobHunt = {
-        applications: [
-          {
-            id: 'job_sample_1',
-            company: 'Sample Egyptian Agency',
-            role: 'Senior Performance Marketing Specialist',
-            location: 'Egypt / Remote',
-            salary: 'EGP 15,000–25,000',
-            dateApplied: '',
-            status: 'Researching', // Saved, Researching, Applied, HR Screen, Technical, Final, Offer, Rejected
-            cvVersion: 'v3_Performance_Marketing_ATS.pdf',
-            jobUrl: '',
-            contact: 'HR Talent Acquisition / Marketing Director',
-            nextAction: 'Finalize ATS CV and out-loud campaign defense drill',
-            nextActionDate: '2026-11-15',
-            notes: 'Illustrative target employer; replace with a real prospect before applying.'
-          }
-        ],
+        applications: [],
         targetRoles: ['Senior Performance Marketing Specialist', 'Media Buyer', 'Paid Ads Lead'],
         metrics: {}
       };
@@ -64,7 +48,7 @@ const CareerSystem = (function(){
           },
           {
             id: 'q_why_this_role',
-            category: 'Regional Alignment & Career',
+            category: 'Egypt & Remote Career Fit',
             question: 'Why should an Egyptian or remote-first company hire you for this performance marketing role?',
             keyPoints: [
               'Business value: You can connect campaign strategy, lead quality, and measurable commercial outcomes.',
@@ -112,21 +96,7 @@ const CareerSystem = (function(){
     }
 
     if(!S.network){
-      S.network = {
-        contacts: [
-          {
-            id: 'net_1',
-            name: 'Senior Agency Director',
-            company: 'Egyptian or Remote-First Marketing Agency',
-            role: 'Managing Director',
-            country: 'Egypt',
-            relationship: 'Recruiter / Hiring Manager',
-            lastContact: '2026-10-20',
-            nextFollowUp: '2026-11-20',
-            notes: 'Expressed strong interest in performance marketers with direct educational lead generation experience.'
-          }
-        ]
-      };
+      S.network = { contacts: [] };
     }
   }
 
