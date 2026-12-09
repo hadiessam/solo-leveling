@@ -4,7 +4,7 @@
    Bump CACHE when you change any file, otherwise the phone serves the old one.
    ===================================================================== */
 
-const CACHE   = 'solo-leveling-v52-unified-core';
+const CACHE   = 'solo-leveling-v53-egypt-remote';
 
 /* code + markup — these MUST always be fresh */
 const CORE = [
