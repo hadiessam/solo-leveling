@@ -25,7 +25,7 @@ All notable changes to the Solo Leveling Life OS project are documented in this 
   - Workout logger (sets, reps, exercise weight).
   - Sleep duration & quality tracker with 0–100 deterministic Recovery Score.
 - **Career & Job Hunt HQ (`life_career.js`):**
-  - Target agency pipeline for Riyadh & Jeddah.
+  - Target agency and employer pipeline for local and remote opportunities.
   - Interview Arena question bank with performance marketing drills (Meta Ads scaling, CAPI, attribution).
   - Portfolio HQ documenting Turkish TL 171K spend and 11,406 leads generated.
   - Networking CRM with follow-up reminders and +15 XP rewards.
@@ -35,7 +35,7 @@ All notable changes to the Solo Leveling Life OS project are documented in this 
   - Multi-cadence review system (Daily, Weekly, Monthly, Quarterly, Yearly).
 - **Finance & Liquid Runway (`life_finance.js`):**
   - Liquid savings runway in months and days.
-  - Saudi Relocation Fund milestone tracker (100% Cleared & Paid).
+  - Financial runway and savings milestone tracker.
 - **Second Brain, ADRs & Lessons Learned (`life_brain.js`):**
   - Playbook notes with full-text search and tag filtering.
   - Architectural Decision Records (ADRs) tracking decisions and outcomes.
