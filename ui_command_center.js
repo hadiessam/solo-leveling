@@ -57,38 +57,45 @@
         };
       }
 
-      // 2. High Energy & Morning (06:00 - 13:00): Core Deep Work
-      // Prioritize client acquisition, Bassem School, or high-value career deliverables
+      // 2. Income-generating daily missions always outrank passive learning.
+      if (window.getDailyPriorities) {
+        const priorities = window.getDailyPriorities();
+        const pending = priorities.find(p => !(S.daily && S.daily[p.id]));
+        if (pending) {
+          return {
+            title: pending.name,
+            category: pending.sub || 'Daily Execution',
+            icon: '🎯',
+            reason: pending.guide || 'Complete the highest-priority practical mission before optional learning.',
+            actionLabel: 'Complete Mission',
+            actionFn: `window.toggleLifeOSTask('${pending.id}', event)`
+          };
+        }
+      }
+
+      // 3. High Energy: use the remaining deep-work capacity for technical mastery.
       if (energy === 'high') {
         if (window.BassemEngine && S.bassemProgress) {
           const nextLesson = window.BassemEngine.getNextIncompleteLesson();
           if (nextLesson) {
             return {
-              title: `Bassem Raid Boss: ${nextLesson.title}`,
+              title: `Bassem School: ${nextLesson.title}`,
               category: 'AI Digital Marketing',
               icon: '⚔️',
-              reason: `Deal damage to Raid Boss (${nextLesson.xp} XP). Phase: ${nextLesson.phaseTitle || 'Mastery'}. High cognitive energy match.`,
-              actionLabel: 'Attack Boss (Lesson)',
+              reason: `Use remaining high-focus time to strengthen a skill that improves client delivery (${nextLesson.xp} XP).`,
+              actionLabel: 'Open Lesson',
               actionFn: `window.BassemEngine.completeLesson('${nextLesson.id}')`
             };
           }
         }
-
-        // Check if top daily priority incomplete
-        if (window.getDailyPriorities) {
-          const priorities = window.getDailyPriorities();
-          const pending = priorities.find(p => !(S.daily && S.daily[p.id]));
-          if (pending) {
-            return {
-              title: pending.name,
-              category: 'Daily Priority',
-              icon: '🎯',
-              reason: `Foundation Day Task: ${pending.why || 'Core daily progression objective'}. Takes ~${pending.duration || '25 min'}.`,
-              actionLabel: 'Complete Quest',
-              actionFn: `window.toggleLifeOSTask('${pending.id}', event)`
-            };
-          }
-        }
+        return {
+          title: 'Build a Client Acquisition Asset',
+          category: 'Business Development',
+          icon: '📈',
+          reason: 'Use your best focus window to improve an offer, audit template, proposal, or case study that supports paid work.',
+          actionLabel: 'Open Business Projects',
+          actionFn: "window.goTab('roadmap')"
+        };
       }
 
       // 3. Medium Energy: English Practice or Daily Missions
