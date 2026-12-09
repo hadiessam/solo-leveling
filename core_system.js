@@ -355,6 +355,23 @@ function repairState(state){
       }
     });
   }
+  if(state.boss && state.boss.b1){
+    state.archivedRaidProgress = state.archivedRaidProgress || {};
+    state.archivedRaidProgress.legacyOverseasStudy = {
+      completedSteps: Array.isArray(state.boss.b1) ? state.boss.b1.filter(Boolean).length : 0,
+      totalSteps: Array.isArray(state.boss.b1) ? state.boss.b1.length : 0,
+      archived: true
+    };
+    delete state.boss.b1;
+  }
+  if(Array.isArray(state.systemUnlocks)){
+    const oldStudyUnlocks = state.systemUnlocks.filter(item => item && item.bossId === 'b1');
+    if(oldStudyUnlocks.length){
+      state.archivedSystemUnlocks = Array.isArray(state.archivedSystemUnlocks) ? state.archivedSystemUnlocks : [];
+      state.archivedSystemUnlocks.push(...oldStudyUnlocks);
+      state.systemUnlocks = state.systemUnlocks.filter(item => !item || item.bossId !== 'b1');
+    }
+  }
   if(state.boss && state.boss.b2){
     state.archivedRaidProgress = state.archivedRaidProgress || {};
     state.archivedRaidProgress.legacyRaid02 = {
