@@ -226,18 +226,29 @@ function repairState(state){
   if(!state.dailyMissions || typeof state.dailyMissions !== 'object') state.dailyMissions = { date: '', ids: [] };
   if(!state.dailyVocabulary || typeof state.dailyVocabulary !== 'object') state.dailyVocabulary = { date: '', words: [] };
   // Migrate the retired travel fund without treating its old default as verified savings.
-  if(!state.emergencyFund){
-    const oldFund = state.relocationFund || {};
+  if(!state.emergencyFund) state.emergencyFund = { target: 0, current: 0, currency: 'EGP' };
+  if(state.relocationFund){
+    const oldFund = state.relocationFund;
     const oldCurrent = Math.max(0, Number(oldFund.current) || 0);
-    state.emergencyFund = {
-      target: 0,
-      current: 0,
-      currency: 'EGP',
-      previousBalanceNeedsVerification: oldCurrent > 0,
-      previousUnverifiedBalance: oldCurrent
-    };
+    if(oldCurrent > 0 && Number(state.emergencyFund.current || 0) === 0){
+      state.emergencyFund.previousBalanceNeedsVerification = true;
+      state.emergencyFund.previousUnverifiedBalance = oldCurrent;
+    }
+    delete state.relocationFund;
   }
-  delete state.relocationFund;
+  // Remove known placeholder financial defaults from the previous version.
+  if(state.financialPlan &&
+     Number(state.financialPlan.expectedMonthlyIncome) === 12000 &&
+     Number(state.financialPlan.liquidSavings) === 45000 &&
+     Array.isArray(state.financialPlan.fixedOverhead) &&
+     state.financialPlan.fixedOverhead.length === 3 &&
+     Array.isArray(state.financialPlan.subscriptions) &&
+     state.financialPlan.subscriptions.length === 2){
+    state.financialPlan.expectedMonthlyIncome = 0;
+    state.financialPlan.liquidSavings = 0;
+    state.financialPlan.fixedOverhead = [];
+    state.financialPlan.subscriptions = [];
+  }
   if(!state.healthData) state.healthData = { weightLog: [], workouts: [], sleepLog: [], waterLog: {}, stepsLog: {} };
   if(!state.planner) state.planner = { timeBlocks: {}, goalsHierarchy: { vision: '', yearly: [], quarterly: [], monthly: [] }, reviews: {} };
   if(!state.lifeStatus) state.lifeStatus = {};
@@ -252,7 +263,7 @@ function repairState(state){
     activeFocus: 'Client Acquisition',
     currentDifficulty: oldLifeStatus.currentDifficulty || 1,
     difficultyName: oldLifeStatus.difficultyName || 'Level 1 — Normal',
-    activeBossFocus: 'b4',
+    activeBossFocus: 'b5',
     checkinHistory: Array.isArray(oldLifeStatus.checkinHistory) ? oldLifeStatus.checkinHistory : []
   };
   state.activeRoadmap = 'egypt_remote';
@@ -268,8 +279,8 @@ function repairState(state){
   if(state.projects){
     if(state.projects.prj_linkedin_egypt && !state.projects.prj_linkedin_authority) state.projects.prj_linkedin_authority = state.projects.prj_linkedin_egypt;
     delete state.projects.prj_linkedin_egypt;
-    if(state.projects.prj_career_transition_fund && !state.projects.prj_emergency_fund) state.projects.prj_emergency_fund = state.projects.prj_career_transition_fund;
-    delete state.projects.prj_career_transition_fund;
+    if(state.projects.prj_relocation_fund && !state.projects.prj_emergency_fund) state.projects.prj_emergency_fund = state.projects.prj_career_transition_fund;
+    delete state.projects.prj_relocation_fund;
   }
 
   state.ver = SYSTEM_VERSION;
