@@ -842,15 +842,15 @@ function drawBosses(){
       + '<div class="steps">'
       + b.steps.map((s, i) => {
           const isDone = !!st[i];
-          const isGated = b.id === 'b2' && i >= 9 && (!S.lifeStatus || !S.lifeStatus.saudiPhone);
+          const isGated = false;
           let stageLabel = '';
           if (b.stages) {
             const foundStage = b.stages.find(stg => i === stg.stepsRange[0]);
             if (foundStage) {
-              const isLockedStage = foundStage.gated && (!S.lifeStatus || !S.lifeStatus.saudiPhone);
+              const isLockedStage = !!foundStage.gated;
               stageLabel = '<div class="boss-stage-divider ' + (isLockedStage ? 'locked' : '') + '">'
                 + '<span class="bsd-name">' + esc(foundStage.name) + '</span>'
-                + (isLockedStage ? '<span class="bsd-lock-badge">&#128274; LOCKED (REQUIRES SAUDI PHONE)</span>' : '<span class="bsd-status-badge">&#9889; ACTIVE PHASE</span>')
+                + (isLockedStage ? '<span class="bsd-lock-badge">&#128274; LOCKED UNTIL PREVIOUS STAGE COMPLETE</span>' : '<span class="bsd-status-badge">&#9889; ACTIVE PHASE</span>')
                 + '</div>';
             }
           }
@@ -902,77 +902,69 @@ function drawCourses(){
    ROADMAP
    --------------------------------------------------------------------- */
 const CHAPTERS = [
-  {id:'c1', lvl:1,  name:'Chapter 1 \u2014 The Awakening',
-   req:'Where you are now. Build the foundation: faith, health, English, reading, phone discipline.',
-   missions:['Fajr on time','15-minute home workout','30 minutes of English','30 minutes of reading','No phone in the morning'],
+  {id:'c1', lvl:1, name:'Chapter 1 — The Awakening',
+   req:'Build the foundation: daily discipline, health, English, portfolio proof, and a clear service offer.',
+   missions:['Set a realistic work schedule','Finalize one primary service offer','Prepare two verified case studies','Create a prospect tracker','Start daily client outreach'],
    paths:[
-     {n:'EGYPT', w:'Stay and build. Land the first paid local job \u2014 salary in EGP, stability first. This is the primary path right now.'},
-     {n:'UAE', w:'The Gulf option that is NOT Saudi. Dubai media buyer roles pay AED 8,000\u201315,000 and the employer sponsors the visa.'},
-     {n:'REMOTE', w:'Dollar income from home. Upwork + Mostaql + Khamsat. No visa, no flight, no risk.'},
-     {n:'SAUDI', w:'ON HOLD. Travel advisory Level 3, Level 4 near Yemen, airport incident 10 Oct 2026. Revisit when safe.'}]},
+     {n:'EGYPT', w:'Home base. Focus on Egyptian businesses, local agencies, and paid projects with clear deliverables.'},
+     {n:'REMOTE', w:'Build income from clients and employers anywhere. Use a strong portfolio, tailored proposals, and consistent follow-ups.'},
+     {n:'INTERNATIONAL', w:'Serve international clients remotely when the scope, payment method, and communication expectations are clear.'}]},
 
-  {id:'c2', lvl:5,  name:'Chapter 2 \u2014 The Hunt',
-   req:'Money starts moving. The Egypt job search begins and the freelance income grows alongside it.',
-   missions:['Log daily expenses','Save into the EGYPT FUND','Egypt market study','Practise interview answers'],
+  {id:'c2', lvl:5, name:'Chapter 2 — The Hunt',
+   req:'Turn professional experience into active sales conversations and first paid work.',
+   missions:['Build a list of 50 qualified prospects','Audit 10 business pages or ad accounts','Send 30 personalized outreach messages','Complete discovery calls','Send tailored proposals'],
    paths:[
-     {n:'EGYPT', w:'Apply to 50 Egypt media buyer roles on Wuzzuf, LinkedIn and Bayt. Target EGP 12,000\u201320,000.'},
-     {n:'UAE', w:'Build a Gulf-ready CV now. Gulf recruiters value Arabic + English + Meta certifications.'},
-     {n:'REMOTE', w:'First three Upwork proposals sent. Build the profile while the local job search runs.'},
-     {n:'SAUDI', w:'Track the advisory monthly. Build the savings so you can move in weeks if it clears.'}]},
+     {n:'EGYPT', w:'Prioritize education centers, clinics, service businesses, retailers, and local agencies with measurable lead-generation needs.'},
+     {n:'REMOTE', w:'Publish service profiles and submit targeted proposals on suitable freelance platforms.'},
+     {n:'AGENCIES', w:'Approach Egyptian and remote-first agencies for white-label media buying and campaign support.'}]},
 
-  {id:'c3', lvl:15, name:'Chapter 3 \u2014 Awakened',
-   req:'Speaking, courses, publishing. The market starts to notice you exist.',
-   missions:['English speaking practice','Study one course module','Post on LinkedIn daily','Weekly review every Sunday'],
+  {id:'c3', lvl:15, name:'Chapter 3 — Awakened',
+   req:'Build trust through delivery, public proof, professional communication, and technical depth.',
+   missions:['Deliver the first paid project','Publish one campaign breakdown','Practise client discovery and proposal calls','Improve CAPI and GA4 tracking','Collect a testimonial'],
    paths:[
-     {n:'EGYPT', w:'English speaking practice is what makes the Egypt interviews land. Egyptian agencies serve Gulf clients \u2014 they need English.'},
-     {n:'UAE', w:'The certification stack (Google Ads, GA4, Meta Blueprint) is what Gulf recruiters filter on.'},
-     {n:'REMOTE', w:'Your LinkedIn is your Upwork profile is your CV. One strong profile serves all three.'},
-     {n:'SAUDI', w:'Keep the SAUDI FUND growing. It buys the option, not the ticket.'}]},
+     {n:'EGYPT', w:'Build local reputation through measurable campaign outcomes, clear reporting, and client referrals.'},
+     {n:'REMOTE', w:'Use case studies and testimonials to improve international proposal conversion.'},
+     {n:'PERSONAL BRAND', w:'Publish practical insights that demonstrate your expertise rather than generic motivational content.'}]},
 
-  {id:'c4', lvl:25, name:'Chapter 4 \u2014 The Income',
-   req:'The income is now real and stable. Whether that is a salary or freelance, the floor is set.',
-   missions:['Land the first paid job or client','Reach a stable monthly income','Build the savings cushion','Grow the client list'],
+  {id:'c4', lvl:25, name:'Chapter 4 — The Income',
+   req:'Build predictable monthly revenue from clients, employment, or a combination of both.',
+   missions:['Reach the first 5,000–10,000 EGP','Convert a project into a monthly retainer','Apply to suitable remote roles','Track collected income and expenses'],
    paths:[
-     {n:'EGYPT', w:'You have the salary. Now build savings and reputation inside the company.'},
-     {n:'UAE', w:'Apply to 50 UAE roles. AED 8,000+ is life-changing money from Egypt.'},
-     {n:'REMOTE', w:'Reach $1,000/month. That is more than most Egyptian salaries and it is in dollars.'},
-     {n:'SAUDI', w:'Re-evaluate. If the advisory is Level 1\u20132 and airports are stable, the offer becomes possible.'}]},
+     {n:'EGYPT', w:'Build stable client relationships and a reliable local income base.'},
+     {n:'REMOTE', w:'Add a remote role or recurring international clients to diversify income.'},
+     {n:'HYBRID', w:'Combine employment and freelance work without sacrificing delivery quality.'}]},
 
-  {id:'c5', lvl:40, name:'Chapter 5 \u2014 The Craft',
-   req:'Content creation becomes the priority. Phone-first, professional standard.',
-   missions:['Master manual control on the phone camera','Learn one-light and window-light setups','Learn phone-first audio','Shoot 10 practice projects','Build a 20-piece portfolio'],
+  {id:'c5', lvl:40, name:'Chapter 5 — The Craft',
+   req:'Become stronger at the work clients actually pay for: performance, creative testing, analytics, and automation.',
+   missions:['Build a repeatable campaign audit','Master lead quality reporting','Produce AI-assisted creative variants','Automate one reporting workflow','Improve client retention'],
    paths:[
-     {n:'EGYPT', w:'Content skills make you the person who can both buy media AND make the ads. Rare combination.'},
-     {n:'UAE', w:'Dubai agencies want people who can do performance AND content. This is the differentiator.'},
-     {n:'REMOTE', w:'Content is what sells your freelance services. Show the work, not the claims.'},
-     {n:'SAUDI', w:'Saudi brands need Arabic content most of all. This is the highest-leverage skill for that market.'}]},
+     {n:'EGYPT', w:'Become a trusted growth partner for businesses that need better acquisition and measurable outcomes.'},
+     {n:'REMOTE', w:'Specialize in a clear, repeatable service that can be delivered asynchronously.'},
+     {n:'AI SOLUTIONS', w:'Add automation and AI workflows when they solve a real operational problem.'}]},
 
-  {id:'c6', lvl:55, name:'Chapter 6 \u2014 The Agency',
-   req:'Your own advertising agency. From freelancer to founder.',
-   missions:['Define services and pricing','Build the brand identity','Register the business','Land the first paying client'],
+  {id:'c6', lvl:55, name:'Chapter 6 — The Agency',
+   req:'Move from individual service delivery toward a small, repeatable digital business.',
+   missions:['Define service packages and pricing','Document delivery SOPs','Build a consistent brand','Create a referral process','Delegate one repeatable task'],
    paths:[
-     {n:'EGYPT', w:'Register in Egypt. Egyptian agencies serving Gulf clients earn in dollars while paying local costs.'},
-     {n:'UAE', w:'Set up in Dubai Media City or DIFC. Free zone, no local sponsor, 100% foreign ownership.'},
-     {n:'REMOTE', w:'No registration needed at all. Just a brand, a site, and clients.'},
-     {n:'SAUDI', w:'A Saudi entity requires a local sponsor. Do this only once you have Saudi clients already.'}]},
+     {n:'EGYPT', w:'Build a lean operation from Egypt with local delivery capacity and disciplined costs.'},
+     {n:'REMOTE', w:'Serve clients across markets without tying the business to a physical location.'},
+     {n:'PARTNERSHIPS', w:'Develop trusted delivery partnerships with designers, editors, developers, and media buyers.'}]},
 
-  {id:'c7', lvl:70, name:'Chapter 7 \u2014 Ten Clients',
-   req:'A real book of business. Ten clients. The agency is no longer a gamble.',
-   missions:['Grow to 3 clients','Grow to 5 clients','Grow to 10 clients','Build a team'],
+  {id:'c7', lvl:70, name:'Chapter 7 — Ten Clients',
+   req:'Build a stable book of business with healthy retention and a manageable delivery workload.',
+   missions:['Grow to 3 active clients','Grow to 5 active clients','Build toward 10 clients','Track churn and profit per client','Build a small delivery team'],
    paths:[
-     {n:'EGYPT', w:'Egyptian clients, dollar pricing where possible. Build the team locally.'},
-     {n:'UAE', w:'Gulf clients, AED pricing. Hire Egyptian talent to deliver \u2014 that is the arbitrage.'},
-     {n:'REMOTE', w:'Global clients, USD pricing, zero overhead. This is the purest form of the business.'},
-     {n:'SAUDI', w:'Saudi clients are the most lucrative in the region. One retainer can equal five elsewhere.'}]},
+     {n:'EGYPT', w:'Build a strong local client base and hire locally when workload justifies it.'},
+     {n:'REMOTE', w:'Expand through referrals, case studies, partnerships, and international retainers.'},
+     {n:'GLOBAL', w:'Standardize onboarding, reporting, and quality control before scaling further.'}]},
 
-  {id:'c8', lvl:85, name:'Chapter 8 \u2014 Germany',
-   req:'The MBA. The final raid. Everything before this was preparation.',
-   missions:['Shortlist 8 universities','Prepare for the GMAT','Reach the required IELTS score','Save the full cost','Submit the applications'],
+  {id:'c8', lvl:85, name:'Chapter 8 — Financial Independence',
+   req:'Create durable financial stability and long-term options through profitable work and disciplined saving.',
+   missions:['Reach 25,000 EGP monthly income','Build a three-month emergency reserve','Maintain recurring revenue','Review business profitability quarterly','Invest in sustainable long-term growth'],
    paths:[
-     {n:'EGYPT', w:'The MBA works from anywhere. Your portfolio and income are what get you in.'},
-     {n:'UAE', w:'Dubai has German university branches \u2014 a lower-cost path to the same degree.'},
-     {n:'REMOTE', w:'Some German MBAs are part-time and remote-friendly. You do not have to stop earning.'},
-     {n:'SAUDI', w:'By now you will know if the Gulf is home. Germany becomes the second option, not the escape.'}]}
+     {n:'EGYPT', w:'Maintain a stable home base, controlled expenses, and a growing professional reputation.'},
+     {n:'REMOTE', w:'Keep access to global opportunities and diversify income sources.'},
+     {n:'OWNERSHIP', w:'Build a business that can operate through documented systems, not constant personal firefighting.'}]}
 ];
 
 function drawRoadmap(){
@@ -2262,15 +2254,15 @@ function drawRoadmapSection(){
   const container = $('roadList');
   if(!container) return;
 
-  const milestones = typeof SAUDI_MILESTONES !== 'undefined' ? SAUDI_MILESTONES : [];
+  const milestones = typeof CAREER_MILESTONES !== 'undefined' ? CAREER_MILESTONES : [];
 
   let html = '<div class="saudi-hero-card" style="margin-bottom:20px;">'
     + '<div class="shc-header">'
     +   '<div class="shc-badge"><span class="pulse-dot"></span> UNIFIED DEVELOPMENT PATH</div>'
-    +   '<div class="shc-target">EST. MID-2027 RELOCATION</div>'
+    +   '<div class="shc-target">90-DAY INCOME BUILDING PLAN</div>'
     + '</div>'
-    + '<div class="shc-title">SAUDI ARABIA CAREER & RELOCATION ROADMAP</div>'
-    + '<div class="shc-sub">The previous competing 3 paths have been eliminated. Every goal, project, and habit contributes directly to preparing for high-value Saudi marketing opportunities.</div>'
+    + '<div class="shc-title">EGYPT-BASED CAREER & REMOTE INCOME ROADMAP</div>'
+    + '<div class="shc-sub">Build a profitable career from Egypt through local clients, remote employment, and international freelance work.</div>'
     + '</div>';
 
   milestones.forEach((m, idx) => {
@@ -2319,7 +2311,7 @@ function drawProjectsSection(){
     +   '<span class="tag">' + projects.length + ' ACTIVE INITIATIVES</span>'
     + '</div>'
     + '<div class="hint">'
-    +   'High-impact projects structured around the Saudi Arabia career mission. Complete subtasks, attach notes, and advance progress towards senior marketing placement.'
+    +   'High-impact projects supporting client acquisition, reliable delivery, portfolio proof, remote opportunities, and recurring income.'
     + '</div>'
     + '</div>'
     + '<div class="projects-grid">';
@@ -2501,10 +2493,10 @@ function drawSkillsSection(){
   let html = '<div class="panel">'
     + '<div class="st">'
     +   '<h2>Professional Skills Competency Matrix</h2>'
-    +   '<span class="tag">TARGET: SENIOR GCC STANDARDS</span>'
+    +   '<span class="tag">TARGET: CLIENT-READY COMPETENCY</span>'
     + '</div>'
     + '<div class="hint">'
-    +   'Visual comparison of your <b>Current Competency Level</b> versus the <b>Required Level for Senior Roles in Saudi Arabia</b>. Focus your training where the gap is largest.'
+    +   'Compare your current skills with the level needed to win and retain clients, deliver measurable results, and qualify for remote roles.'
     + '</div>'
     + '<div class="skills-matrix-grid">';
 
@@ -2533,7 +2525,7 @@ function drawSkillsSection(){
       +     '<div class="bar thin"><i style="width:' + curPct + '%;background:var(--sys-blue);"></i></div>'
       +   '</div>'
       +   '<div class="smc-bar-row">'
-      +     '<span>Saudi Target (' + tgtLabel + ')</span>'
+      +     '<span>Target Competency (' + tgtLabel + ')</span>'
       +     '<div class="bar thin"><i style="width:' + tgtPct + '%;background:linear-gradient(90deg,var(--glow),var(--monarch-purple));"></i></div>'
       +   '</div>'
       + '</div>'
@@ -2555,47 +2547,26 @@ function drawVocabSection(){ drawVocab(); }
 
 /* 9. FINANCE & RUNWAY BUFFER ENGINE */
 function drawFinanceSection(){
-  const runwayContainer = $('relocationRunwayContainer');
+  const runwayContainer = $('financialRunwayContainer');
   if(runwayContainer){
-    const fund = S.relocationFund || { target: 120000, current: 0, currency: 'EGP' };
-    const pct = Math.min(100, Math.round((fund.current / fund.target) * 100));
-
+    const fund = S.emergencyFund || { target: 0, current: 0, currency: 'EGP' };
+    const current = Math.max(0, Number(fund.current) || 0);
+    const target = Math.max(0, Number(fund.target) || 0);
+    const pct = target > 0 ? Math.min(100, Math.round((current / target) * 100)) : 0;
     let html = '<div class="panel">'
-      + '<div class="st">'
-      +   '<h2>Saudi Relocation Runway Buffer</h2>'
-      +   '<span class="tag gold-num">' + fund.current.toLocaleString() + ' / ' + fund.target.toLocaleString() + ' EGP (' + pct + '%)</span>'
-      + '</div>'
-      + '<div class="hint">'
-      +   'Financial runway buffer required before stepping foot in Riyadh: covers work visa fees, flights, initial 2 months housing deposit, and personal living buffer ($2,500 USD equivalent).'
-      + '</div>'
+      + '<div class="st"><h2>Emergency Savings & Financial Runway</h2><span class="tag gold-num">' + (target ? current.toLocaleString() + ' / ' + target.toLocaleString() + ' EGP (' + pct + '%)' : 'SET YOUR REAL TARGET') + '</span></div>'
+      + '<div class="hint">Track the money you actually have, your monthly essential expenses, and the savings buffer that protects you while building reliable income. Do not count uncollected invoices as income.</div>'
       + '<div class="runway-widget">'
-      +   '<div class="bar" style="height:14px;margin-bottom:14px;"><i style="width:' + pct + '%;background:linear-gradient(90deg,var(--gold),#ffe066);"></i></div>'
-      +   '<div class="runway-breakdown-grid">'
-      +     '<div class="rb-item">'
-      +       '<span class="rb-title">&#9992; Visa & Flight Tickets</span>'
-      +       '<span class="rb-val">45,000 EGP</span>'
-      +       '<span class="rb-sub">Airfare & visa processing</span>'
-      +     '</div>'
-      +     '<div class="rb-item">'
-      +       '<span class="rb-title">&#127968; Initial 2 Months Rent</span>'
-      +       '<span class="rb-val">50,000 EGP</span>'
-      +       '<span class="rb-sub">Housing deposit in Riyadh</span>'
-      +     '</div>'
-      +     '<div class="rb-item">'
-      +       '<span class="rb-title">&#128176; Emergency Buffer</span>'
-      +       '<span class="rb-val">25,000 EGP</span>'
-      +       '<span class="rb-sub">Living expenses & contingency</span>'
-      +     '</div>'
-      +   '</div>'
-      +   '<div class="runway-update-row">'
-      +     '<input type="number" id="runwayInput" placeholder="Update current saved EGP amount..." value="' + fund.current + '">'
-      +     '<button class="btn" onclick="const val=$(\'runwayInput\').value; updateRelocationBuffer(val);">Update Buffer</button>'
-      +   '</div>'
+      + (target ? '<div class="bar" style="height:14px;margin-bottom:14px;"><i style="width:' + pct + '%;background:linear-gradient(90deg,var(--gold),#ffe066);"></i></div>' : '')
+      + '<div class="runway-breakdown-grid">'
+      + '<div class="rb-item"><span class="rb-title">Monthly income target</span><span class="rb-val">15,000–25,000 EGP</span><span class="rb-sub">Initial collected-income milestone</span></div>'
+      + '<div class="rb-item"><span class="rb-title">Home base</span><span class="rb-val">Egypt</span><span class="rb-sub">Local and remote work model</span></div>'
+      + '<div class="rb-item"><span class="rb-title">Financial priority</span><span class="rb-val">Emergency reserve</span><span class="rb-sub">Build toward 3 months of essential expenses</span></div>'
       + '</div>'
-      + '</div>';
+      + '<div class="runway-update-row"><input type="number" id="runwayInput" placeholder="Enter actual emergency savings (EGP)" value="' + current + '"><button class="btn" onclick="const val=$(\'runwayInput\').value; updateEmergencyFund(val);">Update Savings</button></div>'
+      + '</div></div>';
     runwayContainer.innerHTML = html;
   }
-
   if(typeof drawExpenses === 'function') drawExpenses();
 }
 
@@ -2721,236 +2692,59 @@ function closeHabitGradModal(){
 function drawLifeCommandCenter(){
   const root = $('lifeCommandRoot');
   if(!root) return;
-
-  const ls = S.lifeStatus || {
-    location: 'Cairo, Egypt',
-    destination: 'Saudi Arabia (Riyadh / Jeddah)',
-    travelStatus: 'imminent',
-    targetTravelDate: 'Late November 2026',
-    expensesPaid: true,
-    flightBooked: false,
-    flightDetails: '',
-    documentsReady: true,
-    saudiPhone: false,
-    saudiPhoneNumber: '',
-    currentDifficulty: 1,
-    difficultyName: 'Level 1 — Normal',
-    activeBossFocus: 'b2',
-    checkinHistory: []
-  };
-
-  const fp = S.foundationProfile || {
-    dayIndex: 1,
-    foundationActive: true,
-    recoveryMode: false,
-    totalMandatoryMinutes: 220
-  };
-
+  const ls = S.lifeStatus || {};
+  const fp = S.foundationProfile || { dayIndex: 1, foundationActive: true, recoveryMode: false, totalMandatoryMinutes: 360 };
   const diffLevel = ls.currentDifficulty || 1;
   const isRecovery = !!fp.recoveryMode;
-  const unlocks = S.systemUnlocks || [];
-  const checkins = ls.checkinHistory || [];
-
-  let html = '';
-
-  /* Header Hero */
-  html += '<div class="life-status-hero">'
-    + '<div class="lsh-top">'
-    +   '<div class="lsh-badge"><span class="pulse-dot"></span> 14-DAY FOUNDATION PHASE &bull; DAY ' + (fp.dayIndex || 1) + ' OF 14</div>'
-    +   '<div class="lsh-window">DEPARTURE WINDOW: ' + esc(ls.targetTravelDate) + ' (IMMINENT)</div>'
-    + '</div>'
-    + '<h1 class="lsh-title">PREPARING FOR SAUDI ARABIA TRANSITION</h1>'
-    + '<div class="lsh-sub">Cairo, Egypt &rarr; Riyadh / Jeddah, Saudi Arabia &bull; 4+ Hours Available Daily &bull; ~3.5–4h Mandatory Foundation Workload (220 min)</div>'
+  const unlocks = (S.systemUnlocks || []).filter(u => u.bossId !== 'b2');
+  const targetMin = Number(ls.monthlyIncomeTargetMin || 15000);
+  const targetMax = Number(ls.monthlyIncomeTargetMax || 25000);
+  let html = '<div class="life-status-hero">'
+    + '<div class="lsh-top"><div class="lsh-badge"><span class="pulse-dot"></span> EGYPT-BASED CAREER EXECUTION</div><div class="lsh-window">HYBRID WORK MODEL</div></div>'
+    + '<h1 class="lsh-title">BUILD YOUR CAREER FROM EGYPT</h1>'
+    + '<div class="lsh-sub">Home base: Egypt &bull; Local clients + remote employment + international freelance work &bull; 8+ hours available daily</div>'
     + '<div class="lsh-grid">'
-    +   '<div class="lsh-card">'
-    +     '<div class="lsh-card-k">RELOCATION EXPENSES</div>'
-    +     '<div class="lsh-card-v" style="color:var(--green);">&#10003; 100% PAID &amp; CLEARED</div>'
-    +     '<div class="lsh-card-sub">Visa, medical, and degree attestations fully settled</div>'
-    +   '</div>'
-    +   '<div class="lsh-card">'
-    +     '<div class="lsh-card-k">FLIGHT TICKET</div>'
-    +     '<div class="lsh-card-v" style="color:' + (ls.flightBooked ? 'var(--green)' : 'var(--gold)') + ';">'
-    +       (ls.flightBooked ? '&#10003; BOOKED &amp; CONFIRMED' : '&#9203; PENDING BOOKING (Late Nov)')
-    +     '</div>'
-    +     '<div class="lsh-card-sub">' + (ls.flightDetails || 'Final arrangement pending') + '</div>'
-    +   '</div>'
-    +   '<div class="lsh-card">'
-    +     '<div class="lsh-card-k">SAUDI PHONE NUMBER</div>'
-    +     '<div class="lsh-card-v" style="color:' + (ls.saudiPhone ? 'var(--green)' : 'var(--red)') + ';">'
-    +       (ls.saudiPhone ? '&#10003; ACTIVE: ' + esc(ls.saudiPhoneNumber || 'Confirmed') : '&#128274; GATED (Upon Arrival in KSA)')
-    +     '</div>'
-    +     '<div class="lsh-card-sub">Direct job search opens when verified</div>'
-    +   '</div>'
-    +   '<div class="lsh-card">'
-    +     '<div class="lsh-card-k">SYSTEM DIFFICULTY</div>'
-    +     '<div class="lsh-card-v" style="color:var(--sys-blue);">' + esc(ls.difficultyName || 'Level 1 — Normal') + '</div>'
-    +     '<div class="lsh-card-sub">' + (isRecovery ? 'Recovery Mode (2–3 tasks, ~35 min)' : 'Days 1–14: 3–5 tasks/day (~220 min)') + '</div>'
-    +   '</div>'
-    + '</div>'
-    + '</div>';
-
-  /* Daily Time Allocation Budgets Panel */
-  html += '<div class="panel" style="margin-top:16px;">'
-    + '<div class="st"><h2>Daily Time Budget Allocation (~3.5–4 Hours Total)</h2><span class="tag">FLEXIBLE BUDGETS</span></div>'
-    + '<div class="hint">These are time budgets, not rigid checklists. Rotate activities where appropriate and avoid creating unnecessary tasks.</div>'
-    + '<div class="diff-levels-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">'
-    +   '<div class="diff-card"><div class="dc-name" style="font-size:14px;color:var(--sys-blue);">🗣️ English Development</div><div class="dc-meta" style="font-size:16px;color:#fff;">60 Minutes</div><div class="dc-focus">Speaking analysis, pronunciation, interview defense, practical grammar</div></div>'
-    +   '<div class="diff-card"><div class="dc-name" style="font-size:14px;color:#c084fc;">💼 Career &amp; Skills</div><div class="dc-meta" style="font-size:16px;color:#fff;">60 Minutes</div><div class="dc-focus">Hero case studies (1,544 leads @ 4.62 TL), ATS CV, campaign analytics</div></div>'
-    +   '<div class="diff-card"><div class="dc-name" style="font-size:14px;color:var(--gold);">🇸🇦 Saudi Prep</div><div class="dc-meta" style="font-size:16px;color:#fff;">45 Minutes</div><div class="dc-focus">Document archives, flight check, Riyadh agency mapping (no premature apply)</div></div>'
-    +   '<div class="diff-card"><div class="dc-name" style="font-size:14px;color:var(--green);">⚙️ AI Automation</div><div class="dc-meta" style="font-size:16px;color:#fff;">35 Minutes</div><div class="dc-focus">Google Sheets scripts, prompt engineering, reporting scenarios</div></div>'
-    +   '<div class="diff-card"><div class="dc-name" style="font-size:14px;color:#f472b6;">🎬 Content Creation</div><div class="dc-meta" style="font-size:16px;color:#fff;">20 Minutes</div><div class="dc-focus">Direct-response ad hooks, 60s video outlines, CapCut desktop editing</div></div>'
-    +   '<div class="diff-card"><div class="dc-name" style="font-size:14px;color:#38bdf8;">🎓 Germany M.Sc</div><div class="dc-meta" style="font-size:16px;color:#fff;">2x / Week</div><div class="dc-focus">30–45 min research sessions (DAAD programs, ECTS requirements)</div></div>'
-    + '</div>'
-    + '</div>';
-
-  /* Interactive Status Controls */
-  html += '<div class="panel" style="margin-top:16px;">'
-    + '<div class="st"><h2>Interactive Life Status Controls</h2><span class="tag">REAL-TIME CALIBRATION</span></div>'
-    + '<div class="hint">Toggle these switches as real-world arrangements update. The system automatically recalculates tasks, gates, and downstream raid stages.</div>'
-    + '<div class="lsc-controls-grid">'
-    +   '<div class="lsc-ctrl-row">'
-    +     '<div>'
-    +       '<div class="lsc-ctrl-title">Flight Ticket to Saudi Arabia</div>'
-    +       '<div class="lsc-ctrl-desc">Mark booked once late November flight is purchased.</div>'
-    +     '</div>'
-    +     '<button class="btn ' + (ls.flightBooked ? '' : 'secondary') + '" onclick="toggleFlightStatus()">'
-    +       (ls.flightBooked ? '&#10003; Flight Booked' : 'Mark as Booked')
-    +     '</button>'
-    +   '</div>'
-    +   '<div class="lsc-ctrl-row">'
-    +     '<div>'
-    +       '<div class="lsc-ctrl-title">Local Saudi SIM &amp; Mobile Phone Number</div>'
-    +       '<div class="lsc-ctrl-desc">Gating rule: Direct Saudi job applications remain locked until this is active.</div>'
-    +     '</div>'
-    +     '<button class="btn ' + (ls.saudiPhone ? '' : 'secondary') + '" style="' + (ls.saudiPhone ? 'border-color:var(--green);color:var(--green);' : '') + '" onclick="toggleSaudiPhoneStatus()">'
-    +       (ls.saudiPhone ? '&#10003; Saudi Phone Active' : 'Activate Local Phone')
-    +     '</button>'
-    +   '</div>'
-    +   '<div class="lsc-ctrl-row">'
-    +     '<div>'
-    +       '<div class="lsc-ctrl-title">Recovery Mode (Difficult / Low-Energy Days)</div>'
-    +       '<div class="lsc-ctrl-desc">Drops daily task workload to 2–3 gentle tasks (~35 min) to protect consistency and preserve your streak.</div>'
-    +     '</div>'
-    +     '<button class="btn ' + (isRecovery ? '' : 'secondary') + '" style="' + (isRecovery ? 'border-color:var(--gold);color:var(--gold);' : '') + '" onclick="toggleRecoveryMode()">'
-    +       (isRecovery ? '🛡️ Recovery Mode Active' : 'Enable Recovery Mode')
-    +     '</button>'
-    +   '</div>'
-    + '</div>'
-    + '</div>';
-
-  /* Gradual Difficulty Calibration */
-  html += '<div class="panel" style="margin-top:16px;">'
-    + '<div class="st"><h2>Gradual Difficulty Calibration (Levels 1 to 4)</h2><span class="tag">PACING ENGINE</span></div>'
-    + '<div class="hint">Days 1–14 Foundation Phase starts at Normal (3–5 daily tasks). Escalate to 5–7 tasks only after consistent completion and positive feedback. Never exceeds 10 tasks.</div>'
+    + '<div class="lsh-card"><div class="lsh-card-k">PRIMARY PRIORITY</div><div class="lsh-card-v" style="color:var(--green);">CLIENT ACQUISITION</div><div class="lsh-card-sub">Build a qualified pipeline and close paid work</div></div>'
+    + '<div class="lsh-card"><div class="lsh-card-k">MONTHLY INCOME TARGET</div><div class="lsh-card-v" style="color:var(--sys-blue);">' + targetMin.toLocaleString() + '–' + targetMax.toLocaleString() + ' EGP</div><div class="lsh-card-sub">Collected income, not proposals or unpaid invoices</div></div>'
+    + '<div class="lsh-card"><div class="lsh-card-k">CAREER ROUTE</div><div class="lsh-card-v" style="color:var(--gold);">HYBRID</div><div class="lsh-card-sub">Freelance clients + remote employment</div></div>'
+    + '<div class="lsh-card"><div class="lsh-card-k">SYSTEM DIFFICULTY</div><div class="lsh-card-v" style="color:var(--sys-blue);">' + esc(ls.difficultyName || 'Level 1 — Normal') + '</div><div class="lsh-card-sub">' + (isRecovery ? 'Recovery Mode active' : 'Maximum 10 daily missions') + '</div></div>'
+    + '</div></div>';
+  html += '<div class="panel" style="margin-top:16px;"><div class="st"><h2>Daily Work Allocation — 8 Hours</h2><span class="tag">FLEXIBLE EXECUTION</span></div>'
+    + '<div class="hint">Protect the highest-value hours for sales and delivery. Adjust the blocks when client work or interviews require it.</div>'
+    + '<div class="diff-levels-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">'
+    + '<div class="diff-card"><div class="dc-name" style="color:var(--gold);">Client Acquisition</div><div class="dc-meta">3 Hours</div><div class="dc-focus">Prospect research, outreach, follow-ups, discovery calls, and proposals.</div></div>'
+    + '<div class="diff-card"><div class="dc-name" style="color:var(--green);">Client Delivery</div><div class="dc-meta">2 Hours</div><div class="dc-focus">Campaign setup, optimization, reporting, creative feedback, and communication.</div></div>'
+    + '<div class="diff-card"><div class="dc-name" style="color:var(--sys-blue);">Remote Job Pipeline</div><div class="dc-meta">1 Hour</div><div class="dc-focus">Relevant applications, networking, recruiter follow-ups, and interviews.</div></div>'
+    + '<div class="diff-card"><div class="dc-name" style="color:#c084fc;">Portfolio & Business</div><div class="dc-meta">1 Hour</div><div class="dc-focus">Case studies, proposals, positioning, and business operations.</div></div>'
+    + '<div class="diff-card"><div class="dc-name" style="color:#f472b6;">Skills & AI</div><div class="dc-meta">1 Hour</div><div class="dc-focus">Practical learning tied to client work and service quality.</div></div>'
+    + '</div></div>';
+  html += '<div class="panel" style="margin-top:16px;"><div class="st"><h2>Recovery & Difficulty Controls</h2><span class="tag">SUSTAINABLE PACE</span></div>'
+    + '<div class="hint">Use Recovery Mode on difficult days. Increase workload only when your execution is consistent; daily missions remain capped at 10.</div>'
+    + '<div class="lsc-controls-grid"><div class="lsc-ctrl-row"><div><div class="lsc-ctrl-title">Recovery Mode</div><div class="lsc-ctrl-desc">Temporarily reduce the workload to protect consistency and recovery.</div></div>'
+    + '<button class="btn ' + (isRecovery ? '' : 'secondary') + '" onclick="toggleRecoveryMode()">' + (isRecovery ? 'Recovery Mode Active' : 'Enable Recovery Mode') + '</button></div></div></div>';
+  html += '<div class="panel" style="margin-top:16px;"><div class="st"><h2>Gradual Difficulty Calibration</h2><span class="tag">LEVELS 1–4</span></div>'
     + '<div class="diff-levels-grid">'
-    + [
-        { lvl: 1, name: 'Normal', tasks: '3-5 tasks/day', time: '15-25 min', focus: '14-Day Foundation anchor, consistency building, zero burnout' },
-        { lvl: 2, name: 'Developing', tasks: '4-6 tasks/day', time: '25-35 min', focus: 'Skill expansion, deeper portfolio work, English fluency' },
-        { lvl: 3, name: 'Advanced', tasks: '5-7 tasks/day', time: '30-45 min', focus: 'Complex campaigns, video production, automation testing' },
-        { lvl: 4, name: 'Elite', tasks: '6-8 tasks/day', time: '30-45 min', focus: 'Maximum leverage, direct outreach, end-to-end pipelines' }
-      ].map(d => {
-        const isCurrent = diffLevel === d.lvl;
-        return '<div class="diff-card ' + (isCurrent ? 'active' : '') + '" onclick="setSystemDifficulty(' + d.lvl + ')">'
-          + '<div class="dc-head">'
-          +   '<span class="dc-badge">LEVEL ' + d.lvl + '</span>'
-          +   (isCurrent ? '<span class="dc-active-tag">CURRENT</span>' : '')
-          + '</div>'
-          + '<div class="dc-name">' + esc(d.name) + '</div>'
-          + '<div class="dc-meta">' + esc(d.tasks) + ' &bull; ' + esc(d.time) + '</div>'
-          + '<div class="dc-focus">' + esc(d.focus) + '</div>'
-          + '</div>';
-      }).join('')
-    + '</div>'
-    + '</div>';
-
-  /* Practical B1/B2 English Development Lab */
-  if(typeof B1_B2_ENGLISH_TRACK !== 'undefined'){
-    html += '<div class="panel" style="margin-top:16px;">'
-      + '<div class="st"><h2>Practical B1/B2 English Development Lab</h2><span class="tag">DIAGNOSTIC &amp; RECORDED</span></div>'
-      + '<div class="hint">Every speaking drill features a clear objective, recording instructions, self-evaluation criteria, identified common traps, and a measurable next step. Level assessed through recorded evidence, not assumed.</div>'
-      + '<div class="eng-track-grid">'
-      + B1_B2_ENGLISH_TRACK.map(m => {
-          return '<div class="eng-module-card">'
-            + '<div class="emc-head">'
-            +   '<h4 class="emc-title">' + esc(m.module) + '</h4>'
-            +   '<div class="emc-meta">'
-            +     '<span class="tag" style="color:var(--sys-blue);border-color:rgba(0,212,255,0.3);">' + esc(m.level) + '</span>'
-            +     '<span class="tag" style="color:var(--gold);border-color:rgba(255,204,77,0.3);">&#9201; ' + esc(m.duration) + '</span>'
-            +   '</div>'
-            + '</div>'
-            + '<div class="emc-obj"><b>Target Objective:</b> ' + esc(m.objective) + '</div>'
-            + '<div class="emc-steps-box">'
-            +   '<div style="font-family:var(--hud);font-size:11px;color:var(--sys-blue);margin-bottom:4px;">Recording Instructions:</div>'
-            +   m.instructions.map(ins => '<div>' + esc(ins) + '</div>').join('')
-            + '</div>'
-            + '<div class="emc-grid">'
-            +   '<div class="emc-crit-box">'
-            +     '<div style="font-family:var(--hud);font-size:10.5px;color:var(--green);margin-bottom:4px;">&#10003; Self-Evaluation Checklist:</div>'
-            +     m.feedbackCriteria.map(fc => '<div>&bull; ' + esc(fc) + '</div>').join('')
-            +   '</div>'
-            +   '<div class="emc-traps-box">'
-            +     '<div style="font-family:var(--hud);font-size:10.5px;color:var(--red);margin-bottom:4px;">&#9888; Traps &amp; Common Mistakes to Avoid:</div>'
-            +     m.commonTraps.map(ct => '<div>&bull; ' + esc(ct) + '</div>').join('')
-            +   '</div>'
-            + '</div>'
-            + '<div class="emc-next-box"><b>Measurable Next Step:</b> ' + esc(m.nextStep) + '</div>'
-            + '<div style="margin-top:10px;text-align:right;">'
-            +   '<button class="btn secondary" style="font-size:11.5px;padding:4px 10px;" onclick="goTab(\'speaking\')">Launch Speaking Recorder &rarr;</button>'
-            + '</div>'
-            + '</div>';
-        }).join('')
-      + '</div>'
-      + '</div>';
-  }
-
-  /* Interactive Daily / Weekly Reflection Widget */
-  html += '<div class="panel" style="margin-top:16px;">'
-    + '<div class="st"><h2>Daily / Weekly Tactical Check-in</h2><span class="tag">AI CALIBRATION</span></div>'
-    + '<div class="hint">Check in with the System. If tasks feel overwhelming or too simple, the System adjusts your daily load automatically. Earns <b>+20 XP</b>.</div>'
-    + '<div class="checkin-box">'
-    +   '<div class="cb-field">'
-    +     '<label class="cb-label">1. How did your tasks feel today / this week?</label>'
-    +     '<div class="cb-options">'
-    +       '<button type="button" class="cb-opt-btn" id="cbOptHard" onclick="selectCheckinRating(\'too_hard\')">&#128308; Too Difficult / Heavy (Lower Difficulty / Split Tasks)</button>'
-    +       '<button type="button" class="cb-opt-btn selected" id="cbOptRight" onclick="selectCheckinRating(\'just_right\')">&#128994; Just Right / Productive Pace (Maintain)</button>'
-    +       '<button type="button" class="cb-opt-btn" id="cbOptEasy" onclick="selectCheckinRating(\'too_easy\')">&#128309; Too Easy / Want More Challenge (Level Up)</button>'
-    +     '</div>'
-    +   '</div>'
-    +   '<div class="cb-field" style="margin-top:12px;">'
-    +     '<label class="cb-label">2. Any real life changes or travel updates?</label>'
-    +     '<input type="text" class="cb-input" id="cbLifeUpdates" placeholder="e.g. Flight booked for Nov 26, passport stamped, or arrived in Riyadh...">'
-    +   '</div>'
-    +   '<div class="cb-field" style="margin-top:12px;">'
-    +     '<label class="cb-label">3. Notes or reflections on today\'s execution:</label>'
-    +     '<textarea class="cb-textarea" id="cbNotes" rows="2" placeholder="What went well? Any friction points or English speaking insights?"></textarea>'
-    +   '</div>'
-    +   '<div style="margin-top:14px;display:flex;justify-content:flex-end;">'
-    +     '<button class="btn" onclick="handleCheckinSubmit()">Submit Reflection &amp; Calibrate System &rarr;</button>'
-    +   '</div>'
-    + '</div>'
-    + '</div>';
-
-  /* Systemic Unlocks History */
-  html += '<div class="panel" style="margin-top:16px;">'
-    + '<div class="st"><h2>Systemic Unlocks &amp; Milestones</h2><span class="tag">' + unlocks.length + ' UNLOCKED</span></div>'
-    + '<div class="hint">Milestones achieved and downstream features unlocked across the 4 Master Boss Raids.</div>';
-  if(unlocks.length === 0){
-    html += '<div class="hint" style="font-style:italic;">No boss raid milestones checked off yet. Clear steps in Boss Raids to trigger systemic unlocks.</div>';
-  } else {
+    + [{lvl:1,name:'Normal',tasks:'3–5 tasks/day',time:'Focused blocks',focus:'Establish a consistent client-acquisition routine.'},{lvl:2,name:'Developing',tasks:'4–6 tasks/day',time:'Focused blocks',focus:'Increase qualified outreach and improve delivery quality.'},{lvl:3,name:'Advanced',tasks:'5–7 tasks/day',time:'Focused blocks',focus:'Manage multiple projects and strengthen automation.'},{lvl:4,name:'Elite',tasks:'6–8 tasks/day',time:'Focused blocks',focus:'Optimize recurring revenue, retention, and systems.'}].map(d=>{
+      const active=diffLevel===d.lvl;
+      return '<div class="diff-card '+(active?'active':'')+'" onclick="setSystemDifficulty('+d.lvl+')"><div class="dc-head"><span class="dc-badge">LEVEL '+d.lvl+'</span>'+(active?'<span class="dc-active-tag">CURRENT</span>':'')+'</div><div class="dc-name">'+esc(d.name)+'</div><div class="dc-meta">'+esc(d.tasks)+' &bull; '+esc(d.time)+'</div><div class="dc-focus">'+esc(d.focus)+'</div></div>';
+    }).join('')+'</div></div>';
+  html += '<div class="panel" style="margin-top:16px;"><div class="st"><h2>Daily / Weekly Execution Check-in</h2><span class="tag">SYSTEM CALIBRATION</span></div>'
+    + '<div class="hint">Record how the workload felt and whether your client pipeline or income changed. The system can then help adjust the next week.</div>'
+    + '<div class="checkin-box"><div class="cb-field"><label class="cb-label">1. How did your workload feel?</label><div class="cb-options">'
+    + '<button type="button" class="cb-opt-btn" id="cbOptHard" onclick="selectCheckinRating(\'too_hard\')">Too Difficult / Heavy</button>'
+    + '<button type="button" class="cb-opt-btn selected" id="cbOptRight" onclick="selectCheckinRating(\'just_right\')">Just Right / Productive Pace</button>'
+    + '<button type="button" class="cb-opt-btn" id="cbOptEasy" onclick="selectCheckinRating(\'too_easy\')">Too Easy / Need More Challenge</button>'
+    + '</div></div><div class="cb-field" style="margin-top:12px;"><label class="cb-label">2. Any client, income, or career updates?</label><input type="text" class="cb-input" id="cbLifeUpdates" placeholder="e.g. New prospect replied, proposal sent, client payment collected..."></div>'
+    + '<div class="cb-field" style="margin-top:12px;"><label class="cb-label">3. Notes on today\'s execution:</label><textarea class="cb-textarea" id="cbNotes" rows="2" placeholder="What worked? What blocked client acquisition or delivery?"></textarea></div>'
+    + '<div style="margin-top:14px;display:flex;justify-content:flex-end;"><button class="btn" onclick="handleCheckinSubmit()">Submit Reflection &amp; Calibrate System &rarr;</button></div></div></div>';
+  html += '<div class="panel" style="margin-top:16px;"><div class="st"><h2>Systemic Unlocks &amp; Milestones</h2><span class="tag">' + unlocks.length + ' UNLOCKED</span></div><div class="hint">Milestones achieved across your development and income-building missions.</div>';
+  if(unlocks.length===0) html += '<div class="hint" style="font-style:italic;">No boss raid milestones checked off yet. Clear steps in Boss Raids to trigger systemic unlocks.</div>';
+  else {
     html += '<div class="unlocks-timeline">';
-    unlocks.forEach(u => {
-      html += '<div class="ut-item">'
-        + '<div class="ut-dot">&#10003;</div>'
-        + '<div class="ut-body">'
-        +   '<div class="ut-title">' + esc(u.bossName || u.bossId) + ' &bull; ' + esc(u.date) + '</div>'
-        +   '<div class="ut-desc">' + esc(u.stepText) + '</div>'
-        + '</div>'
-        + '</div>';
-    });
+    unlocks.forEach(u=>{html += '<div class="ut-item"><div class="ut-dot">&#10003;</div><div class="ut-body"><div class="ut-title">'+esc(u.bossName||u.bossId)+' &bull; '+esc(u.date)+'</div><div class="ut-desc">'+esc(u.stepText)+'</div></div></div>';});
     html += '</div>';
   }
   html += '</div>';
-
   root.innerHTML = html;
 }
 
