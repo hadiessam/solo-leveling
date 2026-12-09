@@ -212,7 +212,7 @@ const WHY_LINES = [
   "Why? Because your family deserves better, and you are the one who has to build it.",
   "You are not too late. You are not too early. You are exactly where you need to be to start.",
   "Remember: the job is one application away. Not one hundred. One.",
-  "Your dream is not Saudi. Your dream is not Germany. Your dream is not needing permission.",
+  "Your dream is not a destination. Your dream is financial independence and the freedom to choose your work.",
   "The person you want to be already did these missions. You are catching up to him.",
   "Why are you doing this? So that one day you choose where you live.",
   "You have been away from money for two months. You know what that feels like. Use it.",
@@ -237,7 +237,7 @@ const GOAL_LINES = [
 
 const DREAM_LINES = [
   "DREAM: You decide where you work. Egypt, Dubai, remote — your choice, not theirs.",
-  "DREAM: Your own agency in the Gulf. It starts with one client you found yourself.",
+  "DREAM: Your own digital agency serving clients worldwide. It starts with one client you found yourself.",
   "DREAM: An income in dollars while you sleep in Egypt. It starts with one gig.",
   "DREAM: The MBA in Germany. It needs money first. That is why this is not optional.",
   "DREAM: To be the person your parents can rely on instead of worry about.",
