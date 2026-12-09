@@ -584,7 +584,7 @@ function save(){
 /* ---------------------------------------------------------------------
    AUTO-UPDATE SYSTEM — checks for new features and applies them
    --------------------------------------------------------------------- */
-const APP_VERSION = 23;
+const APP_VERSION = 24;
 function checkForUpdates(){
   const lastVer = parseInt(localStorage.getItem('soloAppVer') || '0', 10);
   if(lastVer >= APP_VERSION) return;
@@ -642,7 +642,7 @@ function formedHabits(){ return []; }
 function checkHabitFormation(){ return false; }
 
 /* ---------------------------------------------------------------------
-   MONEY TRACKER — practical ideas to earn from home until Riyadh.
+   INCOME TRACKER — practical Egypt-based and remote income opportunities.
    --------------------------------------------------------------------- */
 const MONEY_IDEAS = [
   {id:'m1', n:'Sell a Meta Ads Audit to an Egyptian Business', cat:'Client Service', diff:'Easy', time:'3-7 days',
