@@ -365,11 +365,11 @@ function repairState(state){
     delete state.boss.b1;
   }
   if(Array.isArray(state.systemUnlocks)){
-    const oldStudyUnlocks = state.systemUnlocks.filter(item => item && item.bossId === 'b1');
+    const oldStudyUnlocks = state.systemUnlocks.filter(item => item && (item.bossId === 'b1' || item.bossId === 'b2'));
     if(oldStudyUnlocks.length){
       state.archivedSystemUnlocks = Array.isArray(state.archivedSystemUnlocks) ? state.archivedSystemUnlocks : [];
       state.archivedSystemUnlocks.push(...oldStudyUnlocks);
-      state.systemUnlocks = state.systemUnlocks.filter(item => !item || item.bossId !== 'b1');
+      state.systemUnlocks = state.systemUnlocks.filter(item => !item || (item.bossId !== 'b1' && item.bossId !== 'b2'));
     }
   }
   if(state.boss && state.boss.b2){
