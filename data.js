@@ -306,7 +306,7 @@ const DAILY = [
   {id:'d11',t:1, name:'Log today\'s expenses in Calendar', sub:'Money', stat:'money', xp:5,
    guide:'Every pound you spent today. Open the Money Expenses Calendar and log what, how much, and the category.\n\nAwareness creates financial control. If you spent 0 today, log 0.01 with note "Zero spend".'},
 
-  {id:'d27',t:1, name:'Client Acquisition Sprint — 30 min', sub:'Client Acquisition', stat:'money', xp:15,
+  {id:'d27_client_acquisition',t:1, name:'Client Acquisition Sprint — 30 min', sub:'Client Acquisition', stat:'money', xp:15,
    guide:'PRIMARY INCOME MISSION.\n\n• Send 5 personalized messages to qualified Egyptian businesses, agency leads, or remote prospects; OR submit 2 tailored freelance proposals.\n• Refer to one specific business problem and offer a clear next step (audit, lead-generation plan, or campaign management).\n• Record each prospect, contact date, offer, and follow-up date in your pipeline.\n• If your outreach target is already complete, follow up with 3 warm prospects or improve one proposal.\n\nNo generic spam. Every message should show that you understand the business.'},
 
   {id:'d7', t:1, name:'30 minutes of reading',      sub:'Self-Development', stat:'selfdev', xp:5,
