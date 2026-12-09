@@ -326,7 +326,7 @@ const DAILY = [
    guide:'SUNDAY FOCUS: Market Intelligence.\n\n• Search Wuzzuf and LinkedIn for Egyptian performance marketing roles, then review Upwork and remote-first company listings.\n• Record local salary ranges in EGP and remote contract ranges in the quoted currency.\n• Identify in-demand keywords (CAPI, ROAS, Advantage+, GA4).\n• Note one gap in your CV to target this week.'},
 
   {id:'d16',t:1, name:'Monday: Technical Tracking & Course Module', sub:'Skills', stat:'skills', xp:12, rotDay:1,
-   guide:'MONDAY FOCUS: Technical Ad Mastery.\n\n• Spend 25 uninterrupted minutes studying Meta Conversions API (CAPI), Pixel deduplication, or Google Ads Search.\n• Complete one quiz or hands-on setup step in the Course Track.\n• High technical competency commands remote and international compensation.'},
+   guide:'MONDAY FOCUS: Technical Ad Mastery.\n\n• Spend 25 uninterrupted minutes studying Meta Conversions API (CAPI), Pixel deduplication, or Google Ads Search.\n• Complete one quiz or hands-on setup step in the Course Track.\n• Strong technical competency improves your value to Egyptian employers and remote clients.'},
 
   {id:'d14',t:1, name:'Tuesday: English Interview Answers Out Loud', sub:'Career', stat:'career', xp:10, rotDay:2,
    guide:'TUESDAY FOCUS: Spoken Pitch Fluency.\n\n• Practise out loud: "Tell me about yourself and your track record."\n• Speak with conviction in English: 27 programs managed, 11,406 leads, TL 15.06 blended CPL.\n• Record 90 seconds, listen back, and eliminate pauses.'},
@@ -335,7 +335,7 @@ const DAILY = [
    guide:'WEDNESDAY FOCUS: Monetization Action.\n\n• Find ONE realistic way to bring in income: pitch a paid audit, bid on a Mostaql gig, or sell a tailored service.\n• Send the message or submit the proposal today.\n• Proving you can generate income breaks financial paralysis.'},
 
   {id:'d26',t:1, name:'Thursday: Egyptian Client & Agency Outreach', sub:'Relationships', stat:'relations', xp:8, rotDay:4,
-   guide:'THURSDAY FOCUS: Network Expansion.\n\n• Have ONE real professional conversation today: call or voice-note a fellow marketer, mentor, or family member.\n• Engage meaningfully on a post by a senior marketing leader or media buyer.\n• Genuine professional relationships unlock unadvertised remote and international opportunities.'},
+   guide:'THURSDAY FOCUS: Network Expansion.\n\n• Have ONE real professional conversation today: call or voice-note a fellow marketer, mentor, or family member.\n• Engage meaningfully on a post by a senior marketing leader or media buyer.\n• Genuine professional relationships create referrals, partnerships, and remote opportunities.'},
 
   {id:'d15',t:1, name:'Friday: English Speaking Fluency Drill — 15 min', sub:'Self-Development', stat:'selfdev', xp:10, rotDay:5,
    guide:'FRIDAY FOCUS: Spoken Fluency & Jumu\'ah Reflection.\n\n• Speak English out loud for 15 minutes: discuss a marketing campaign, summarize a podcast, or talk with an AI voice tutor.\n• Pray Jumu\'ah on time and reflect on your week\'s consistency.'},
@@ -1419,9 +1419,9 @@ const SKILL_TREE = [
    target:'Learn before your first client meeting',
    why:'How meetings actually run, how decisions get made, what the hierarchy means, how to qualify prospects and present a clear service offer. Practice before your first discovery call.',
    learn:[
-     {n:'Expatica \u2014 Egyptian client communication', u:'https://www.expatica.com/sa/working/employment-law/egypt-arabia-business-culture-217246/', w:'Practical, honest, free. Read it before your first interview.'},
-     {n:'Egyptian market research and business directories', u:'https://www.vision2030.gov.sa/', w:'The plan driving every major hiring decision in the country. Know it \u2014 it will come up in interviews.'},
-     {n:'Egyptian Press Agency \u2014 business news', u:'https://www.spa.gov.sa/en', w:'Follow it weekly. Walking into an interview knowing current events is a real edge.'}
+     {n:'Expatica \u2014 Egyptian client communication', u:'https://academy.hubspot.com/courses/sales-training', w:'Practical, honest, free. Read it before your first interview.'},
+     {n:'Egyptian market research and business directories', u:'https://www.gafi.gov.eg/', w:'The plan driving every major hiring decision in the country. Know it \u2014 it will come up in interviews.'},
+     {n:'Egyptian Press Agency \u2014 business news', u:'https://www.egypttoday.com/', w:'Follow it weekly. Walking into an interview knowing current events is a real edge.'}
    ]},
 
   {id:'linkedin', n:'LinkedIn & Personal Branding', type:'career', priority:10, requires:['egypt_client_sales'],
@@ -1839,7 +1839,7 @@ const CAREER_MILESTONES = [
   },
   {
     id: 'm5_finance',
-    name: 'Milestone 5 — Financial Runway & career Capital Buffer',
+    name: 'Milestone 5 — Emergency Savings & Financial Stability',
     status: 'UPCOMING',
     timeframe: 'Q3 2027 (By Jul 31)',
     targetDate: '2027-07-31',
@@ -1921,8 +1921,8 @@ const LIFE_OS_PROJECTS = [
   },
   {
     id: 'prj_ats_cv',
-    title: 'ATS-Optimized 1-Page English CV for Egyptian Media Agencies',
-    name: 'ATS-Optimized 1-Page English CV for Egyptian Media Agencies',
+    title: 'ATS-Optimized English CV for Egyptian & Remote Roles',
+    name: 'ATS-Optimized English CV for Egyptian & Remote Roles',
     milestoneId: 'm2_brand',
     category: 'Career',
     status: 'active',
@@ -1935,13 +1935,13 @@ const LIFE_OS_PROJECTS = [
     tasks: [
       { id: 't_cv_1', text: 'Quantify all IRA Academy bullet points with verified numbers', name: 'Quantify all IRA Academy bullet points with verified numbers', done: true },
       { id: 't_cv_2', text: 'Highlight ADLab media planning experience (Audi, Lynk & Co)', name: 'Highlight ADLab media planning experience (Audi, Lynk & Co)', done: true },
-      { id: 't_cv_3', text: 'Incorporate Egyptian and international job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', name: 'Incorporate Egyptian/remote and international job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', done: false },
+      { id: 't_cv_3', text: 'Incorporate Egyptian and international job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', name: 'Incorporate Egyptian and remote job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', done: false },
       { id: 't_cv_4', text: 'Run through Jobscan ATS simulator and score above 90%', name: 'Run through Jobscan ATS simulator and score above 90%', done: false }
     ],
     subtasks: [
       { id: 't_cv_1', text: 'Quantify all IRA Academy bullet points with verified numbers', name: 'Quantify all IRA Academy bullet points with verified numbers', done: true },
       { id: 't_cv_2', text: 'Highlight ADLab media planning experience (Audi, Lynk & Co)', name: 'Highlight ADLab media planning experience (Audi, Lynk & Co)', done: true },
-      { id: 't_cv_3', text: 'Incorporate Egyptian/remote and international job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', name: 'Incorporate Egyptian/remote and international job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', done: false },
+      { id: 't_cv_3', text: 'Incorporate Egyptian/international remote job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', name: 'Incorporate Egyptian/remote and international job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', done: false },
       { id: 't_cv_4', text: 'Run through Jobscan ATS simulator and score above 90%', name: 'Run through Jobscan ATS simulator and score above 90%', done: false }
     ],
     notes: 'Never list generic duties; always state Action + Metric + Result.'
@@ -2014,7 +2014,7 @@ const LIFE_OS_PROJECTS = [
     desc: 'Build an automated pipeline to produce direct-response UGC-style video ads using AI tools.',
     outcome: 'Produce 3 variation video creatives in under 20 minutes.',
     tasks: [
-      { id: 't_ai_1', text: 'Draft 3 direct-response Arabic hook formulas for Egyptian and international audiences', name: 'Draft 3 direct-response Arabic hook formulas for remote and international audience', done: true },
+      { id: 't_ai_1', text: 'Draft 3 direct-response Arabic hook formulas for Egyptian and international audiences', name: 'Draft 3 direct-response Arabic hook formulas for Egyptian and international audiences', done: true },
       { id: 't_ai_2', text: 'Generate natural Arabic voiceover narration in ElevenLabs', name: 'Generate natural Arabic voiceover narration in ElevenLabs', done: true },
       { id: 't_ai_3', text: 'Assemble avatar presenter and overlay B-roll in CapCut', name: 'Assemble avatar presenter and overlay B-roll in CapCut', done: false },
       { id: 't_ai_4', text: 'Document end-to-end SOP in Knowledge Base', name: 'Document end-to-end SOP in Knowledge Base', done: false }
@@ -2320,7 +2320,7 @@ const HABIT_ROUTINES_DEF = [
     timeOfDay: 'day',
     target: 'Every Day',
     icon: 'mic',
-    why: 'Maintains spoken fluency and conversational agility for remote and international interviews.'
+    why: 'Maintains spoken fluency and conversational agility for client pitches and remote interviews.'
   },
   {
     id: 'd11',
