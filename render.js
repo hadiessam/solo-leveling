@@ -2695,7 +2695,7 @@ function drawLifeCommandCenter(){
   const root = $('lifeCommandRoot');
   if(!root) return;
   const ls = S.lifeStatus || {};
-  const fp = S.foundationProfile || { dayIndex: 1, foundationActive: true, recoveryMode: false, totalMandatoryMinutes: 360 };
+  const fp = S.foundationProfile || { dayIndex: 1, foundationActive: true, recoveryMode: false, totalMandatoryMinutes: 480 };
   const diffLevel = ls.currentDifficulty || 1;
   const isRecovery = !!fp.recoveryMode;
   const unlocks = (S.systemUnlocks || []).filter(u => u.bossId !== 'b2');
