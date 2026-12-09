@@ -270,10 +270,14 @@ const PlannerSystem = (function(){
       initState();
       const now = typeof SystemClock !== 'undefined' ? SystemClock.nowCairo() : new Date();
       const hr = now.getHours();
-      if(hr >= 6 && hr < 10) return { name: 'Morning Routine & Movement', category: 'Health & Spiritual' };
-      if(hr >= 10 && hr < 14) return { name: 'Deep Work & Portfolio', category: 'Deep Work' };
-      if(hr >= 14 && hr < 18) return { name: 'Bassem School & Skills', category: 'Bassem School' };
-      if(hr >= 18 && hr < 22) return { name: 'Evening Review & Recovery', category: 'Evening Review' };
+      if(hr >= 6 && hr < 9) return { name: 'Morning Routine & Movement', category: 'Health & Spiritual' };
+      if(hr >= 9 && hr < 12) return { name: 'Client Acquisition Sprint', category: 'Client Acquisition' };
+      if(hr >= 12 && hr < 14) return { name: 'Client Delivery & Campaign Work', category: 'Client Delivery' };
+      if(hr >= 14 && hr < 15) return { name: 'Remote Job Pipeline', category: 'Remote Job Pipeline' };
+      if(hr >= 15 && hr < 16) return { name: 'Portfolio & Business Operations', category: 'Business Operations' };
+      if(hr >= 16 && hr < 18) return { name: 'AI & English Development', category: 'AI & English Development' };
+      if(hr >= 18 && hr < 20) return { name: 'Physical Workout & Recovery', category: 'Physical Workout' };
+      if(hr >= 20 && hr < 22) return { name: 'Evening Review & Financial Check', category: 'Evening Review' };
       return { name: 'Night Reflection & Recovery', category: 'Health & Spiritual' };
     },
     render: function(containerId){
