@@ -1950,8 +1950,10 @@ function switchPortal(portalId, targetTabId){
   switchTab(chosenTab);
 }
 
-function switchTab(tabId){
+function switchTab(tabId, recordHistory = true){
   const cleanId = (tabId === 'tasks') ? 'daily' : tabId;
+  if (!$(cleanId)?.classList.contains('page')) return;
+  if(recordHistory && typeof history !== 'undefined' && location.hash!=='#'+cleanId) history.pushState(null,'','#'+cleanId);
   let ownerPortal = null;
   for(const pid in PORTALS){
     if(PORTALS[pid].tabs.some(t => t.id === cleanId)){
@@ -1985,7 +1987,7 @@ function switchTab(tabId){
   });
 
   const bg = (PORTALS[ownerPortal] && PORTALS[ownerPortal].bg) || 'assets/bg/bg-system-gate.jpg';
-  setBG(bg);
+  if(!window.WorkspaceUI?.pages[cleanId]) setBG(bg);
 
   sfx('tab');
   drawTab(cleanId);
@@ -2049,10 +2051,10 @@ function boot(){
 
   /* 2. Render initial portal smoothly */
   const initialHash = (location.hash || '').replace('#','');
-  if (initialHash && $(initialHash)) {
-    switchTab(initialHash);
+  if (initialHash && $(initialHash)?.classList.contains('page')) {
+    switchTab(initialHash, false);
   } else {
-    switchTab('overview');
+    switchTab('overview', false);
   }
   drawHUD();
 

@@ -12,7 +12,7 @@ body .wrap{max-width:1520px;padding-left:238px;padding-right:clamp(18px,3vw,48px
 .ws-nav-foot{margin-top:auto;padding:16px 10px;border-top:1px solid var(--ws-line)}
 body.in-workspace{background:var(--ws-base);min-height:100vh}
 .in-workspace .wrap{padding-top:34px;padding-bottom:80px}
-.in-workspace .wrap>:not(.workspace-page):not(#workspace-nav):not(#workspace-dialog):not(#workspace-notice),.in-workspace :is(#guidePop,#guideReopenBtn,#bgLayer,#veil,#lines,.scanline-overlay,#mobile-bottom-navbar){display:none!important}
+.in-workspace .wrap>:not(.ws-skip):not(.workspace-page):not(#workspace-nav):not(#workspace-dialog):not(#workspace-notice),.in-workspace :is(#guidePop,#guideReopenBtn,#bgLayer,#veil,#lines,.scanline-overlay,#mobile-bottom-navbar){display:none!important}
 .workspace-page{max-width:1180px;margin:0 auto;min-width:0;overflow-wrap:anywhere}
 .workspace-page.active{display:block;animation:none}
 .ws-head{margin:0 0 22px}
@@ -28,7 +28,7 @@ body.in-workspace{background:var(--ws-base);min-height:100vh}
 .ws-card>h2{margin-bottom:14px}
 .ws-stat span,.ws-stat small,.ws-card small,.ws-row small,.ws-table small{display:block;color:var(--ws-muted)}
 .ws-stat strong{font-size:clamp(20px,2vw,31px);letter-spacing:-.04em}
-.ws-raid-banner{display:flex;align-items:end;min-height:195px;padding:28px;border:1px solid #456b67;border-radius:14px;background:linear-gradient(90deg,#122923 10%,#122923eb 45%,#12292335),url('assets/bg/bg-boss.jpg') center 36% / cover}
+.ws-raid-banner{display:flex;align-items:end;min-height:195px;padding:28px;border:1px solid #456b67;border-radius:14px;background:linear-gradient(90deg,#122923 10%,#122923eb 45%,#12292335),url('assets/agency-gate.webp') center 53% / cover}
 .ws-raid-banner h2{font-size:clamp(23px,3vw,36px);max-width:560px}
 .ws-raid-banner p{color:#d2e8df}
 .workspace-page :is(button,.ws-btn),#workspace-dialog button{font:600 14px/1.35 system-ui;color:#e5eeef;background:#22303b;border:1px solid #465661;padding:9px 13px;min-height:40px;border-radius:7px;cursor:pointer}
@@ -61,4 +61,11 @@ body.in-workspace{background:var(--ws-base);min-height:100vh}
 :is(#workspace-nav,.workspace-page,#workspace-dialog) :focus-visible{outline:3px solid #a6dfef;outline-offset:3px}
 @media(max-width:920px){body .wrap{padding-left:175px}#workspace-nav{width:162px;padding:22px 9px}.ws-brand{font-size:11px;gap:5px}#workspace-nav nav button{padding:10px}.ws-metrics,.ws-grid{gap:10px}}
 @media(max-width:720px){body .wrap,.in-workspace .wrap{padding:12px 12px 85px}#workspace-nav{position:relative;width:auto;border:0;border-bottom:1px solid var(--ws-line);padding:10px;margin-bottom:18px;border-radius:10px}.ws-brand{margin:0 0 8px;font-size:12px}.ws-brand small{display:inline;margin-left:8px}.ws-brand i{font-size:16px}#workspace-nav nav{display:flex;overflow-x:auto;padding-bottom:4px}#workspace-nav nav button{flex:none;font-size:13px;padding:7px 10px}.ws-nav-foot{display:none!important}.ws-grid{grid-template-columns:1fr}.ws-stat{padding:11px}.ws-stat strong{font-size:18px}.ws-metrics{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.ws-raid-banner{padding:18px}.ws-fields{grid-template-columns:1fr}.ws-chart small{font-size:10px}}
+.ws-skip{position:fixed;left:12px;top:10px;transform:translateY(-180%);z-index:200;background:#e6fff7;color:#0a2920;padding:8px 14px}
+.in-workspace .wrap>.ws-skip:focus,.ws-skip:focus{display:block!important;transform:none}
+.in-workspace .wrap>.ws-skip{display:block!important}
+#agency .ws-head{background:linear-gradient(90deg,#0d181fee 30%,#0d181f88 70%),url('assets/agency-gate.webp') center 58%/cover;border:1px solid #34494b;border-radius:14px;padding:clamp(18px,3vw,40px)}
+#agency .ws-head p{max-width:62ch;color:#d7e3e6}
+.ws-card summary:focus-visible{outline:3px solid #a6dfef}
+@media(max-width:720px){.ws-raid-banner,#agency .ws-head{background-image:linear-gradient(90deg,#0e2021f0,#0c181ecc 55%,#0b151d80),url('assets/agency-gate-mobile.webp')}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

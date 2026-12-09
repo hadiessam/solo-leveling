@@ -8,7 +8,7 @@ Verified on the agency expansion branch with Node.js v22.23.2 and headless Googl
 | Node syntax check on both test helpers under `tests/` | 2 passed |
 | `node test_master_life_os.js` | 233/233 assertions passed |
 | Same Node suite invoked by absolute path from the parent directory | 233/233 assertions passed |
-| `node tests/browser_smoke.cjs` | 16/16 checks passed in real headless Chrome |
+| `node tests/browser_smoke.cjs` | 19/19 checks passed in real headless Chrome |
 
 ## Reproduce
 
@@ -34,7 +34,7 @@ The Node harness resolves the checkout from its own directory. It uses a mocked 
 - Evidence and predecessor requirements across fifteen agency milestones, draft progress, XP, achievement persistence and zero generated revenue.
 - Course and book creation, editing, completion dates, notes, deletion and reload. Shared historical book and course completions are recognized. Professional vocabulary tests cover custom entries, quizzes, review spacing, difficult terms and shared mastery.
 - Expected → invoiced → received transitions, duplicate creates and stale edits, missing or impossible dates, future cash entries, zero amounts, negative expense refunds, exact two-decimal amounts, multiple reporting periods, budgets, savings, verified opening balances, historical daily totals and genuine one-piastre expenses.
-- Actual browser startup, six routes at 1440, 820 and 390 CSS pixels, form submissions, flashcards, quizzes, navigation to original missions, and recovery after offline reload. The browser runner removes both localStorage caches **in its temporary profile** and verifies recovery from IndexedDB. It checks backup checksums and records uncaught exceptions and console errors.
+- Actual browser startup, decoded responsive artwork and installation icons, course search, every original portal tab, six routes at 1440, 820 and 390 CSS pixels, form submissions, flashcards, quizzes, navigation to original missions, and recovery after offline reload. The browser runner removes both localStorage caches **in its temporary profile** and verifies recovery from IndexedDB. It checks backup checksums and records uncaught exceptions and console errors.
 
 ## Coverage limits
 

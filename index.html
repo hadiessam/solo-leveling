@@ -195,7 +195,8 @@
 </div>
 
 <div class="wrap">
-  <aside id="workspace-nav" aria-label="Workspace"></aside>
+  <button class="ws-skip" onclick="document.querySelector('#workspace-nav nav button')?.focus()">Skip to navigation</button>
+  <aside tabindex="-1" id="workspace-nav" aria-label="Workspace"></aside>
   <main class="page workspace-page" id="overview" tabindex="-1"></main>
   <main class="page workspace-page" id="agency" tabindex="-1"></main>
   <main class="page workspace-page" id="academy" tabindex="-1"></main>
@@ -284,36 +285,36 @@
 
   <!-- ============ MASTER SYSTEM PORTALS DOCK ============ -->
   <div class="portal-dock">
-    <div class="portal-btn active" data-portal="dash" onclick="switchPortal('dash', 'dash')">
+    <button type="button" class="portal-btn active" data-portal="dash" onclick="switchPortal('dash', 'dash')">
       <span class="p-icon">⚡</span>
       <span class="p-name">COMMAND</span>
       <span class="p-desc">Today &amp; Progress</span>
-    </div>
-    <div class="portal-btn" data-portal="quests" onclick="switchPortal('quests', 'daily')">
+    </button>
+    <button type="button" class="portal-btn" data-portal="quests" onclick="switchPortal('quests', 'daily')">
       <span class="p-icon">⚔️</span>
       <span class="p-name">MISSIONS</span>
       <span class="p-desc">Daily, Weekly &amp; Raids</span>
-    </div>
-    <div class="portal-btn" data-portal="habits" onclick="switchPortal('habits', 'habits')">
+    </button>
+    <button type="button" class="portal-btn" data-portal="habits" onclick="switchPortal('habits', 'habits')">
       <span class="p-icon">🔄</span>
       <span class="p-name">HABITS</span>
       <span class="p-desc">Habits, Health &amp; Insights</span>
-    </div>
-    <div class="portal-btn" data-portal="roadmap" onclick="switchPortal('roadmap', 'roadmap')">
+    </button>
+    <button type="button" class="portal-btn" data-portal="roadmap" onclick="switchPortal('roadmap', 'roadmap')">
       <span class="p-icon">🎯</span>
       <span class="p-name">PROGRESS</span>
       <span class="p-desc">Roadmap, Projects &amp; Courses</span>
-    </div>
-    <div class="portal-btn" data-portal="knowledge" onclick="switchPortal('knowledge', 'vocab')">
+    </button>
+    <button type="button" class="portal-btn" data-portal="knowledge" onclick="switchPortal('knowledge', 'vocab')">
       <span class="p-icon">🧠</span>
       <span class="p-name">KNOWLEDGE</span>
       <span class="p-desc">Vocab (15/day) &amp; Skills</span>
-    </div>
-    <div class="portal-btn" data-portal="resources" onclick="switchPortal('resources', 'expenses')">
+    </button>
+    <button type="button" class="portal-btn" data-portal="resources" onclick="switchPortal('resources', 'expenses')">
       <span class="p-icon">💎</span>
       <span class="p-name">SYSTEM</span>
       <span class="p-desc">Runway, Journal &amp; Shadows</span>
-    </div>
+    </button>
   </div>
 
   <!-- SUB-NAV PILLS BAR -->
@@ -806,7 +807,7 @@
   </div>
 </div>
 
-<script src="seed_data.js"></script>
+
 <script src="data.js"></script>
 <script src="core_system.js"></script>
 <script src="core_storage.js"></script>
@@ -928,11 +929,9 @@ StorageManager.ready.then(async () => {
   }
 })();
 
-/* Open a specific tab straight from the URL, e.g. #daily */
-window.addEventListener('load', () => {
-  const h = (location.hash || '').replace('#', '');
-  if (!h) return;
-  if (typeof switchTab === 'function') switchTab(h);
+window.addEventListener('popstate', () => {
+  const target = document.getElementById(location.hash.slice(1));
+  switchTab(target?.classList.contains('page') ? target.id : 'overview', false);
 });
 </script>
 </body>

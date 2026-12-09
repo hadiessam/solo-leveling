@@ -4,7 +4,7 @@
    Bump CACHE when you change any file, otherwise the phone serves the old one.
    ===================================================================== */
 
-const CACHE   = 'solo-leveling-v53-agency-1';
+const CACHE   = 'solo-leveling-v53-agency-release-2';
 
 /* code + markup — these MUST always be fresh */
 const CORE = [
@@ -15,7 +15,8 @@ const CORE = [
   './workspace_catalog.js',
   './workspace_model.js',
   './workspace_ui.js',
-  './seed_data.js',
+  './assets/agency-gate.webp',
+  './assets/agency-gate-mobile.webp',
   './data.js',
   './vocab.js',
   './icons.js',
@@ -55,19 +56,6 @@ const MEDIA = [
   './assets/shadows/char4.jpg',
   './assets/shadows/char5.jpg',
   './assets/shadows/char6.jpg',
-  './assets/bg/bg-dashboard.jpg',
-  './assets/bg/bg-system-gate.jpg',
-  './assets/bg/bg-shadow-realm.jpg',
-  './assets/bg/bg-hunter-status.jpg',
-  './assets/bg/bg-academy-training.jpg',
-  './assets/bg/bg-daily.jpg',
-  './assets/bg/bg-weekly.jpg',
-  './assets/bg/bg-boss.jpg',
-  './assets/bg/bg-hunter.jpg',
-  './assets/bg/bg-roadmap.jpg',
-  './assets/bg/bg-vault.jpg',
-  './assets/bg/bg-guide.jpg',
-  './assets/bg/bg-status.jpg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/maskable-512.png',

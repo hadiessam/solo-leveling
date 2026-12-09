@@ -5,7 +5,7 @@ async function main(){
   assert(binary,'Set CHROME_BIN to a Chromium executable.');
   const server=http.createServer((req,res)=>{
     const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';
-    if(!/^(?:[\w-]+\.(?:js|html|css|json)|(?:assets|icons)\/[\w/-]+\.(?:jpg|png|ico))$/.test(name)){res.writeHead(404).end();return;}
+    if(!/^(?:[\w-]+\.(?:js|html|css|json)|(?:assets|icons)\/[\w/-]+\.(?:jpg|png|ico|webp))$/.test(name)){res.writeHead(404).end();return;}
     const file=path.join(root,name);
     if(!fs.existsSync(file)){res.writeHead(404).end();return;}
     const types={js:'text/javascript',html:'text/html',css:'text/css',json:'application/json'};
@@ -13,7 +13,8 @@ async function main(){
     fs.createReadStream(file).pipe(res);
   });
   await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok));
-  const address=`http://127.0.0.1:${server.address().port}/`;
+  const live=process.argv.includes('--live');
+  const address=live?'https://hadiessam.github.io/solo-leveling/':`http://127.0.0.1:${server.address().port}/`;
   const profile=fs.mkdtempSync(path.join(os.tmpdir(),'agency-browser-'));
   const browser=spawn(binary,['--headless=new','--disable-gpu','--disable-background-networking','--no-first-run','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore',windowsHide:true});
   const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -37,7 +38,7 @@ async function main(){
       if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')errors.push(m.params.args.map(a=>a.value||a.description).join(' '));
     };
     await send('Runtime.enable');await send('Page.enable');await send('Network.enable');
-    await send('Network.setBlockedURLs',{urls:['https://*']});
+    if(!live) await send('Network.setBlockedURLs',{urls:['https://*']});
     await send('Page.navigate',{url:address});
     await until(()=>evaluate(()=>!!document.querySelector('#overview h1')));
     verify(await evaluate(()=>document.querySelector('#overview h1').textContent==='Command center'&&S.xp===0),'Blank-profile dashboard starts without seeded results');
@@ -53,6 +54,23 @@ async function main(){
         return result;
       });verify(visited.every(r=>r[1]),'All six routes fit '+width+'px '+JSON.stringify(visited));
     }
+    verify(await evaluate(async()=>{
+      const paths=['assets/agency-gate.webp','assets/agency-gate-mobile.webp','icons/icon-192.png','icons/icon-512.png'];
+      for(const src of paths){const img=new Image();img.src=src;await img.decode();if(!img.naturalWidth)return false;}
+      return true;
+    }),'Both responsive artwork sizes and installation icons decode');
+    verify(await evaluate(()=>{
+      switchTab('academy');
+      const f=document.querySelector('[data-filter="academy"]'); f.elements.search.value='inbound';f.requestSubmit();
+      return document.querySelectorAll('#academy .ws-grid .ws-card').length===1 && document.querySelector('#academy .ws-grid').textContent.includes('Inbound Sales');
+    }),'Course search filters the visible catalog');
+    verify(await evaluate(()=>{
+      for(const tab of Object.values(PORTALS).flatMap(p=>p.tabs)){
+        switchTab(tab.id);
+        if(!document.getElementById(tab.id)?.classList.contains('active')) return false;
+      }
+      switchTab('accounts');return location.hash==='#accounts';
+    }),'Every original portal tab renders and routing updates its deep link');
     verify(await evaluate(()=>{
       document.querySelector('#accounts [data-act=tx]').click();
       const f=document.querySelector('#ws-editor'); f.elements.type.value='received';f.elements.category.value='QA fixture';f.elements.amount.value='123.45';f.requestSubmit();
@@ -78,7 +96,8 @@ async function main(){
     }),'Custom book completion persists with takeaways');
     verify(await evaluate(()=>{switchTab('daily');return document.querySelector('#daily').classList.contains('active');}),'Original daily missions remain reachable');
     await until(()=>evaluate(()=>!!navigator.serviceWorker.controller));
-    verify(await evaluate(async()=>{const c=await caches.open('solo-leveling-v53-agency-1');return (await c.keys()).some(r=>r.url.endsWith('/workspace_ui.js'));}),'Service worker controls the app and caches workspace scripts');
+    verify(await evaluate(async()=>{const c=await caches.open('solo-leveling-v53-agency-release-2');return (await c.keys()).some(r=>r.url.endsWith('/workspace_ui.js'));}),'Service worker controls the app and caches workspace scripts');
+    await evaluate(()=>history.replaceState(null,'',location.pathname));
     await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
     await send('Page.reload',{ignoreCache:false});
     await until(()=>evaluate(()=>document.readyState==='complete'&&!!document.querySelector('#overview h1')));
