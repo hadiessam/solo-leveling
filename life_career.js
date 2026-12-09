@@ -236,7 +236,7 @@ const CareerSystem = (function(){
       name: name.trim(),
       company: company ? company.trim() : '',
       role: role ? role.trim() : '',
-      country: country || 'Saudi Arabia',
+      country: country || 'Egypt / Remote',
       linkedin: linkedin ? linkedin.trim() : '',
       relationship: relationship || 'Recruiter / Hiring Manager',
       lastContact: today,
