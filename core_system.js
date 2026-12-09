@@ -334,7 +334,7 @@ function repairState(state){
     }
     const hierarchy = state.planner.goalsHierarchy || {};
     ['yearly','quarterly','monthly'].forEach(tier => {
-      (hierarchy[tier] || []).forEach(goal => {
+      (Array.isArray(hierarchy[tier]) ? hierarchy[tier] : []).forEach(goal => {
         if(goal && /saudi|riyadh|jeddah|السعودية|الرياض|جدة/i.test(JSON.stringify(goal))){
           goal.title = tier === 'yearly' ? 'Build a Hybrid Career with 15,000–25,000 EGP Monthly Income' : 'Acquire Paying Egyptian Clients and Build Remote Income';
           goal.why = 'Build reliable income through Egyptian clients, remote employment, and recurring freelance retainers.';
