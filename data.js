@@ -1935,20 +1935,20 @@ const LIFE_OS_PROJECTS = [
     tasks: [
       { id: 't_cv_1', text: 'Quantify all IRA Academy bullet points with verified numbers', name: 'Quantify all IRA Academy bullet points with verified numbers', done: true },
       { id: 't_cv_2', text: 'Highlight ADLab media planning experience (Audi, Lynk & Co)', name: 'Highlight ADLab media planning experience (Audi, Lynk & Co)', done: true },
-      { id: 't_cv_3', text: 'Incorporate Egyptian and international job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', name: 'Incorporate Egyptian and remote job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', done: false },
+      { id: 't_cv_3_remote', text: 'Incorporate Egyptian and international job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', name: 'Incorporate Egyptian and remote job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', done: false },
       { id: 't_cv_4', text: 'Run through Jobscan ATS simulator and score above 90%', name: 'Run through Jobscan ATS simulator and score above 90%', done: false }
     ],
     subtasks: [
       { id: 't_cv_1', text: 'Quantify all IRA Academy bullet points with verified numbers', name: 'Quantify all IRA Academy bullet points with verified numbers', done: true },
       { id: 't_cv_2', text: 'Highlight ADLab media planning experience (Audi, Lynk & Co)', name: 'Highlight ADLab media planning experience (Audi, Lynk & Co)', done: true },
-      { id: 't_cv_3', text: 'Incorporate Egyptian and remote job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', name: 'Incorporate Egyptian and remote job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', done: false },
+      { id: 't_cv_3_remote', text: 'Incorporate Egyptian and remote job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', name: 'Incorporate Egyptian and remote job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', done: false },
       { id: 't_cv_4', text: 'Run through Jobscan ATS simulator and score above 90%', name: 'Run through Jobscan ATS simulator and score above 90%', done: false }
     ],
     notes: 'Never list generic duties; always state Action + Metric + Result.'
   },
   {
     id: 'prj_linkedin_authority',
-    title: 'LinkedIn Authority & Egyptian Recruiter Outreach Pipeline',
+    title: 'LinkedIn Authority & Egyptian Client and Remote Opportunity Pipeline',
     name: 'LinkedIn Authority & Egyptian Recruiter Outreach Pipeline',
     milestoneId: 'm2_brand',
     category: 'Career',
@@ -1957,19 +1957,19 @@ const LIFE_OS_PROJECTS = [
     deadline: '2026-12-20',
     targetDate: '2026-12-20',
     objective: 'Transform LinkedIn into a proof-driven professional presence that attracts Egyptian clients, agency partners, and remote employers.',
-    desc: 'Transform LinkedIn into an inbound recruiter magnet targeting Egypt and remote markets agencies and brands.',
-    outcome: 'Weekly inbound messages from regional agency recruiters.',
+    desc: 'Transform LinkedIn into a proof-driven professional presence that attracts Egyptian clients, agency partners, and remote employers.',
+    outcome: 'Qualified inquiries, partnership conversations, and remote opportunities.',
     tasks: [
       { id: 't_li_1', text: 'Update Headline: Performance Marketing Specialist | Meta Ads & Lead Gen | $171K+ Spend Managed', name: 'Update Headline: Performance Marketing Specialist | Meta Ads & Lead Gen | $171K+ Spend Managed', done: true },
       { id: 't_li_2', text: 'Publish Case Study 1 as a LinkedIn carousel', name: 'Publish Case Study 1 as a LinkedIn carousel', done: false },
-      { id: 't_li_3', text: 'Connect with 15 Egyptian business owners, agency leads, and remote-work decision-makers per week', name: 'Connect with 15 Egyptian media directors and talent acquisition leads per week', done: false },
-      { id: 't_li_4', text: 'Engage thoughtfully with 5 relevant Egyptian business or marketing posts daily', name: 'Engage thoughtfully on top 5 Egyptian marketing agency posts daily', done: false }
+      { id: 't_li_3_remote', text: 'Connect with 15 Egyptian business owners, agency leads, and remote-work decision-makers per week', name: 'Connect with 15 Egyptian media directors and talent acquisition leads per week', done: false },
+      { id: 't_li_4_remote', text: 'Engage thoughtfully with 5 relevant Egyptian business or marketing posts daily', name: 'Engage thoughtfully on top 5 Egyptian marketing agency posts daily', done: false }
     ],
     subtasks: [
       { id: 't_li_1', text: 'Update Headline: Performance Marketing Specialist | Meta Ads & Lead Gen | $171K+ Spend Managed', name: 'Update Headline: Performance Marketing Specialist | Meta Ads & Lead Gen | $171K+ Spend Managed', done: true },
       { id: 't_li_2', text: 'Publish Case Study 1 as a LinkedIn carousel', name: 'Publish Case Study 1 as a LinkedIn carousel', done: false },
-      { id: 't_li_3', text: 'Connect with 15 Egyptian media directors and talent acquisition leads per week', name: 'Connect with 15 Egyptian media directors and talent acquisition leads per week', done: false },
-      { id: 't_li_4', text: 'Engage thoughtfully on top 5 Egyptian marketing agency posts daily', name: 'Engage thoughtfully on top 5 Egyptian marketing agency posts daily', done: false }
+      { id: 't_li_3_remote', text: 'Connect with 15 Egyptian media directors and talent acquisition leads per week', name: 'Connect with 15 Egyptian media directors and talent acquisition leads per week', done: false },
+      { id: 't_li_4_remote', text: 'Engage thoughtfully on top 5 Egyptian marketing agency posts daily', name: 'Engage thoughtfully on top 5 Egyptian marketing agency posts daily', done: false }
     ],
     notes: 'Position as a ROI-driven practitioner, not a generic content creator.'
   },
@@ -2020,7 +2020,7 @@ const LIFE_OS_PROJECTS = [
       { id: 't_ai_4', text: 'Document end-to-end SOP in Knowledge Base', name: 'Document end-to-end SOP in Knowledge Base', done: false }
     ],
     subtasks: [
-      { id: 't_ai_1', text: 'Draft 3 direct-response Arabic hook formulas for Egyptian and international audiences', name: 'Draft 3 direct-response Arabic hook formulas for remote and international audience', done: true },
+      { id: 't_ai_1', text: 'Draft 3 direct-response Arabic hook formulas for Egyptian and international audiences', name: 'Draft 3 direct-response Arabic hook formulas for Egyptian and international audiences', done: true },
       { id: 't_ai_2', text: 'Generate natural Arabic voiceover narration in ElevenLabs', name: 'Generate natural Arabic voiceover narration in ElevenLabs', done: true },
       { id: 't_ai_3', text: 'Assemble avatar presenter and overlay B-roll in CapCut', name: 'Assemble avatar presenter and overlay B-roll in CapCut', done: false },
       { id: 't_ai_4', text: 'Document end-to-end SOP in Knowledge Base', name: 'Document end-to-end SOP in Knowledge Base', done: false }
@@ -2055,7 +2055,7 @@ const LIFE_OS_PROJECTS = [
     notes: 'Speaking is 50 (B1) — one point from B2. Consistent drills will bridge the gap.'
   },
   {
-    id: 'prj_career transition_fund',
+    id: 'prj_emergency_fund',
     title: 'Emergency Savings & Financial Stability Buffer',
     name: 'Emergency Savings & Financial Stability Buffer',
     milestoneId: 'm5_finance',
@@ -2070,13 +2070,13 @@ const LIFE_OS_PROJECTS = [
     tasks: [
       { id: 't_fin_1', text: 'Track daily itemized expenses consistently for 30 days', name: 'Track daily itemized expenses consistently for 30 days', done: true },
       { id: 't_fin_2', text: 'Identify and eliminate bottom 15% non-essential monthly expenses', name: 'Identify and eliminate bottom 15% non-essential monthly expenses', done: true },
-      { id: 't_fin_3', text: 'Set up dedicated career transition savings ledger', name: 'Set up dedicated career transition savings ledger', done: false },
+      { id: 't_fin_3_emergency', text: 'Set up an emergency savings ledger and define a three-month reserve target', name: 'Set up an emergency savings ledger and define a three-month reserve target', done: false },
       { id: 't_fin_4', text: 'Generate first 10,000 EGP in freelance retainers', name: 'Generate first 10,000 EGP in freelance retainers', done: false }
     ],
     subtasks: [
       { id: 't_fin_1', text: 'Track daily itemized expenses consistently for 30 days', name: 'Track daily itemized expenses consistently for 30 days', done: true },
       { id: 't_fin_2', text: 'Identify and eliminate bottom 15% non-essential monthly expenses', name: 'Identify and eliminate bottom 15% non-essential monthly expenses', done: true },
-      { id: 't_fin_3', text: 'Set up dedicated career transition savings ledger', name: 'Set up dedicated career transition savings ledger', done: false },
+      { id: 't_fin_3_emergency', text: 'Set up dedicated career transition savings ledger', name: 'Set up dedicated career transition savings ledger', done: false },
       { id: 't_fin_4', text: 'Generate first 10,000 EGP in freelance retainers', name: 'Generate first 10,000 EGP in freelance retainers', done: false }
     ],
     notes: 'Financial discipline buys career choices and eliminates desperation.'
