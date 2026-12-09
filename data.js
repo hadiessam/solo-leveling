@@ -632,7 +632,7 @@ const BOSSES = [
       'Request a testimonial and propose an ongoing monthly management retainer',
       'Complete remote freelance profiles and send 10 tailored international proposals',
       'Build a repeatable weekly pipeline for prospecting, follow-ups, referrals, and proposals',
-      'Reach 15,000 EGP in collected monthly income, then build toward 25,000 EGP'
+      'Reach 30,000 EGP in collected monthly income, then build toward 50,000 EGP'
     ]
   },
   {
@@ -2387,7 +2387,7 @@ const CAREER_STATUS_CONFIG = {
   city: 'Cairo',
   workMode: 'Hybrid',
   careerRoute: 'Freelance + Remote Employment',
-  monthlyIncomeTarget: { min: 15000, max: 25000, currency: 'EGP' },
+  monthlyIncomeTarget: { min: 30000, max: 50000, currency: 'EGP' },
   priorities: ['Acquire paying Egyptian clients', 'Build remote freelance pipeline', 'Secure suitable remote employment', 'Develop recurring revenue']
 };
 
@@ -2434,7 +2434,7 @@ const FOUNDATION_PROFILE = {
     primaryMarket: 'Egypt',
     secondaryMarket: 'Remote international clients',
     firstPriority: 'Client acquisition',
-    initialMonthlyIncomeTarget: { min: 15000, max: 25000, currency: 'EGP' },
+    initialMonthlyIncomeTarget: { min: 30000, max: 50000, currency: 'EGP' },
     weeklyFocus: ['Qualified prospect research', 'Personalized outreach', 'Discovery calls and proposals', 'Client delivery and retention']
   }
 };
