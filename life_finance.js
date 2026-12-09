@@ -1,127 +1,110 @@
 /* =====================================================================
-   SOLO LEVELING — LIFE OS: ADVANCED FINANCIAL PLANNING & RUNWAY
-   Extends existing expenses.js with income modeling, runway calculator,
-   fixed overhead, subscription audit, and relocation fund milestones.
+   SOLO LEVELING — EGYPT-BASED FINANCIAL PLANNING & RUNWAY
+   Tracks real savings, actual expenses, recurring overhead, and income goals.
+   No relocation assumptions or pre-filled financial claims.
    ===================================================================== */
 
 const FinanceSystem = (function(){
-
   function initState(){
     if(!S) return;
     if(!S.financialPlan){
       S.financialPlan = {
-        expectedMonthlyIncome: 12000, // EGP
+        expectedMonthlyIncome: 0,
         currency: 'EGP',
-        liquidSavings: 45000, // EGP liquid buffer
-        fixedOverhead: [
-          { name: 'Housing & Utilities', amount: 3500 },
-          { name: 'Core Nutrition & Groceries', amount: 3000 },
-          { name: 'Internet & Communications', amount: 500 }
-        ],
-        subscriptions: [
-          { name: 'Canva Pro', amount: 200, active: true },
-          { name: 'CapCut Desktop Pro', amount: 180, active: true }
-        ]
+        liquidSavings: 0,
+        fixedOverhead: [],
+        subscriptions: []
       };
     }
-    if(!S.relocationFund){
-      S.relocationFund = { target: 120000, current: 120000, currency: 'EGP' };
+    if(!S.emergencyFund){
+      S.emergencyFund = { target: 0, current: 0, currency: 'EGP' };
     }
   }
 
-  /* Calculate Monthly Burn Rate from existing expenses and fixed overhead */
   function getBurnRateMetrics(){
     initState();
-    const fp = S.financialPlan;
-    const fixedTotal = fp.fixedOverhead.reduce((acc, it) => acc + (it.amount || 0), 0);
-    const subTotal = fp.subscriptions.filter(s => s.active).reduce((acc, it) => acc + (it.amount || 0), 0);
-
-    // Sum recent 30-day recorded expenses from S.expenses
+    const fp = S.financialPlan || {};
+    const fixedTotal = (fp.fixedOverhead || []).reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+    const subTotal = (fp.subscriptions || []).filter(item => item.active).reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
     let recorded30Days = 0;
     const now = Date.now();
     for(const dateKey in (S.expenses || {})){
       const entryTime = new Date(dateKey).getTime();
-      if((now - entryTime) <= 30 * 86400000){
-        recorded30Days += (S.expenses[dateKey].total || 0);
+      if(Number.isFinite(entryTime) && (now - entryTime) >= 0 && (now - entryTime) <= 30 * 86400000){
+        recorded30Days += Number(S.expenses[dateKey].total) || 0;
       }
     }
-
-    const estimatedMonthlyBurn = fixedTotal + subTotal + (recorded30Days > 0 ? recorded30Days : 2500);
-    const runwayMonths = (fp.liquidSavings / Math.max(1, estimatedMonthlyBurn)).toFixed(1);
-    const runwayDays = Math.round(Number(runwayMonths) * 30);
-
+    const estimatedMonthlyBurn = fixedTotal + subTotal + recorded30Days;
+    const savings = Math.max(0, Number(fp.liquidSavings) || 0);
+    const runwayMonths = estimatedMonthlyBurn > 0 ? Number((savings / estimatedMonthlyBurn).toFixed(1)) : null;
+    const runwayDays = runwayMonths === null ? null : Math.round(runwayMonths * 30);
     return {
-      fixedTotal: fixedTotal,
-      subTotal: subTotal,
+      fixedTotal,
+      subTotal,
       variableSpent30Days: recorded30Days,
-      estimatedMonthlyBurn: estimatedMonthlyBurn,
-      liquidSavings: fp.liquidSavings,
-      runwayMonths: runwayMonths,
-      runwayDays: runwayDays
+      estimatedMonthlyBurn,
+      liquidSavings: savings,
+      runwayMonths,
+      runwayDays
     };
   }
 
-  /* Render Financial Planning Overview */
   function renderFinanceOverview(){
     initState();
     const metrics = getBurnRateMetrics();
-    const rf = S.relocationFund || { target: 120000, current: 120000, currency: 'EGP' };
-    const rfPct = Math.min(100, Math.round(((rf.current || 0) / (rf.target || 120000)) * 100));
-
-    let html = `
+    const fund = S.emergencyFund || { target: 0, current: 0, currency: 'EGP' };
+    const current = Math.max(0, Number(fund.current) || 0);
+    const target = Math.max(0, Number(fund.target) || 0);
+    const pct = target > 0 ? Math.min(100, Math.round((current / target) * 100)) : 0;
+    const runwayLabel = metrics.runwayMonths === null ? 'Not calculated yet' : metrics.runwayMonths + ' months';
+    return `
       <div class="panel" style="margin-top:20px;">
-        <div class="st">
-          <h2>Financial Planning & Runway Architecture</h2>
-          <span class="tag">CAPITAL PRESERVATION</span>
-        </div>
-        <div class="hint">Financial runway is hunter defense: having an unshakeable cash runway allows you to negotiate from strength for Riyadh salaries.</div>
-
-        <!-- Metric Grid -->
+        <div class="st"><h2>Egypt-Based Financial Planning</h2><span class="tag">FINANCIAL STABILITY</span></div>
+        <div class="hint">Track real collected income, actual expenses, and available savings. The initial monthly income target is 15,000–25,000 EGP. Unpaid invoices and proposals do not count as collected income.</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0;">
           <div style="background:rgba(37,224,122,0.06);border:1px solid var(--line);border-radius:6px;padding:12px;">
-            <div style="font-size:10.5px;color:var(--muted);font-family:var(--hud);">RELOCATION EXPENSES</div>
-            <div style="font-size:22px;font-weight:700;color:var(--green);margin:4px 0;">&#10003; 100% PAID</div>
-            <div style="font-size:11px;color:var(--muted);">Visa, medical & attestations cleared</div>
+            <div style="font-size:10.5px;color:var(--muted);font-family:var(--hud);">MONTHLY INCOME TARGET</div>
+            <div style="font-size:22px;font-weight:700;color:var(--green);margin:4px 0;">15K–25K EGP</div>
+            <div style="font-size:11px;color:var(--muted);">Initial collected-income milestone</div>
           </div>
           <div style="background:rgba(63,169,255,0.06);border:1px solid var(--line);border-radius:6px;padding:12px;">
-            <div style="font-size:10.5px;color:var(--muted);font-family:var(--hud);">ESTIMATED RUNWAY</div>
-            <div style="font-size:22px;font-weight:700;color:var(--sys-blue);margin:4px 0;">${metrics.runwayMonths} Months</div>
-            <div style="font-size:11px;color:var(--muted);">${metrics.runwayDays} Days of total burn coverage</div>
+            <div style="font-size:10.5px;color:var(--muted);font-family:var(--hud);">ESTIMATED SAVINGS RUNWAY</div>
+            <div style="font-size:22px;font-weight:700;color:var(--sys-blue);margin:4px 0;">${runwayLabel}</div>
+            <div style="font-size:11px;color:var(--muted);">Based on recorded savings and expenses</div>
           </div>
           <div style="background:rgba(255,215,0,0.06);border:1px solid var(--line);border-radius:6px;padding:12px;">
             <div style="font-size:10.5px;color:var(--muted);font-family:var(--hud);">ESTIMATED MONTHLY BURN</div>
             <div style="font-size:22px;font-weight:700;color:var(--gold);margin:4px 0;">EGP ${metrics.estimatedMonthlyBurn.toLocaleString()}</div>
-            <div style="font-size:11px;color:var(--muted);">Fixed overhead + essentials</div>
+            <div style="font-size:11px;color:var(--muted);">Fixed costs + subscriptions + recorded expenses</div>
           </div>
           <div style="background:rgba(168,85,247,0.06);border:1px solid var(--line);border-radius:6px;padding:12px;">
-            <div style="font-size:10.5px;color:var(--muted);font-family:var(--hud);">TARGET RIYADH PACKAGE</div>
-            <div style="font-size:22px;font-weight:700;color:var(--glow2);margin:4px 0;">SAR 12k - 16k+</div>
-            <div style="font-size:11px;color:var(--muted);">(~EGP 150k - 200k/mo equivalence)</div>
+            <div style="font-size:10.5px;color:var(--muted);font-family:var(--hud);">AVAILABLE SAVINGS</div>
+            <div style="font-size:22px;font-weight:700;color:var(--glow2);margin:4px 0;">EGP ${metrics.liquidSavings.toLocaleString()}</div>
+            <div style="font-size:11px;color:var(--muted);">Update with your actual available balance</div>
           </div>
         </div>
-
-        <!-- Relocation Fund Progress -->
         <div style="background:rgba(0,0,0,0.25);border:1px solid var(--line);border-radius:6px;padding:14px;margin-top:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;">
-            <span><b>Saudi Relocation Fund:</b> EGP ${rf.current.toLocaleString()} / ${rf.target.toLocaleString()}</span>
-            <b style="color:var(--green);">${rfPct}% SETTLED</b>
+            <span><b>Emergency Savings:</b> EGP ${current.toLocaleString()} / ${target.toLocaleString()}</span>
+            <b style="color:var(--green);">${target ? pct + '% OF TARGET' : 'TARGET NOT SET'}</b>
           </div>
-          <div class="bar thin"><i style="width:${rfPct}%;background:var(--green);"></i></div>
+          ${target ? '<div class="bar thin"><i style="width:' + pct + '%;background:var(--green);"></i></div>' : ''}
         </div>
       </div>
     `;
-    return html;
   }
 
   return {
-    initState: initState,
-    getBurnRateMetrics: getBurnRateMetrics,
-    renderFinanceOverview: renderFinanceOverview,
+    initState,
+    getBurnRateMetrics,
+    renderFinanceOverview,
     getRunwaySummary: function(){
-      initState();
+      const metrics = getBurnRateMetrics();
       return {
-        runwayMonths: 8.5,
-        saudiRelocationFundStatus: { paid: true, milestone: '100% Cleared' }
+        runwayMonths: metrics.runwayMonths,
+        runwayDays: metrics.runwayDays,
+        estimatedMonthlyBurn: metrics.estimatedMonthlyBurn,
+        liquidSavings: metrics.liquidSavings
       };
     },
     render: function(containerId){
@@ -131,9 +114,5 @@ const FinanceSystem = (function(){
   };
 })();
 
-if(typeof window !== 'undefined'){
-  window.FinanceSystem = FinanceSystem;
-}
-if(typeof module !== 'undefined' && module.exports){
-  module.exports = FinanceSystem;
-}
+if(typeof window !== 'undefined') window.FinanceSystem = FinanceSystem;
+if(typeof module !== 'undefined' && module.exports) module.exports = FinanceSystem;
