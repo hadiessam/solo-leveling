@@ -13,10 +13,10 @@ const CareerSystem = (function(){
         applications: [
           {
             id: 'job_sample_1',
-            company: 'Target Saudi Agency (Riyadh)',
+            company: 'Sample Egyptian Agency',
             role: 'Senior Performance Marketing Specialist',
-            location: 'Riyadh, Saudi Arabia',
-            salary: 'SAR 12,000 - 16,000',
+            location: 'Egypt / Remote',
+            salary: 'EGP 15,000–25,000',
             dateApplied: '',
             status: 'Researching', // Saved, Researching, Applied, HR Screen, Technical, Final, Offer, Rejected
             cvVersion: 'v3_Performance_Marketing_ATS.pdf',
@@ -24,7 +24,7 @@ const CareerSystem = (function(){
             contact: 'HR Talent Acquisition / Marketing Director',
             nextAction: 'Finalize ATS CV and out-loud campaign defense drill',
             nextActionDate: '2026-11-15',
-            notes: 'High priority target agency in Riyadh digital media sector.'
+            notes: 'Illustrative target employer; replace with a real prospect before applying.'
           }
         ],
         targetRoles: ['Senior Performance Marketing Specialist', 'Media Buyer', 'Paid Ads Lead'],
@@ -63,13 +63,13 @@ const CareerSystem = (function(){
             lastPracticed: '2026-11-02'
           },
           {
-            id: 'q_why_saudi',
+            id: 'q_why_this_role',
             category: 'Regional Alignment & Career',
-            question: 'Why are you transitioning to the Saudi Arabian market, and how does your experience fit Riyadh agencies?',
+            question: 'Why should an Egyptian or remote-first company hire you for this performance marketing role?',
             keyPoints: [
-              'Market dynamic: Saudi Arabia is the most dynamic digital and e-commerce market in MENA with massive demand for ROI-driven media buyers.',
+              'Business value: You can connect campaign strategy, lead quality, and measurable commercial outcomes.',
               'Full-funnel execution: Experience managing end-to-end campaigns (TL 171K spend, 11,406 verified leads) proves ability to deliver real business outcomes.',
-              'Preparedness: Relocation expenses cleared, visa logistics ready, fully committed to on-the-ground teamwork in Riyadh.'
+              'Execution: You can work independently, communicate clearly, report performance, and collaborate remotely.'
             ],
             score: 4,
             lastPracticed: '2026-11-03'
@@ -117,9 +117,9 @@ const CareerSystem = (function(){
           {
             id: 'net_1',
             name: 'Senior Agency Director',
-            company: 'Top Media Agency Riyadh',
+            company: 'Egyptian or Remote-First Marketing Agency',
             role: 'Managing Director',
-            country: 'Saudi Arabia',
+            country: 'Egypt',
             relationship: 'Recruiter / Hiring Manager',
             lastContact: '2026-10-20',
             nextFollowUp: '2026-11-20',
@@ -144,7 +144,7 @@ const CareerSystem = (function(){
       id: 'job_' + Date.now(),
       company: company.trim(),
       role: role ? role.trim() : 'Media Buyer / Performance Specialist',
-      location: location ? location.trim() : 'Riyadh, Saudi Arabia',
+      location: location ? location.trim() : 'Egypt / Remote',
       salary: salary ? salary.trim() : '',
       dateApplied: (status === 'Applied' || status === 'HR Screen' || status === 'Technical' || status === 'Final' || status === 'Offer') ? today : '',
       status: status || 'Researching',
@@ -189,7 +189,7 @@ const CareerSystem = (function(){
         ceremonyCard({
           kicker: 'INTERVIEW MILESTONE',
           big: app.company,
-          sub: 'Interview round reached in Saudi career transition!',
+          sub: 'Interview round reached in your career pipeline!',
           stat: '+60 Career XP Awarded',
           rare: true
         });
@@ -268,7 +268,7 @@ const CareerSystem = (function(){
           <h2>Job Hunt HQ & Pipeline Command</h2>
           <span class="tag">ACTIVE OPPORTUNITIES</span>
         </div>
-        <div class="hint">Systematic recruitment pipeline for high-leverage Media Buyer and Performance Marketing roles in Riyadh and Jeddah.</div>
+        <div class="hint">Track suitable performance marketing opportunities with Egyptian employers and remote-first companies.</div>
 
         <!-- Metric Badges -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0;">
@@ -307,7 +307,7 @@ const CareerSystem = (function(){
     `;
 
     if(!apps.length){
-      html += `<div style="padding:16px;text-align:center;color:var(--muted);background:rgba(0,0,0,0.2);border-radius:6px;">No applications added yet. Add target companies in Riyadh to start tracking.</div>`;
+      html += `<div style="padding:16px;text-align:center;color:var(--muted);background:rgba(0,0,0,0.2);border-radius:6px;">No applications added yet. Add Egyptian employers or remote-first companies to start tracking.</div>`;
     } else {
       html += apps.map(a => `
         <div class="app-card" style="border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,0.02);padding:14px;margin-bottom:12px;">
@@ -445,7 +445,7 @@ const CareerSystem = (function(){
           <h2>Network CRM & Relationship Radar</h2>
           <span class="tag">ACTIVE RELATIONSHIPS</span>
         </div>
-        <div class="hint">Strategic relationship tracking with recruiters, marketing directors, and industry peers across Egypt and the Gulf.</div>
+        <div class="hint">Strategic relationship tracking with Egyptian business owners, agency leaders, recruiters, and remote-work peers.</div>
 
         <div style="display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;">
           <button class="btn" onclick="CareerSystem.openAddContactModal()">+ Add Strategic Contact</button>
@@ -474,10 +474,10 @@ const CareerSystem = (function(){
 
   /* Modal Helpers */
   function openAddAppModal(){
-    const company = prompt('Target Company name:', 'Digital Agency Riyadh');
+    const company = prompt('Target Company name:', 'Egyptian Marketing Agency');
     if(!company) return;
     const role = prompt('Role Title:', 'Senior Performance Marketing Specialist');
-    const salary = prompt('Expected Salary / Package (e.g. SAR 12,000 - 15,000):', 'SAR 14,000');
+    const salary = prompt('Expected monthly salary (EGP) or remote compensation:', 'EGP 20,000');
     addApplication({ company, role, salary, status: 'Researching' });
     if(typeof renderEverything === 'function') renderEverything();
   }
@@ -485,9 +485,9 @@ const CareerSystem = (function(){
   function openAddContactModal(){
     const name = prompt('Contact Name:', 'Ahmed Al-Harbi');
     if(!name) return;
-    const company = prompt('Company:', 'Riyadh Marketing Group');
+    const company = prompt('Company:', 'Egyptian Marketing Group');
     const role = prompt('Role:', 'Managing Director');
-    addContact({ name, company, role, country: 'Saudi Arabia' });
+    addContact({ name, company, role, country: 'Egypt' });
     if(typeof renderEverything === 'function') renderEverything();
   }
 
