@@ -2378,11 +2378,7 @@ const SKILL_MATRIX_DEF = [
 
 /* ---------------------------------------------------------------
    EGYPT-BASED CAREER & LIFE STATUS CONFIGURATION
-   Updated to reflect Hadi's real situation:
-   - Travel is imminent: Late November 2026 window
-   - Major travel expenses ALREADY PAID & CLEARED
-   - Flight booking pending final confirmation
-   - No location-based restrictions apply to remote work or job applications
+   Updated for Egypt-based hybrid work and remote client acquisition.
    --------------------------------------------------------------- */
 const CAREER_STATUS_CONFIG = {
   homeBase: 'Egypt',
@@ -2401,20 +2397,20 @@ const CAREER_STATUS_CONFIG = {
 const FOUNDATION_PROFILE = {
   phase: '14-Day Foundation Period (Days 1–14)',
   availableTimeDaily: '8+ hours daily',
-  mandatoryWorkloadMinutes: 360, /* 6 structured hours within an 8+ hour workday */
-  mandatoryWorkloadDisplay: '6 structured hours',
+  mandatoryWorkloadMinutes: 480, /* 8 structured hours within an 8+ hour workday */
+  mandatoryWorkloadDisplay: '8 structured hours',
   estimatedEnglishLevel: 'B1/B2 (Practical Diagnostic Assessment)',
   
   /* Initial Daily Time Budgets (Flexible allocations, not rigid lists) */
   timeBudgets: [
-    { domain: 'English Development', minutes: 45, icon: 'mic', color: 'var(--sys-blue)', desc: 'Client pitches, discovery calls, professional writing, and clear communication' },
-    { domain: 'Career & Professional Skills', minutes: 45, icon: 'career', color: '#c084fc', desc: 'Portfolio proof, proposals, campaign metrics, and client communication' },
-    { domain: 'Client Acquisition & Sales', minutes: 120, icon: 'career', color: 'var(--gold)', desc: 'Prospecting, personalized outreach, discovery calls, proposals, and follow-ups' },
-    { domain: 'Client Delivery & Campaign Work', minutes: 90, icon: 'target', color: 'var(--green)', desc: 'Campaign setup, optimization, reporting, creative feedback, and client communication' },
+    { domain: 'Client Acquisition & Sales', minutes: 180, icon: 'career', color: 'var(--gold)', desc: 'Prospecting, personalized outreach, discovery calls, proposals, and follow-ups' },
+    { domain: 'Client Delivery & Campaign Work', minutes: 120, icon: 'target', color: 'var(--green)', desc: 'Campaign setup, optimization, reporting, creative feedback, and client communication' },
     { domain: 'Remote Job Pipeline', minutes: 60, icon: 'briefcase', color: '#38bdf8', desc: 'Remote applications, agency partnerships, networking, and interviews' },
-    { domain: 'AI Automation & Skill Practice', minutes: 45, icon: 'skills', color: 'var(--green)', desc: 'Build practical workflows that improve client delivery and save time' },
-    
-    { domain: 'Germany Master\'s Research', minutes: 0, weeklySessions: '2x 30–45 min/week', icon: 'selfdev', color: '#38bdf8', desc: 'Non-daily strategic research (DAAD programs, ECTS requirements)' }
+    { domain: 'Portfolio & Professional Development', minutes: 60, icon: 'career', color: '#c084fc', desc: 'Case studies, proposals, proof of results, and professional positioning' },
+    { domain: 'English Pitch Practice', minutes: 30, icon: 'mic', color: 'var(--sys-blue)', desc: 'Client pitches, discovery calls, professional writing, and clear communication' },
+    { domain: 'AI Automation & Skill Practice', minutes: 30, icon: 'skills', color: 'var(--green)', desc: 'Build practical workflows that improve client delivery and save time' },
+    { domain: 'Germany Master\'s Research', minutes: 0, weeklySessions: '2x 30–45 min/week', icon: 'selfdev', color: '#38bdf8', desc: 'Optional non-daily strategic research (DAAD programs, ECTS requirements)' }
+
   ],
 
   /* Progression Rules */
