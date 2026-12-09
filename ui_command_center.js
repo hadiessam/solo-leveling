@@ -42,7 +42,7 @@
             title: 'Daily Expense Audit & Night Log',
             category: 'Finance & Recovery',
             icon: '💰',
-            reason: 'Cairo night wind-down: audit today’s spending to safeguard your runway before sleep.',
+            reason: 'Cairo night wind-down: review spending and protect your financial runway before sleep.',
             actionLabel: 'Audit Expenses',
             actionFn: "window.goTab('expenses')"
           };
@@ -58,7 +58,7 @@
       }
 
       // 2. High Energy & Morning (06:00 - 13:00): Core Deep Work
-      // Prioritize Bassem Raid Boss or Saudi Relocation CV/Portfolio
+      // Prioritize client acquisition, Bassem School, or high-value career deliverables
       if (energy === 'high') {
         if (window.BassemEngine && S.bassemProgress) {
           const nextLesson = window.BassemEngine.getNextIncompleteLesson();
@@ -208,7 +208,7 @@
       let blockName = 'Afternoon Focus & Execution';
       const hr = now.getHours();
       if (hr >= 6 && hr < 12) blockName = 'Morning Foundation & English';
-      else if (hr >= 12 && hr < 17) blockName = 'Deep Marketing & Saudi Prep';
+      else if (hr >= 12 && hr < 17) blockName = 'Client Acquisition & Business Development';
       else if (hr >= 17 && hr < 21) blockName = 'Bassem School & Content';
       else blockName = 'Night Wind-down & Recovery';
 
