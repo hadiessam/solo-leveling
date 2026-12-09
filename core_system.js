@@ -268,8 +268,11 @@ function repairState(state){
   };
   state.activeRoadmap = 'egypt_remote';
   // Retire destination-specific records from active career views while preserving them in an archive.
-  const archived = state.archivedCareerRecords || { applications: [], contacts: [], customTasks: [] };
-  const isLegacyDestinationRecord = value => /saudi|riyadh|jeddah|\bksa\b|السعودية|الرياض|جدة|سعودي/i.test(JSON.stringify(value || {}));
+  const archived = state.archivedCareerRecords || {};
+  archived.applications = Array.isArray(archived.applications) ? archived.applications : [];
+  archived.contacts = Array.isArray(archived.contacts) ? archived.contacts : [];
+  archived.customTasks = Array.isArray(archived.customTasks) ? archived.customTasks : [];
+  const isLegacyDestinationRecord = value => /saudi|riyadh|jeddah|ksa|السعودية|الرياض|جدة|سعودي/i.test(JSON.stringify(value || {}));
   if(state.jobHunt && Array.isArray(state.jobHunt.applications)){
     const oldApps = state.jobHunt.applications.filter(isLegacyDestinationRecord);
     if(oldApps.length) archived.applications.push(...oldApps);
