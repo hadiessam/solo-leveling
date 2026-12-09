@@ -1,5 +1,5 @@
 /* =====================================================================
-   SOLO LEVELING — CORE SYSTEM ENGINE (v52 UNIFIED)
+   SOLO LEVELING — CORE SYSTEM ENGINE (v53 EGYPT & REMOTE EDITION)
    System Versioning, Safe Versioned Migrations (v1 -> v6),
    Cairo Timezone SystemClock Authority, Event Bus, and Error Isolation.
    ===================================================================== */
@@ -267,6 +267,7 @@ function repairState(state){
     checkinHistory: Array.isArray(oldLifeStatus.checkinHistory) ? oldLifeStatus.checkinHistory : []
   };
   state.activeRoadmap = 'egypt_remote';
+  if(state.foundationProfile && Number(state.foundationProfile.totalMandatoryMinutes) === 220) state.foundationProfile.totalMandatoryMinutes = 480;
   // Retire destination-specific records from active career views while preserving them in an archive.
   const archived = state.archivedCareerRecords || {};
   archived.applications = Array.isArray(archived.applications) ? archived.applications : [];
