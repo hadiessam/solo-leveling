@@ -1681,7 +1681,7 @@ const REVIEW_QS = [
   {k:'income', q:'3. Client Acquisition & Income: How many qualified prospects, conversations, proposals, new clients, and collected payments did I generate?'},
   {k:'ai_content', q:'4. AI Automation & Content Projects: What scripts, CapCut reels, or automation workflows were tested or built?'},
   {k:'adjust', q:'5. Task Difficulty & Workload Adjustment: Were the tasks too hard, too easy, or just right? Do tasks need to be simplified or split?'},
-  {k:'sustain', q:'6. Sustainability Check: Is the current 3.5–4 hour daily mandatory workload sustainable for me, or should I activate Recovery Mode?'}
+  {k:'sustain', q:'6. Sustainability Check: Is the current 8-hour structured workday sustainable for me, or should I activate Recovery Mode?'}
 ];
 
 /* ---------------------------------------------------------------
