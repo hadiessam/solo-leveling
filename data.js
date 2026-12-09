@@ -35,7 +35,7 @@ const COURSES = [
    practicalExercise:'Structure a mock Google Search campaign for a B2B SaaS or Education client with 3 ad groups and negative keywords.',
    status:'not_started', relatedGoal:'b2',
    url:'https://skillshop.withgoogle.com/', hours:'4-6h',
-   why:'You list Google Ads on your CV but your experience is Meta-first. This closes that gap and is the most expected credential for a media buyer in Egypt and the remote and international.',
+   why:'You list Google Ads on your CV but your experience is Meta-first. This closes that gap and is the most expected credential for a media buyer in Egypt and the international remote.',
    proof:'Free certificate, add to LinkedIn.'},
 
   {id:'c2', stage:1, name:'Google Analytics Certification (GA4)', platform:'Google Skillshop',
@@ -208,7 +208,7 @@ const COURSES = [
    proof:'Free.'},
 
   {id:'c27', stage:3, name:'Egyptian Business Culture', platform:'Expatica',
-   url:'https://www.expatica.com/sa/working/employment-law/egypt-arabia-business-culture-217246/', hours:'~1h',
+   url:'https://academy.hubspot.com/courses/sales-training', hours:'~1h',
    why:'How meetings actually run, how decisions get made, what the hierarchy means, and what is expected of you. Read it before you land, not after your first awkward week.',
    proof:'Free.'},
 
@@ -605,38 +605,34 @@ const BOSSES = [
   {
     id: 'b4',
     raidId: 'raid_egypt_remote',
-    name: 'BOSS RAID 02 — Egypt Professional Transition',
-    nameAr: 'غارة الزعيم الثانية — الانتقال المهني إلى المملكة العربية السعودية',
-    desc: 'Immediate primary objective: Final travel arrangements, arrival settlement in Egypt, and local job search.',
-    descAr: 'الهدف السيادي المباشر: إنهاء ترتيبات السفر المتبقية، الاستقرار في الرياض، وبدء البحث الميداني عن وظيفة بعد تفعيل الرقم السعودي.',
+    name: 'BOSS RAID 02 — Egypt & Remote Income Breakthrough',
+    nameAr: 'غارة الزعيم الثانية — اختراق الدخل والعمل عن بُعد من مصر',
+    desc: 'Build a clear service offer, acquire paying Egyptian clients, and establish a reliable remote income pipeline.',
+    descAr: 'تحديد الخدمات والأسعار، جذب عملاء يدفعون في مصر، وبناء مصدر دخل مستقر من العمل عن بُعد.',
     xp: 175,
     reward: 3000,
     stages: [
-      { id: 'stage1', name: 'Stage 1: Final Travel Preparation', nameAr: 'المرحلة 1: ترتيبات السفر النهائية (نشطة الآن)', active: true, stepsRange: [0, 4] },
-      { id: 'stage2', name: 'Stage 2: Arrival and Settlement', nameAr: 'المرحلة 2: الوصول والاستقرار واستخراج الرقم السعودي', active: false, stepsRange: [5, 8] },
-      { id: 'stage3', name: 'Stage 3: Professional Job Search (Gated)', nameAr: 'المرحلة 3: البحث الوظيفي الميداني (تفتح بعد الرقم السعودي)', active: false, gated: true, stepsRange: [9, 14] }
+      { id: 'stage1', name: 'Stage 1: Positioning & Offer Design', nameAr: 'المرحلة 1: تحديد التخصص والعروض', active: true, stepsRange: [0, 4] },
+      { id: 'stage2', name: 'Stage 2: Egyptian Client Acquisition Sprint', nameAr: 'المرحلة 2: اكتساب العملاء في السوق المصري', active: false, stepsRange: [5, 9] },
+      { id: 'stage3', name: 'Stage 3: Recurring Revenue & Remote Expansion', nameAr: 'المرحلة 3: الدخل المتكرر والتوسع عن بُعد', active: false, stepsRange: [10, 15] }
     ],
     steps: [
-      /* Stage 1: Final Travel Preparation (Active Now) */
-      'Book and confirm flight ticket to Egypt (Target: late November 2026)',
-      'Organize essential travel documents (Passport, visa, medical cert, degree copies, photos)',
-      'Create dual document archives: secure cloud backup + physical travel folder',
-      'Complete travel logistics & packing checklist (professional clothes, tech gear, adapters)',
-      'Prepare first-week settlement plan (housing check-in, initial transport, survival budget)',
-
-      /* Stage 2: Arrival & Settlement */
-      'Confirm flight arrival and settle into initial accommodation in Egypt',
-      'Obtain a local Egyptian mobile SIM & phone number (STC / Mobily / Zain)',
-      'Update professional contact information on CV, portfolio, and LinkedIn with local Egyptian number',
-      'Establish daily local routine, workspace setup, and nearby essential services',
-
-      /* Stage 3: Professional Job Search (Gated: Only after Stage 2 & local phone!) */
-      'Compile target roster of 25 performance marketing agencies & brands in Egypt and Egypt',
-      'Tailor CV and portfolio positioning for specific Egyptian performance marketing roles',
-      'Master out-loud English presentation of the 130 to 50 CPL recovery case study',
-      'Submit 20 tailored applications directly to Egyptian hiring managers using local contact info',
-      'Complete HR screening & technical campaign case study interview round',
-      'Pass final executive interview and sign employment offer letter in Egypt'
+      'Define one primary service offer: Meta Ads lead generation and campaign optimization',
+      'Choose two initial Egyptian client niches: education/training and local service businesses',
+      'Create clear service packages with deliverables, boundaries, timelines, and fees',
+      'Prepare two proof-based campaign case studies using verified results',
+      'Build a reusable audit checklist, proposal template, and client onboarding form',
+      'Build a qualified list of 50 Egyptian businesses and marketing agencies',
+      'Review 10 prospects and identify specific advertising or lead-generation gaps',
+      'Send 30 personalized outreach messages to business owners and decision-makers',
+      'Complete at least 5 discovery calls or serious client conversations',
+      'Send 5 tailored proposals with clear scope, price, and expected deliverables',
+      'Close the first paid client and collect the agreed first payment',
+      'Deliver the first project professionally and document measurable outcomes',
+      'Request a testimonial and propose an ongoing monthly management retainer',
+      'Complete remote freelance profiles and send 10 tailored international proposals',
+      'Build a repeatable weekly pipeline for prospecting, follow-ups, referrals, and proposals',
+      'Reach 15,000 EGP in collected monthly income, then build toward 25,000 EGP'
     ]
   },
   {
@@ -1420,15 +1416,15 @@ const SKILL_TREE = [
 
   /* ---- TIER 5: MARKET (requires all above) ---- */
   {id:'egypt_client_sales', n:'Egyptian Client Acquisition & Business Communication', type:'career', priority:9, requires:['negotiation','pl_cashflow'],
-   target:'Learn before you land',
-   why:'How meetings actually run, how decisions get made, what the hierarchy means, what is expected of you. Learning this before you arrive is worth a month of awkward mistakes.',
+   target:'Learn before your first client meeting',
+   why:'How meetings actually run, how decisions get made, what the hierarchy means, how to qualify prospects and present a clear service offer. Practice before your first discovery call.',
    learn:[
-     {n:'Expatica \u2014 Egyptian business culture', u:'https://www.expatica.com/sa/working/employment-law/egypt-arabia-business-culture-217246/', w:'Practical, honest, free. Read it before your first interview.'},
-     {n:'Vision 2030 official site', u:'https://www.vision2030.gov.sa/', w:'The plan driving every major hiring decision in the country. Know it \u2014 it will come up in interviews.'},
+     {n:'Expatica \u2014 Egyptian client communication', u:'https://www.expatica.com/sa/working/employment-law/egypt-arabia-business-culture-217246/', w:'Practical, honest, free. Read it before your first interview.'},
+     {n:'Egyptian market research and business directories', u:'https://www.vision2030.gov.sa/', w:'The plan driving every major hiring decision in the country. Know it \u2014 it will come up in interviews.'},
      {n:'Egyptian Press Agency \u2014 business news', u:'https://www.spa.gov.sa/en', w:'Follow it weekly. Walking into an interview knowing current events is a real edge.'}
    ]},
 
-  {id:'linkedin', n:'LinkedIn & Personal Branding', type:'career', priority:10, requires:['egypt_culture'],
+  {id:'linkedin', n:'LinkedIn & Personal Branding', type:'career', priority:10, requires:['egypt_client_sales'],
    target:'Be findable',
    why:'You have the profile, the logo and the portfolio. The only missing piece is output. Recruiters search before they post \u2014 being visible is how they find you.',
    learn:[
@@ -1751,8 +1747,8 @@ const HABITS = [
    Unified Central Strategic Direction: Egypt career transition & Career
    ===================================================================== */
 
-/* 1. UNIFIED EGYPT ARABIA STRATEGIC ROADMAP MILESTONES */
-const EGYPT_MILESTONES = [
+/* 1. EGYPT-BASED CAREER & FINANCIAL INDEPENDENCE MILESTONES */
+const CAREER_MILESTONES = [
   {
     id: 'm1_proof',
     name: 'Milestone 1 — Documented Proof & Hero Case Studies',
@@ -1785,7 +1781,7 @@ const EGYPT_MILESTONES = [
     xpReward: 400,
     desc: 'Establish top-tier positioning among Egyptian media buying agencies and remote and international hiring managers.',
     icon: 'user',
-    projects: ['prj_ats_cv', 'prj_portfolio', 'prj_linkedin_egypt'],
+    projects: ['prj_ats_cv', 'prj_portfolio', 'prj_linkedin_authority'],
     objectives: [
       'Draft 100% ATS-compliant 1-page English resume matching remote and international agency standards.',
       'Launch online portfolio showcasing hero case studies and live analytics.',
@@ -1851,7 +1847,7 @@ const EGYPT_MILESTONES = [
     xpReward: 350,
     desc: 'Accumulate a dedicated emergency savings runway (flight, visa, initial living buffer) through expense discipline and freelance revenue.',
     icon: 'dollar',
-    projects: ['prj_career transition_fund', 'prj_freelance_retainers'],
+    projects: ['prj_emergency_fund', 'prj_freelance_retainers'],
     objectives: [
       'Accumulate dedicated 120,000 EGP career transition runway fund ($2,500 buffer).',
       'Maintain 30-day itemized expense discipline with zero unaccounted spending.',
@@ -2137,25 +2133,32 @@ const KNOWLEDGE_BASE_DATA = [
   },
   {
     id: 'kb_egypt_market',
-    title: 'Egyptian Advertising Market & Media Buying Intelligence',
+    title: 'Egyptian Advertising Market & Client Research Framework',
     category: 'Egyptian Market',
-    tags: ['Egypt', 'Egypt', 'Consumer Behavior', 'Media Planning'],
+    tags: ['Egypt', 'SMEs', 'Consumer Research', 'Lead Generation'],
     readTime: '6 min',
-    summary: 'Essential platform dynamics, consumer preferences, and advertising regulations in the Kingdom of Egypt.',
-    content: `### 1. Platform Power Hierarchy in Egypt
-- **Snapchat:** Unrivaled penetration among Egyptian nationals. Mandatory for mass awareness and local retail/app campaigns.
-- **TikTok:** Highest engagement growth; excellent for direct-response UGC and e-commerce.
-- **Meta (Instagram & Facebook):** Instagram remains high-trust for lifestyle, fashion, B2B, and professional services. Facebook drives strong expat traffic.
-- **X (Twitter):** Primary channel for news, public relations, and governmental announcements.
+    summary: 'A practical framework for researching Egyptian businesses, audiences, offers, competitors, and campaign opportunities.',
+    content: `### 1. Segment the market before pitching
+- **Education & training:** Understand enrollment cycles, program value, lead qualification, and follow-up speed.
+- **Healthcare & clinics:** Review service categories, appointment journeys, trust signals, and compliant creative.
+- **Local services & retail:** Identify high-intent offers, geographic coverage, WhatsApp response quality, and repeat-purchase opportunities.
+- **B2B services:** Map decision-makers, long sales cycles, proof requirements, and lead qualification criteria.
 
-### 2. Cultural & Creative Guidelines
-- **Dialect Matters:** Use white Egyptian Arabic (اللهجة البيضاء) for mass audience; Modern Standard Arabic for formal, governmental, or premium luxury.
-- **Visual Sensitivity:** Respect conservative cultural norms in imagery and video. Family-oriented visuals convert substantially higher.
-- **Payment Preferences:** Mada card, Apple Pay, and Tabby/Tamara (BNPL) are non-negotiable payment signals.
+### 2. Research each prospect
+- Review the business website, social profiles, offer clarity, and contact journey.
+- Use Meta Ad Library to inspect active creative angles and offer positioning.
+- Record competitor hooks, formats, landing pages, and calls to action.
+- Identify one specific improvement before contacting the business.
 
-### 3. Key Seasons & Budget Spikes
-- Ramadan & Eid: Highest ad spend and highest e-commerce conversion rates.
-- Egyptian National Day (September 23) & Founding Day (February 22): Massive discount campaigns and patriotic marketing themes.`
+### 3. Build campaigns around measurable outcomes
+- Define qualified-lead criteria before launch.
+- Track spend, CPL, lead quality, contact rate, appointments, and sales outcomes.
+- Separate media budget from management fees.
+- Report results honestly and recommend the next test based on evidence.
+
+### 4. Plan around business cycles
+- Consider Ramadan and Eid, school and university enrollment periods, summer demand, and major retail promotions.
+- Validate each seasonal opportunity with the client's actual sales history and audience behavior.`
   },
   {
     id: 'kb_ai_video_pipeline',
