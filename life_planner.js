@@ -25,7 +25,7 @@ const PlannerSystem = (function(){
           yearly: [
             {
               id: 'g_year_1',
-              title: 'Build a Hybrid Career with 15,000–25,000 EGP Monthly Income',
+              title: 'Build a Hybrid Career with 30,000–50,000 EGP Monthly Income',
               targetDate: '2027',
               progress: 0,
               status: 'in_progress',
