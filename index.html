@@ -7,7 +7,7 @@
 
 <!-- install as a phone app -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#04060c">
+<meta name="theme-color" content="#0b1016">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="workspace.css">
 </head>
 <body>
 
@@ -194,6 +195,16 @@
 </div>
 
 <div class="wrap">
+  <aside id="workspace-nav" aria-label="Workspace"></aside>
+  <main class="page workspace-page" id="overview" tabindex="-1"></main>
+  <main class="page workspace-page" id="agency" tabindex="-1"></main>
+  <main class="page workspace-page" id="academy" tabindex="-1"></main>
+  <main class="page workspace-page" id="english" tabindex="-1"></main>
+  <main class="page workspace-page" id="reading" tabindex="-1"></main>
+  <main class="page workspace-page" id="accounts" tabindex="-1"></main>
+  <dialog id="workspace-dialog" aria-labelledby="workspace-dialog-title"></dialog>
+  <input hidden type="file" accept=".json,application/json" id="workspace-import" onchange="DiagnosticsModal.handleFileImport(event)">
+  <div id="workspace-notice" role="status"></div>
 
   <!-- ============ SYSTEM HUD (STATUS WINDOW) ============ -->
   <div class="panel system-hud-panel">
@@ -799,6 +810,8 @@
 <script src="data.js"></script>
 <script src="core_system.js"></script>
 <script src="core_storage.js"></script>
+<script src="workspace_catalog.js"></script>
+<script src="workspace_model.js"></script>
 <script src="app.js"></script>
 <script src="core_xp.js"></script>
 <script src="vocab.js"></script>
@@ -821,8 +834,21 @@
 <script src="ui_command_center.js"></script>
 <script src="ui_command_palette.js"></script>
 <script src="ui_diagnostics.js"></script>
+<script src="workspace_ui.js"></script>
 <script>
-boot();
+StorageManager.ready.then(async () => {
+  if(storageProblem) throw new Error(storageProblem);
+  const durable = await StorageManager.load();
+  if (durable && (!S || !localStorage.getItem(SAVE_KEY) || durable.lastModified > (S.lastModified || 0))) S = finalizeLoadedState(durable);
+  if (!S) throw new Error('Saved data could not be read. Restore your backup before continuing.');
+  boot();
+}).catch(error => {
+  const message = document.createElement('p'); message.setAttribute('role','alert');
+  message.textContent = 'Workspace could not open. ' + error.message;
+  document.body.replaceChildren(message);
+  const restore = document.createElement('input'); restore.type = 'file'; restore.accept = '.json'; restore.setAttribute('aria-label','Restore a player backup');
+  restore.onchange = event => DiagnosticsModal.handleFileImport(event); document.body.append(restore);
+});
 
 /* ------------------------------------------------------------------
    SERVICE WORKER REGISTRATION + AUTO-UPDATE
@@ -842,6 +868,7 @@ boot();
 
   let reg = null;
   let refreshing = false;
+  let updateRequested = false;
 
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then(r => {
@@ -855,6 +882,7 @@ boot();
           if(sw.state === 'installed' && navigator.serviceWorker.controller){
             showUpdateBar(() => {
               /* let the new worker take over, then reload once */
+              updateRequested = true;
               sw.postMessage({ type: 'SKIP_WAITING' });
             });
           }
@@ -863,7 +891,7 @@ boot();
 
       /* the new worker took control — reload once so the new code runs */
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if(refreshing) return;
+        if(refreshing || !updateRequested) return;
         refreshing = true;
         window.location.reload();
       });

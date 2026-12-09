@@ -1016,7 +1016,7 @@ function drawLibrary(){
         + '<div class="bkFoot">'
         +   '<span class="bkSrc">'+(b.src ? esc(b.src) : '')+'</span>'
         +   '<span class="bkXp">+'+b.xp+' XP</span>'
-        +   (b.read ? '<a class="btn readBtn" href="'+b.read+'" target="_blank" rel="noopener">READ FREE &#8599;</a>' : '')
+        +   (b.read && /^https:\/\/www\.gutenberg\.org\/ebooks\/\d+\/?$/.test(b.read) ? '<a class="btn readBtn" href="'+b.read+'" target="_blank" rel="noopener">READ FREE &#8599;</a>' : '')
         +   '<button class="btn doneBtn '+(done?'on':'')+'" onclick="toggleBook(\''+k+'\')">'
         +     (done ? ic('check',14) + ' READ' : 'MARK AS READ')+'</button>'
         + '</div>'
@@ -1960,7 +1960,7 @@ function switchTab(tabId){
     }
   }
 
-  if(ownerPortal && ownerPortal !== currentPortal){
+  if(ownerPortal && (ownerPortal !== currentPortal || !$('subnavContainer')?.children.length)){
     currentPortal = ownerPortal;
     document.querySelectorAll('.portal-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.portal === ownerPortal);
@@ -1974,6 +1974,7 @@ function switchTab(tabId){
   }
 
   currentActiveTab = cleanId;
+  if(window.WorkspaceUI) WorkspaceUI.navigation(cleanId);
 
   document.querySelectorAll('.subnav-pill').forEach(p => {
     p.classList.toggle('active', p.dataset.page === cleanId);
@@ -2004,6 +2005,7 @@ function renderAll(){
 }
 
 function drawTab(page){
+  if(window.WorkspaceUI && WorkspaceUI.pages[page]) { WorkspaceUI.render(page); return; }
   switch(page){
     case 'dash':       drawDashboardLifeOS(); break;
     case 'lifestatus': drawLifeCommandCenter(); break;
@@ -2050,7 +2052,7 @@ function boot(){
   if (initialHash && $(initialHash)) {
     switchTab(initialHash);
   } else {
-    switchPortal('dash', 'dash');
+    switchTab('overview');
   }
   drawHUD();
 

@@ -97,9 +97,11 @@ const StorageManager = (function(){
     state.lastModified = Date.now();
     const jsonStr = JSON.stringify(state);
 
+    let persisted = false;
     // 1. Immediate synchronous localStorage write (instant safety)
     try{
       localStorage.setItem(LOCAL_CACHE_KEY, jsonStr);
+      persisted = true;
     }catch(e){
       console.warn('[StorageManager] localStorage quota warning:', e);
     }
@@ -110,11 +112,14 @@ const StorageManager = (function(){
         const tx = dbInstance.transaction([PRIMARY_STORE], 'readwrite');
         const store = tx.objectStore(PRIMARY_STORE);
         store.put({ key: LOCAL_CACHE_KEY, data: state, updatedAt: Date.now() });
+        await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error);});
+        persisted = true;
       }catch(e){
         console.warn('[StorageManager] IndexedDB save error:', e);
       }
     }
 
+    if(!persisted) throw new Error('Storage unavailable. Export a backup before closing this tab.');
     // 3. Periodic or requested snapshot creation
     if(options.snapshot || options.reason){
       await createSnapshot(options.reason || 'Auto-Save Point', state);
@@ -137,11 +142,11 @@ const StorageManager = (function(){
           req.onerror = () => resolve(null);
         });
 
-        if(dbData && dbData.xp && dbData.xp >= 1000){
+        if(dbData && Number.isFinite(dbData.xp)){
           const dbTime = dbData.lastModified || 0;
           const localTime = (localData && localData.lastModified) || 0;
           // Prefer higher progress or newer timestamp
-          if(!localData || dbData.xp > localData.xp || (dbData.xp === localData.xp && dbTime >= localTime)){
+          if(!localData || dbTime > localTime){
             return dbData;
           }
         }
@@ -155,7 +160,7 @@ const StorageManager = (function(){
 
   /* Create an isolated recovery snapshot */
   async function createSnapshot(reason, state){
-    if(!state || !state.xp) return null;
+    if(!state || !Number.isFinite(state.xp)) return null;
     const snap = {
       id: 'snap_' + Date.now(),
       timestamp: Date.now(),
@@ -267,10 +272,11 @@ const StorageManager = (function(){
     try{
       const payload = JSON.parse(jsonString);
       const rawData = payload.data || payload;
-      if(!rawData || typeof rawData.xp === 'undefined'){
+      if(!rawData || !Number.isFinite(rawData.xp) || rawData.xp<0){
         return { valid: false, error: 'Invalid backup file: Missing player progress data.' };
       }
 
+      if(payload.checksum && await computeChecksum(JSON.stringify(rawData,null,2)) !== payload.checksum) return {valid:false,error:'Backup checksum mismatch.'};
       const summary = {
         level: rawData.level || Math.floor(rawData.xp / 400) + 1,
         xp: rawData.xp || 0,
@@ -338,9 +344,7 @@ const StorageManager = (function(){
 // Auto-initialize IndexedDB in browser environment
 if(typeof window !== 'undefined'){
   window.StorageManager = StorageManager;
-  StorageManager.init().then(() => {
-    if(typeof S !== 'undefined') StorageManager.runRecoveryMigration(S);
-  }).catch(()=>{});
+  StorageManager.ready = StorageManager.init();
 }
 if(typeof module !== 'undefined' && module.exports){
   module.exports = StorageManager;

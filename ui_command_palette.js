@@ -67,6 +67,7 @@
 
     getAllActions: function () {
       const actions = [
+        ...Object.entries(window.WorkspaceUI?.pages || {}).map(([id,title]) => ({ title, category:'Workspace', icon:'→', fn:()=>window.goTab(id) })),
         // Navigation Tabs
         { title: 'Go to Command Center (Dashboard)', category: 'Navigation', icon: '🎯', fn: () => window.goTab('dash') },
         { title: 'Go to Daily Missions (5-7/Day)', category: 'Navigation', icon: '⚔️', fn: () => window.goTab('daily') },
@@ -84,7 +85,7 @@
         
         // System Actions
         { title: 'Toggle Recovery Mode (Reduced Workload)', category: 'System Action', icon: '🛡️', fn: () => { if (window.toggleRecoveryMode) window.toggleRecoveryMode(); } },
-        { title: 'Export Full Encrypted Backup Snapshot (JSON)', category: 'System Action', icon: '💾', fn: () => { if (window.StorageManager) window.StorageManager.exportToFile(); } },
+        { title: 'Export Full Backup Snapshot (JSON)', category: 'System Action', icon: '💾', fn: () => { if (window.StorageManager) window.StorageManager.exportToFile(window.S); } },
         { title: 'Open Diagnostics & Health Audit Panel', category: 'System Action', icon: '🔧', fn: () => { if (window.DiagnosticsModal) window.DiagnosticsModal.open(); } },
         { title: 'Log Workout / Gym Session', category: 'Quick Action', icon: '🏋️', fn: () => { if (window.HealthSystem) window.HealthSystem.logWorkoutModal(); } },
         { title: 'Log Weight & Body Metrics', category: 'Quick Action', icon: '⚖️', fn: () => { if (window.HealthSystem) window.HealthSystem.logWeightModal(); } }

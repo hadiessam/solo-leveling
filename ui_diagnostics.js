@@ -33,7 +33,7 @@
     runSelfRepair: function () {
       if (window.SystemEvents && typeof window.SystemEvents.repairState === 'function') {
         const repaired = window.SystemEvents.repairState();
-        alert('Self-Repair executed successfully. State integrity verified. Version: ' + (repaired.stateVersion || 6) + ' (v52)');
+        alert('Self-Repair executed successfully. State integrity verified. Version: ' + (repaired.stateVersion || 6) + ' (v53)');
         this.open();
       } else if (window.StorageManager && typeof window.StorageManager.runRecoveryMigration === 'function') {
         const repaired = window.StorageManager.runRecoveryMigration(window.S);
@@ -101,14 +101,17 @@
 
           // Snapshot current before restoring
           try {
-            localStorage.setItem('sl_backup_pre_import_' + Date.now(), localStorage.getItem('soloV6') || '');
-          } catch (err) {}
+            localStorage.setItem('sl_backup_pre_import_' + Date.now(), localStorage.getItem('soloV6') || JSON.stringify(window.S));
+          } catch (err) { throw new Error('Could not preserve your current save before restore.'); }
 
-          window.S = parsed;
+          const recovering = !!storageProblem;
+          window.S = finalizeLoadedState(parsed);
+          storageProblem = '';
           if (typeof window.save === 'function') window.save();
           if (window.StorageManager && typeof window.StorageManager.save === 'function') {
             await window.StorageManager.save(window.S);
           }
+          if(recovering) { location.reload(); return; }
           if (typeof window.renderAll === 'function') window.renderAll();
           alert('Player system successfully restored from backup!');
           DiagnosticsModal.close();
@@ -210,7 +213,7 @@
                 <div style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.6;">
                   • <b>Network State:</b> ${isOnline ? 'Online 🌐' : 'Offline 📴'}<br>
                   • <b>Service Worker:</b> ${swActive ? 'Active & Caching ✅' : 'Installed'}<br>
-                  • <b>Cache Version:</b> solo-leveling-v52-unified-core<br>
+                  • <b>Cache Version:</b> solo-leveling-v53-agency-1<br>
                   • <b>Offline Readiness:</b> 100% Native
                 </div>
               </div>

@@ -102,6 +102,7 @@ function blank(){
   };
 }
 
+let storageProblem = '';
 var S = read();
 if(typeof window !== 'undefined') window.S = S;
 if(!S.lifeStatus){
@@ -135,57 +136,34 @@ if(!S.foundationProfile){
 
 function finalizeLoadedState(rawState){
   if(!rawState || typeof rawState !== 'object') return blank();
+  try {
+    if(!rawState.agencyWorkspace && !localStorage.getItem('sl_before_agency_v1'))
+      localStorage.setItem('sl_before_agency_v1', JSON.stringify(rawState));
+  } catch(error) { console.warn('Could not store local pre-upgrade copy.', error); }
   let src = Object.assign({}, rawState);
   if(typeof migrateState === 'function'){
     src = migrateState(src);
   }
   const o = Object.assign(blank(), src || {});
+  if(window.AgencyOS) AgencyOS.initialize(o);
   o.level = Math.max(1, Math.floor((o.xp || 0) / LEVEL_XP) + 1);
   return o;
 }
 
 function read(){
-  try{
-    let raw = localStorage.getItem(SAVE_KEY);
-    if(raw){
-      try{
-        const parsed = JSON.parse(raw);
-        if(parsed && typeof parsed.xp === 'number'){
-          return finalizeLoadedState(parsed);
-        }
-      }catch(e){}
+  try {
+    for (const key of [SAVE_KEY,'soloAutoState','soloV5','soloV4','soloV3']) {
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (!Number.isFinite(parsed?.xp)) throw new Error('Invalid player save in '+key);
+      return finalizeLoadedState(parsed);
     }
-
-    if(typeof DEV_SEED_STATE !== 'undefined' && DEV_SEED_STATE && (DEV_SEED_STATE.xp >= 1000 || DEV_SEED_STATE.streak >= 20)){
-      const seeded = finalizeLoadedState(DEV_SEED_STATE);
-      try{ localStorage.setItem(SAVE_KEY, JSON.stringify(seeded)); }catch(e){}
-      return seeded;
-    }
-
-    if(!raw) raw = localStorage.getItem('soloAutoState');
-    if(raw){
-      try{
-        const parsed = JSON.parse(raw);
-        if(parsed && typeof parsed.xp === 'number'){
-          return finalizeLoadedState(parsed);
-        }
-      }catch(e){}
-    }
-
-    const old = localStorage.getItem('soloV5') || localStorage.getItem('soloV4') || localStorage.getItem('soloV3');
-    if(old){
-      try{
-        const parsedOld = JSON.parse(old);
-        if(parsedOld && typeof parsedOld.xp === 'number'){
-          return finalizeLoadedState(parsedOld);
-        }
-      }catch(e){}
-    }
-
-    return blank();
-  }catch(e){
-    return blank();
+  } catch(error) {
+    // Keep the stored original intact, including saves from a newer version.
+    storageProblem = error.message;
   }
+  return blank();
 }
 /* ---------------------------------------------------------------------
    SHADOW — grows automatically as you complete missions
@@ -563,6 +541,7 @@ function upgradeCharacter(charId){
 /* Vocabulary unified in vocab.js */
 
 function save(){
+  if(storageProblem) throw new Error(storageProblem);
   if(typeof S === 'undefined' || !S) return;
   if(!S.speaking) S.speaking = {wordsDone:[], recordings:[]};
   if(!S.expenses) S.expenses = {};
@@ -574,7 +553,10 @@ function save(){
 
   S.lastModified = Date.now();
   if(typeof StorageManager !== 'undefined' && StorageManager.save){
-    StorageManager.save(S).catch(()=>{});
+    StorageManager.save(S).catch(error=>{
+      const notice=document.getElementById('workspace-notice');
+      if(notice) notice.textContent=error.message;
+    });
   } else {
     try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){}
   }
@@ -845,45 +827,9 @@ function cloudLoad(){
       const localIsFresh = !S.started || S.xp < 1000 || (S.streak < 10 && cloud.streak >= 10);
       const cloudWins = localIsFresh || (cloud.xp > S.xp) || (cloud.streak > S.streak) || (cloudTime > localTime) || (cloudTime === localTime && cloud.xp >= S.xp);
       if(cloudWins){
-        /* merge: keep all new blank() fields, override with cloud data */
-        const fresh = blank();
-        S = Object.assign(fresh, cloud);
-        /* ensure all new fields exist even if cloud has old data */
-        if(!S.speaking) S.speaking = {wordsDone:[], recordings:[]};
-        if(!S.expenses) S.expenses = {};
-        if(!S.uptodate) S.uptodate = {readNews:[]};
-        if(!S.habits) S.habits = {};
-        if(!S.habitDays) S.habitDays = {};
-        if(!S.formedHabits) S.formedHabits = {};
-        if(!S.moneyProgress) S.moneyProgress = {};
-        if(!S.projects) S.projects = {};
-        if(!S.customTasks) S.customTasks = [];
-        if(!S.taskStatus) S.taskStatus = {};
-        if(!S.lifeStatus) S.lifeStatus = {
-          homeBase: 'Egypt',
-          city: 'Cairo',
-          workMode: 'Hybrid',
-          careerRoute: 'Freelance + Remote Employment',
-          monthlyIncomeTargetMin: 30000,
-          monthlyIncomeTargetMax: 50000,
-          activeFocus: 'Client Acquisition',
-          currentDifficulty: 1,
-          difficultyName: 'Level 1 — Normal',
-          activeBossFocus: 'b5',
-          checkinHistory: []
-        };
-        if(!S.foundationProfile) S.foundationProfile = {
-          dayIndex: 1,
-          foundationActive: true,
-          recoveryMode: false,
-          totalMandatoryMinutes: 480,
-          englishAssessed: false,
-          englishEstimatedLevel: 'B1/B2',
-          completedFoundationDays: 0,
-          weeklyReviewsCount: 0
-        };
-        S.level = Math.floor(S.xp / LEVEL_XP) + 1;
-        S.ver = 6;
+        if(S.agencyWorkspace && (!cloud.agencyWorkspace || cloudTime <= localTime)) return false;
+        try { localStorage.setItem('sl_before_cloud_restore',JSON.stringify(S)); } catch(error) { return false; }
+        S = finalizeLoadedState(cloud);
         try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){}
         return true;
       }

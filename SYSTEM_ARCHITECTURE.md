@@ -1,137 +1,46 @@
-# Solo Leveling: Life OS — System Architecture Document
-**Version:** 50.0 Master Life OS  
-**Architecture Model:** Local-First • Offline-First • Zero-Paid Infrastructure  
-**Author / Principal:** Hadi Essam (هادي عصام)  
-**Timezone Standard:** Africa/Cairo (UTC+2)  
+# Solo Leveling Life OS · Agency workspace
 
----
+The agency edition extends the browser-based Egypt & Remote Life OS. The player engine remains v53, the player save schema remains v6, and the new agency workspace has its own schema version 1. The monthly collected-income target is 30,000–50,000 EGP.
 
-## 1. Architectural Philosophy & Guiding Principles
+## Application and navigation
 
-1. **Absolute Free-Stack Guarantee:**
-   - 0 paid APIs, 0 cloud subscription fees, 0 mandatory external databases.
-   - Core compute, storage, rendering, and logic execute 100% inside the client browser.
-   - Any external synchronization (e.g. JSONBin, Supabase Free Tier) is strictly an optional backup layer that never blocks runtime operations.
+Open the app through a static HTTP server on localhost or an HTTPS origin. The command center is the default route. The workspace navigation links to agency, learning, English, reading, finance and the original mission and player screens. The original portals, daily rollover, courses, boss raids and activity history remain available.
 
-2. **Zero Progress Loss & Data Sovereignty:**
-   - Authentic user progress (Level 21, 8028+ XP, 28-day streak, 438+ completed quests, 10 shadow soldiers, 36 certifications, Bassem School 357 lessons, expenses ledger) is immutable.
-   - No update or migration may reset, overwrite, or downgrade user progress.
+| File | Responsibility |
+| --- | --- |
+| `index.html`, `render.js` | Boot, script order, shared tab routing and the original player views |
+| `workspace_catalog.js` | Fifteen ordered milestones, seven verified learning resources, sixteen B1–B2 terms and nine professional books |
+| `workspace_model.js` | Workspace initialization, milestone validation, study progress, review intervals, transaction mutations and reports |
+| `workspace_ui.js`, `workspace.css` | Responsive navigation, dashboard, charts, filters, accessible native dialogs and forms |
+| `app.js`, `core_system.js`, `core_storage.js` | Player state, migration, save selection, IndexedDB, local backups and import/export |
+| `core_xp.js`, `core_tasks.js`, `vocab.js` | Existing XP ledger, Cairo daily missions and shared vocabulary mastery |
+| `expenses.js`, `life_finance.js` | Original daily expense ledger, emergency savings and runway |
+| `sw.js`, `manifest.json` | Installable app and local cache for code, catalogs and images |
 
-3. **High-Performance Dual-Tier Storage:**
-   - **Tier 1 (Synchronous Fast Cache):** `localStorage` (`soloV6`) loads state synchronously in `< 1ms`, completely eliminating blank-screen or Level 1 flash states during boot.
-   - **Tier 2 (High-Capacity Durable Store):** `IndexedDB` (`solo_leveling_db`) runs concurrently for high-capacity state, rolling auto-snapshots (up to 20 restore points), and SHA-256 integrity verification.
+## Progression
 
----
+Each agency milestone has two deliverables. The user saves a draft or explicitly confirms both deliverables, supplies evidence and clears the milestone. Clearing one unlocks the next, awards 100 XP to its skill and removes 100 of 1,500 boss HP. Closing a client requires a reference to an actual receipt. Delivery, repeatable acquisition and sustainable recurring revenue each require separate evidence. Evidence is self-reported. Only the finance forms record money.
 
-## 2. Component Architecture Diagram
+Courses and books support personal entries, notes and percentage progress. Reaching 100% records a completion date. Custom items can be edited and deleted. The Google Ads Search certification and matching original-library books use the original completion records and XP paths. Other completions use durable reward identifiers and the central XP engine. The original collections retain their history. Professional vocabulary cards include Arabic translations, English definitions and examples. Incorrect answers schedule a review the next day. Correct answers advance through intervals of 1, 3, 7, 14 and 30 days. Three consecutive correct reviews mark the term mastered through the original vocabulary engine. Pronunciation uses browser speech synthesis when available.
 
-```mermaid
-flowchart TD
-    subgraph UI_Layer["User Interface & Experience (Cyber Dark RPG)"]
-        CC["System Command Center (What to do right now?)"]
-        HUD["RPG Player HUD (Level 21, 8028+ XP, HP/Mana)"]
-        CP["Command Palette (Ctrl+K Omnisearch)"]
-        MNAV["Mobile Bottom Navigation (5 Core Touchpoints)"]
-        DIAG["Diagnostics & Self-Repair Modal"]
-    end
+## Persistence and recovery
 
-    subgraph Core_Engine["Core System & Event Loop"]
-        CLK["SystemClock (Africa/Cairo UTC+2)"]
-        EVT["SystemEvents Bus (Decoupled Pub/Sub)"]
-        VAL["State Validator & Deterministic Migration (v50)"]
-        ERR["safeRender Error-Isolation Boundaries"]
-    end
+The app keeps the existing `soloV6` save and `solo_leveling_db` IndexedDB database. `S.agencyWorkspace` contains the version, raid evidence, earned reward IDs, study records, income transactions, transaction revisions, custom category names, optional opening balance, monthly budgets and named goals. Shared badges, XP, books, course completions, vocabulary mastery, original expense arrays and emergency savings retain their original storage locations. Empty workspaces start without recorded clients, payments or completions.
 
-    subgraph Logic_Engines["Progression & Game Mechanics"]
-        XP["XpEngine (Anti-Duplication Mutex + Audit Ledger)"]
-        TASK["TaskEngine (Unified Schema Normalization & Cairo Rollover)"]
-        BASSEM["BassemEngine (357 Lessons / 14 Phases Raid Boss)"]
-    end
+Opening an existing save attempts a one-time `sl_before_agency_v1` localStorage backup before applying the extension. Defaults are additive. A current v53 save bypasses retired relocation migrations. Existing full local backups and older save keys are consulted when the primary key is absent. Startup also reads IndexedDB and can recover a newer save or restore a missing primary copy. A fresh profile starts empty. Reading an incompatible workspace stops normal boot. Completion and finance edits use the shared save path. JSON export contains personal data in plaintext.
 
-    subgraph Life_OS_Modules["Life OS Domain Subsystems"]
-        HLTH["HealthSystem (BMI 167cm, Workouts, Sleep, 0-100 Recovery Score)"]
-        CRER["CareerSystem (Riyadh/Jeddah Pipeline, Interview Arena, Portfolio HQ)"]
-        PLAN["PlannerSystem (Time Blocker, Cascading Goals, Multi-Cadence Reviews)"]
-        FIN["FinanceSystem (Runway Months, Saudi Relocation Fund 100% Cleared)"]
-        BRN["SecondBrain (Notes, ADR Decision Log, Failure-to-Wisdom Rules)"]
-    end
+Use **Command center → Export backup** to download a portable copy before an upgrade. **Restore backup** inspects the selected JSON, checks its checksum when supplied, requests confirmation and saves the previous local state before replacement. Recovery files from earlier versions without a checksum are also supported. For a code rollback, restore the pre-change source ZIP into a separate directory. For a matching data rollback, first export the current save, then restore a pre-upgrade JSON backup. A raw pre-upgrade snapshot can be exported from the browser's localStorage entry `sl_before_agency_v1`. Browser storage and temporary source archives can be cleared by the operating system. Keep a durable copy of important exports.
 
-    subgraph Storage_Tier["Dual-Tier Local-First Storage"]
-        SYNC_CACHE[("localStorage 'soloV6' (<1ms Fast Sync Cache)")]
-        IDB[("IndexedDB 'solo_leveling_db' (Snapshots, Durability, Integrity Checksum)")]
-        SW["Service Worker (Cache: solo-leveling-v50-life-os-master)"]
-    end
+## Finance
 
-    UI_Layer --> Core_Engine
-    Core_Engine --> Logic_Engines
-    Logic_Engines --> Life_OS_Modules
-    Life_OS_Modules --> Storage_Tier
-```
+New income records use integer EGP piastres, a stable ID, an effective calendar date, category and reference. Expenses remain in the existing EGP-per-entry daily arrays and are converted to piastres for reporting. Historical daily totals are readable but protected from row editing. Recognized one-piastre “didn't spend anything” markers count as zero. Other small expenses retain their value.
 
----
+- Collected movement equals received income minus expenses. Negative expenses are refunds. Expected and invoiced amounts are separate commitments. Convert an invoice to a receipt by editing the same record and setting its receipt date. Historical reports group the current record by its effective date. Edits retain the previous record in the save.
+- Without a verified opening balance the dashboard labels the figure **recorded net cash flow**. With an opening balance, current cash includes that balance and actual movements from its start date through today in Cairo. Budgets, savings goals and emergency reserves are planning values and do not add money to cash.
+- Reports accept a year, month, inclusive date range and category. Monthly budgets compare against total net spending for the selected month. Dated historical transactions remain in their original periods when an opening balance is set.
+- Runway uses recorded emergency savings divided by fixed overhead, active subscriptions and net recorded expenses across the most recent 30 Cairo calendar days. Positive burn with zero savings gives zero runway. Nonpositive burn gives unknown runway. Recurring costs entered as overhead and also logged as variable spending will be counted twice, so enter each cost once.
+- The transaction editor validates dates, two-decimal precision and supported amounts. Income cannot be negative. Actual receipts and expenses cannot be future-dated. Re-submitting a create ID or a stale edit is rejected. This is a single-player local ledger. It does not reconcile bank statements, issue invoices, handle FX or provide multi-device transaction merging.
 
-## 3. Subsystem Breakdown
+## Offline and external services
 
-### 3.1 Core Storage Manager (`core_storage.js`)
-- **Dual-Storage Synchronization:** Automatically writes to both `localStorage` and `IndexedDB`.
-- **Auto-Snapshots:** Maintains up to 20 rolling point-in-time snapshots with automatic pruning.
-- **SHA-256 Checksums:** Cryptographic digest ensures state files cannot be corrupted by truncated disk writes.
-- **Full JSON Backup Export/Import:** Native client-side file picker and stream download with pre-import inspection.
-
-### 3.2 Core System Clock & Event Bus (`core_system.js`)
-- **Cairo Timezone Enforcement (`Africa/Cairo`):**
-  - Daily rollover, streak calculations, and time-block scheduling strictly follow Cairo midnight rather than unpredictable user machine time.
-- **Decoupled System Events:**
-  - Standardized event bus (`XP_GRANTED`, `LEVEL_UP`, `TASK_TOGGLED`, `STATE_REPAIRED`, `ROLLOVER_COMPLETE`).
-- **Safe Render Wrappers:**
-  - Any single component failure is caught, isolated, and rendered with a recovery alert, preventing blank screen crashes.
-
-### 3.3 Authoritative XP Engine (`core_xp.js`)
-- **Anti-Duplication Mutex Lock:** Prevents rapid double-clicks on buttons from duplicating XP within 600ms.
-- **Streak Multiplier Curve:** Mathematical scaling `min(1.5, 1 + (streak / 200) * 0.5)` rewards consistency up to +50% at 100+ day streaks.
-- **500-Transaction Immutable Ledger (`S.xpLedger`):** Every XP collection or reversal is logged with timestamp, date, domain stat, source, and running balance.
-
-### 3.4 Unified Task Engine (`core_tasks.js`)
-- **Schema Normalization:** Unifies intelligent quests, recovery mode tasks, habit routines, Notion-style projects, and Bassem daily training under a single deterministic API.
-- **Anti-Spam Toggle Mutex:** Protects task checkboxes against rapid UI clicks.
-- **Centralized Daily Rollover:** Handles midnight task resets and streak evaluation safely without data loss.
-
-### 3.5 Specialized Life OS Subsystems
-- **Health & Fitness (`life_health.js`):**
-  - Calibrated to Hadi's height (167 cm) for exact BMI calculation.
-  - Workout logging with sets, reps, and exercise volume.
-  - Sleep duration & quality tracking combined into a 0–100 Recovery Score.
-- **Career & Job Hunt HQ (`life_career.js`):**
-  - Riyadh & Jeddah target agency pipeline with status progression (`Identified`, `Targeted`, `Outreach`, `Interviewing`, `Offer`).
-  - Interview Arena with performance marketing question bank (Meta Ads scaling, CAPI, attribution, crisis diagnostics).
-  - Portfolio HQ documenting Turkish TL 171K spend and 11,406 leads generated.
-- **Time & Goal Planner (`life_planner.js`):**
-  - 8 color-coded focus blocks tailored to Hadi's daily 4+ hours available time.
-  - Cascading Goal Hierarchy from Life Vision -> Yearly -> Quarterly -> Monthly milestones.
-  - Multi-cadence review system (Daily, Weekly, Monthly, Quarterly, Yearly) awarding reflective XP.
-- **Finance & Liquid Runway (`life_finance.js`):**
-  - Monthly fixed overhead vs variable spend calculator.
-  - Liquid savings runway in months and days.
-  - Saudi Relocation Fund milestone tracker (100% Saved & Cleared).
-- **Second Brain, ADRs & Lessons Learned (`life_brain.js`):**
-  - Playbook notes with full-text search and tag filtering (`#Meta Ads`, `#Saudi Relocation`, `#English`).
-  - Architectural Decision Records (ADRs) tracking Context, Options, Choice, Expected vs Actual Outcome.
-  - Failure-to-Wisdom Lesson Database rewarding +25 XP for documenting mistakes and establishing immutable preventive rules.
-
-### 3.6 System Command Center & Navigation (`ui_command_center.js`, `ui_command_palette.js`, `ui_diagnostics.js`)
-- **Deterministic Next Best Action Engine:** Evaluates Cairo time-of-day, incomplete priorities, energy level (High / Medium / Low), and boss urgency to give ONE clear directive with a `[START NOW]` button.
-- **Command Palette (`Ctrl+K`):** Global keyboard-accessible omnisearch across all tabs, quests, Bassem chapters, certifications, notes, and quick actions.
-- **Mobile-First Bottom Navigation Bar:** Fixed bottom bar on viewports `<= 768px` for ergonomic one-thumb operation.
-- **Diagnostics Panel:** Complete transparency into storage size, player state integrity, SW version, and one-click self-repair.
-
----
-
-## 4. Security & Privacy Model
-
-- **Zero Hardcoded Secrets:**
-  - Removed all hardcoded master keys and tokens from the repository.
-  - If optional cloud sync is enabled by the user, keys are saved solely in client-side `localStorage`.
-- **Offline Reliability:**
-  - Service Worker (`sw.js`) network-first caching ensures the site loads instantly even when completely disconnected from the internet.
-- **PWA Ready:**
-  - Full Web App Manifest (`manifest.json`) allows home screen installation on iOS and Android.
+The service worker caches the app shell and catalogs. Installation waits for the required code to cache, and activation removes older Solo Leveling caches. The first installation does not interrupt an open form. Subsequent updates can be applied from the update prompt. Provider lessons, publisher sites and optional cloud sync require connectivity. The app tracks learning locally and does not issue credentials. See [course sources](COURSE_SOURCES.md) and [executed tests](TESTING.md).

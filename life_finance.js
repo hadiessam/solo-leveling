@@ -27,13 +27,9 @@ const FinanceSystem = (function(){
     const fixedTotal = (fp.fixedOverhead || []).reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
     const subTotal = (fp.subscriptions || []).filter(item => item.active).reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
     let recorded30Days = 0;
-    const now = Date.now();
-    for(const dateKey in (S.expenses || {})){
-      const entryTime = new Date(dateKey).getTime();
-      if(Number.isFinite(entryTime) && (now - entryTime) >= 0 && (now - entryTime) <= 30 * 86400000){
-        recorded30Days += Number(S.expenses[dateKey].total) || 0;
-      }
-    }
+    const end = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Cairo', year:'numeric', month:'2-digit', day:'2-digit'}).format(Date.now());
+    const start = AgencyOS.addDays(end, -29);
+    recorded30Days = AgencyOS.totals(AgencyOS.ledger().filter(row => row.date >= start && row.date <= end)).expense / 100;
     const estimatedMonthlyBurn = fixedTotal + subTotal + recorded30Days;
     const savings = Math.max(0, Number((S.emergencyFund && S.emergencyFund.current) ?? fp.liquidSavings) || 0);
     const runwayMonths = estimatedMonthlyBurn > 0 ? Number((savings / estimatedMonthlyBurn).toFixed(1)) : null;

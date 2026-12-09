@@ -65,7 +65,7 @@ const COURSES = [
    practicalExercise:'Draft 3 creative concepts for TikTok Spark Ads for an Egyptian e-commerce or education brand.',
    status:'not_started', relatedGoal:'b5',
    url:'https://ads.tiktok.com/business/en-US/academy', hours:'~2h exam',
-   why:'TikTok can be useful for short-form video and direct-response creative; validate its fit against each client's audience and offer.',
+   why:'TikTok can be useful for short-form video and direct-response creative; validate its fit against each client\'s audience and offer.',
    proof:'Free certification, valid 2 years.'},
 
   {id:'c5', stage:1, name:'LinkedIn Marketing Labs — Ads & Lead Generation', platform:'LinkedIn Marketing Labs',
