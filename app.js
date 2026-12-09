@@ -711,7 +711,7 @@ function advanceMoneyStep(ideaId){
   const idea = MONEY_IDEAS.find(m => m.id === ideaId);
   if(idea && S.moneyProgress[ideaId] >= idea.steps.length){
     addXP(50, 'money', false, 'money');
-    overlay('MONEY IDEA COMPLETE', idea.n, '+50 XP — You are building income from home!', false);
+    overlay('MONEY IDEA COMPLETE', idea.n, '+50 XP — You are building income from Egypt with remote reach!', false);
     log('MONEY', 'Completed: <b>' + esc(idea.n) + '</b> (+50 XP)');
   }
   save();
