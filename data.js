@@ -2221,10 +2221,11 @@ I am looking to bring this exact data-driven execution and budget efficiency to 
 
 /* ---------------------------------------------------------------
    INTELLIGENT QUESTS POOL (Levels 1 to 4 with Rich Metadata)
-   Strictly adheres to Hadi's real situation:
-   - Late November 2026 imminent travel window
-   - Major travel expenses ALREADY PAID
-   - Gated direct Egyptian applications until local Egyptian phone confirmed
+   Strictly supports the current strategy:
+   - Egypt is the home base for work and business operations
+   - Hybrid career route: freelance clients + remote employment
+   - Client acquisition is the first daily priority
+   - No location-based gate for remote work or job applications
    --------------------------------------------------------------- */
 const DAILY_MISSIONS_POOL = [
   { id: 'm_read_30', name: 'اقرأ لمدة 30 دقيقة (Read 30 min)', sub: 'Reading', stat: 'selfdev', xp: 15, duration: '30 min', priority: 'medium', steps: ['1. Open a marketing, mindset, or business book.', '2. Read focused for 30 minutes without distractions.', '3. Note 1 actionable takeaway.'] },
