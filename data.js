@@ -60,23 +60,23 @@ const COURSES = [
 
   {id:'c4', stage:1, name:'TikTok Media Buying Certification', platform:'TikTok Academy',
    provider:'TikTok Academy', category:'Paid Media',
-   objective:'Understand short-form video auction mechanics, Spark Ads configuration, creative codes, and remote and international audience targeting on TikTok.',
+   objective:'Understand short-form video auction mechanics, Spark Ads configuration, creative codes, and audience targeting across Egypt and international markets.',
    nextLesson:'TikTok Ads Manager: Creative Exchange, Instant Forms, and TikTok Pixel setup.',
    practicalExercise:'Draft 3 creative concepts for TikTok Spark Ads for an Egyptian e-commerce or education brand.',
    status:'not_started', relatedGoal:'b2',
    url:'https://ads.tiktok.com/business/en-US/academy', hours:'~2h exam',
-   why:'TikTok is the fastest-growing paid channel in the remote and international and almost nobody in your market is certified on it. Immediate differentiator.',
+   why:'TikTok can be useful for short-form video and direct-response creative; validate its fit against each client's audience and offer.',
    proof:'Free certification, valid 2 years.'},
 
-  {id:'c5', stage:1, name:'Snapchat Ads Certification (Snap Focus)', platform:'Snapchat for Business',
-   provider:'Snapchat for Business', category:'Paid Media',
-   objective:'Master Snap Pixel, Story Ads, Collection Ads, and AR Lens sponsorship strategies dominating remote and international e-commerce and lead generation.',
-   nextLesson:'Snap Focus: Snap Ads Formats, Story Ads, and Pixel Event Optimization.',
-   practicalExercise:'Configure a mock Snapchat Lead Generation campaign targeting Egypt and remote markets with Story Ad placements.',
+  {id:'c5', stage:1, name:'LinkedIn Marketing Labs — Ads & Lead Generation', platform:'LinkedIn Marketing Labs',
+   provider:'LinkedIn Marketing Labs', category:'B2B Paid Media',
+   objective:'Understand Sponsored Content, Lead Gen Forms, audience targeting, campaign objectives, and conversion measurement for B2B services.',
+   nextLesson:'LinkedIn Marketing Labs: Campaign Manager fundamentals and Lead Gen Forms.',
+   practicalExercise:'Design a mock LinkedIn Lead Gen campaign for an Egyptian B2B service provider and define its qualified-lead criteria.',
    status:'not_started', relatedGoal:'b2',
-   url:'https://forbusiness.snapchat.com/resources/snapfocus', hours:'2-4h',
-   why:'Snapchat is a major channel in the international remote markets \u2014 far bigger there than in Egypt. Knowing it before you land is a genuine advantage.',
-   proof:'Free certification.'},
+   url:'https://training.marketing.linkedin.com/', hours:'~2-3h',
+   why:'A useful complementary channel for B2B and professional-service clients, especially when decision-makers matter more than broad reach.',
+   proof:'Free learning resources.'},
 
   {id:'c6', stage:2, name:'Digital Advertising Certification', platform:'HubSpot Academy',
    provider:'HubSpot Academy', category:'Strategy',
@@ -138,7 +138,7 @@ const COURSES = [
   {id:'c14', stage:1, name:'Conversions API \u2014 Direct Integration (Developer Docs)', platform:'Meta for Developers',
    url:'https://developers.facebook.com/docs/marketing-api/conversions-api',
    hours:'self-paced',
-   why:'The real documentation, not a course. Server-side tracking, event deduplication, matching quality, access tokens. This is where you go from "I can set up a pixel" to "I can architect tracking". Very few media buyers in the remote and international can do this.',
+   why:'The real documentation, not a course. Server-side tracking, event deduplication, matching quality, access tokens. This is where you go from "I can set up a pixel" to "I can architect tracking". Very few media buyers in the international remote can do this.',
    proof:'No certificate \u2014 it is a skill, and you prove it in the interview.'},
 
   {id:'c15', stage:1, name:'Marketing API & Advanced Meta', platform:'Meta for Developers',
@@ -171,7 +171,7 @@ const COURSES = [
 
   {id:'c20', stage:2, name:'Zapier \u2014 Automation Fundamentals', platform:'Zapier Learn',
    url:'https://learn.zapier.com/', hours:'self-paced',
-   why:'The simplest automation platform and the one most remote and international companies already pay for. Learn Zapier for client work, Make for your own agency, and you can walk into any team and automate their reporting in week one.',
+   why:'The simplest automation platform and the one many businesses already use. Learn Zapier for client work, Make for your own agency, and you can walk into any team and automate their reporting in week one.',
    proof:'Free courses.'},
 
   /* --- STAGE 1 (continues): SPEED & CRAFT --- */
@@ -335,7 +335,7 @@ const DAILY = [
    guide:'WEDNESDAY FOCUS: Monetization Action.\n\n• Find ONE realistic way to bring in income: pitch a paid audit, bid on a Mostaql gig, or sell a tailored service.\n• Send the message or submit the proposal today.\n• Proving you can generate income breaks financial paralysis.'},
 
   {id:'d26',t:1, name:'Thursday: Egyptian Client & Agency Outreach', sub:'Relationships', stat:'relations', xp:8, rotDay:4,
-   guide:'THURSDAY FOCUS: Network Expansion.\n\n• Have ONE real professional conversation today: call or voice-note a fellow marketer, mentor, or family member.\n• Engage meaningfully on a post by a senior remote and international agency director or media buyer.\n• Genuine professional relationships unlock unadvertised remote and international opportunities.'},
+   guide:'THURSDAY FOCUS: Network Expansion.\n\n• Have ONE real professional conversation today: call or voice-note a fellow marketer, mentor, or family member.\n• Engage meaningfully on a post by a senior marketing leader or media buyer.\n• Genuine professional relationships unlock unadvertised remote and international opportunities.'},
 
   {id:'d15',t:1, name:'Friday: English Speaking Fluency Drill — 15 min', sub:'Self-Development', stat:'selfdev', xp:10, rotDay:5,
    guide:'FRIDAY FOCUS: Spoken Fluency & Jumu\'ah Reflection.\n\n• Speak English out loud for 15 minutes: discuss a marketing campaign, summarize a podcast, or talk with an AI voice tutor.\n• Pray Jumu\'ah on time and reflect on your week\'s consistency.'},
@@ -368,7 +368,7 @@ const WEEKLY = [
 
   /* ---------- CYCLE 0: Proof & Case Studies Evolution ---------- */
   {id:'w1', t:1, name:'Publish 1 breakdown case study on LinkedIn', sub:'Career', stat:'career', xp:35, unlock:null, cycle:0,
-   guide:'Publish a real campaign recovery breakdown: hook → problem → solution → quantifiable result (e.g. CPL 130.62 to 50.79 or 1,544 leads at TL 4.62). Real numbers attract serious remote and international recruiters.'},
+   guide:'Publish a real campaign recovery breakdown: hook → problem → solution → quantifiable result (e.g. CPL 130.62 to 50.79 or 1,544 leads at TL 4.62). Real numbers attract serious employers and potential clients.'},
 
   {id:'w5', t:1, name:'Update portfolio slide with verifiable proof', sub:'Career', stat:'career', xp:30, unlock:null, cycle:0,
    guide:'Add verifiable Ads Manager proof to your portfolio: campaign dashboard screenshot, CPL curve, audience segmentation.'},
@@ -712,7 +712,7 @@ const ASSESSMENT = [
   {title:'What you are doing right',
    body:'A 434-day Duolingo streak is not a small thing. It proves you can hold a daily commitment longer than most people hold anything. The entire problem is that this discipline is currently pointed at Duolingo instead of at the things that move your life. Same muscle, wrong target.'},
   {title:'The honest rating',
-   body:'Career 5/10 \u2014 real results, but zero income for two months and no remote and international experience yet.\nSkills 4/10 \u2014 excellent at Meta, untested elsewhere.\nMoney 1/10 \u2014 the weakest domain and the one that gates everything.\nSelf-development 5/10 \u2014 strong credentials, real English gap.\nHealth 2/10 \u2014 no routine and a BMI that needs attention.\nRelationships 4/10 \u2014 network exists, unused.\n\nOverall: a strong professional standing still. The work ahead is not learning new things \u2014 it is converting what you already have into income, health and a ticket out.'}
+   body:'Career 5/10 \u2014 real results, but zero income for two months and no consistent remote client pipeline yet.\nSkills 4/10 \u2014 excellent at Meta, untested elsewhere.\nMoney 1/10 \u2014 the weakest domain and the one that gates everything.\nSelf-development 5/10 \u2014 strong credentials, real English gap.\nHealth 2/10 \u2014 no routine and a BMI that needs attention.\nRelationships 4/10 \u2014 network exists, unused.\n\nOverall: a strong professional standing still. The work ahead is not learning new things \u2014 it is converting what you already have into income, health and a ticket out.'}
 ];
 
 /* ---------------------------------------------------------------
@@ -1783,7 +1783,7 @@ const CAREER_MILESTONES = [
     icon: 'user',
     projects: ['prj_ats_cv', 'prj_portfolio', 'prj_linkedin_authority'],
     objectives: [
-      'Draft 100% ATS-compliant 1-page English resume matching remote and international agency standards.',
+      'Draft 100% ATS-compliant 1-page English resume matching Egyptian and remote-first employer standards.',
       'Launch online portfolio showcasing hero case studies and live analytics.',
       'Establish weekly LinkedIn authority posting that attracts Egyptian businesses, agency partners, and remote employers.'
     ],
@@ -1801,7 +1801,7 @@ const CAREER_MILESTONES = [
     targetDate: '2027-03-31',
     progress: 40,
     xpReward: 400,
-    desc: 'Master technical infrastructure that differentiates top 1% media buyers in the remote and international.',
+    desc: 'Master technical infrastructure that differentiates high-performing media buyers and client teams.',
     icon: 'cpu',
     projects: ['prj_tech_capi', 'prj_ai_video_ads', 'prj_google_analytics'],
     objectives: [
@@ -1817,7 +1817,7 @@ const CAREER_MILESTONES = [
   },
   {
     id: 'm4_interview',
-    name: 'Milestone 4 — High-Ticket remote and international Interview Mastery & English Fluency',
+    name: 'Milestone 4 — Client & Remote Interview Mastery and English Fluency',
     status: 'UPCOMING',
     timeframe: 'Q2 2027 (By May 31)',
     targetDate: '2027-05-31',
@@ -1839,7 +1839,7 @@ const CAREER_MILESTONES = [
   },
   {
     id: 'm5_finance',
-    name: 'Milestone 5 — Financial Runway & career transition Capital Buffer',
+    name: 'Milestone 5 — Financial Runway & career Capital Buffer',
     status: 'UPCOMING',
     timeframe: 'Q3 2027 (By Jul 31)',
     targetDate: '2027-07-31',
@@ -2014,7 +2014,7 @@ const LIFE_OS_PROJECTS = [
     desc: 'Build an automated pipeline to produce direct-response UGC-style video ads using AI tools.',
     outcome: 'Produce 3 variation video creatives in under 20 minutes.',
     tasks: [
-      { id: 't_ai_1', text: 'Draft 3 direct-response Arabic hook formulas for remote and international audience', name: 'Draft 3 direct-response Arabic hook formulas for remote and international audience', done: true },
+      { id: 't_ai_1', text: 'Draft 3 direct-response Arabic hook formulas for Egyptian and international audiences', name: 'Draft 3 direct-response Arabic hook formulas for remote and international audience', done: true },
       { id: 't_ai_2', text: 'Generate natural Arabic voiceover narration in ElevenLabs', name: 'Generate natural Arabic voiceover narration in ElevenLabs', done: true },
       { id: 't_ai_3', text: 'Assemble avatar presenter and overlay B-roll in CapCut', name: 'Assemble avatar presenter and overlay B-roll in CapCut', done: false },
       { id: 't_ai_4', text: 'Document end-to-end SOP in Knowledge Base', name: 'Document end-to-end SOP in Knowledge Base', done: false }
@@ -2039,7 +2039,7 @@ const LIFE_OS_PROJECTS = [
     targetDate: '2027-03-15',
     objective: 'Achieve total fluency and confidence presenting past campaign results in English interviews.',
     desc: 'Achieve total fluency and confidence presenting past campaign results in English interviews.',
-    outcome: 'Recorded flawless answers for the top 5 remote and international media buyer interview questions.',
+    outcome: 'Recorded confident answers for five performance marketing and client interview questions.',
     tasks: [
       { id: 't_int_1', text: 'Master 90-second "Tell me about yourself" with 27-campaign proof', name: 'Master 90-second "Tell me about yourself" with 27-campaign proof', done: true },
       { id: 't_int_2', text: 'Record answer for "How do you handle ad fatigue and rising CPL?"', name: 'Record answer for "How do you handle ad fatigue and rising CPL?"', done: false },
@@ -2064,8 +2064,8 @@ const LIFE_OS_PROJECTS = [
     progress: 25,
     deadline: '2027-06-30',
     targetDate: '2027-06-30',
-    objective: 'Accumulate a dedicated 120,000 EGP career transition and emergency runway through expense control and freelance income.',
-    desc: 'Accumulate a dedicated 120,000 EGP career transition runway through expense control and freelance income.',
+    objective: 'Build an emergency reserve covering three months of essential living expenses through expense control and collected income.',
+    desc: 'Build an emergency reserve covering three months of essential living expenses through expense control and collected income.',
     outcome: 'Financial peace of mind and flexibility while building stable income from Egypt.',
     tasks: [
       { id: 't_fin_1', text: 'Track daily itemized expenses consistently for 30 days', name: 'Track daily itemized expenses consistently for 30 days', done: true },
