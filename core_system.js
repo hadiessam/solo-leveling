@@ -236,6 +236,20 @@ function repairState(state){
     }
     delete state.relocationFund;
   }
+  // Preserve any non-placeholder legacy savings figure for manual verification.
+  if(state.financialPlan){
+    const fp = state.financialPlan;
+    const fpSavings = Math.max(0, Number(fp.liquidSavings) || 0);
+    const looksLikeFinancialPlaceholder = Number(fp.expectedMonthlyIncome) === 12000 &&
+      fpSavings === 45000 && Array.isArray(fp.fixedOverhead) && fp.fixedOverhead.length === 3 &&
+      Array.isArray(fp.subscriptions) && fp.subscriptions.length === 2;
+    if(fpSavings > 0 && !looksLikeFinancialPlaceholder &&
+       Number(state.emergencyFund.current || 0) === 0 &&
+       !state.emergencyFund.previousBalanceNeedsVerification){
+      state.emergencyFund.previousBalanceNeedsVerification = true;
+      state.emergencyFund.previousUnverifiedBalance = fpSavings;
+    }
+  }
   // Remove known placeholder financial defaults from the previous version.
   if(state.financialPlan &&
      Number(state.financialPlan.expectedMonthlyIncome) === 12000 &&
