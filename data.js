@@ -1617,7 +1617,7 @@ const LOOT = [
    VISION BOARD — visual goals (inspired by Gamified Life OS)
    --------------------------------------------------------------- */
 const VISION_BOARD = [
-  {id:'v1', icon:'flag', title:'Egypt', desc:'Live and work in Egypt \u2014 long-term goal, tracked monthly'},
+  {id:'v1', icon:'flag', title:'Egypt Base', desc:'Build a profitable, independent career while living and working from Egypt'},
   {id:'v2', icon:'career', title:'Dream Job', desc:'Performance Marketing / Media Buyer'},
   {id:'v3', icon:'building', title:'My Agency', desc:'Own a digital marketing and AI solutions agency serving clients worldwide'},
   {id:'v4', icon:'graduation', title:'MBA Germany', desc:'Master of Business Administration'},
@@ -1941,7 +1941,7 @@ const LIFE_OS_PROJECTS = [
     subtasks: [
       { id: 't_cv_1', text: 'Quantify all IRA Academy bullet points with verified numbers', name: 'Quantify all IRA Academy bullet points with verified numbers', done: true },
       { id: 't_cv_2', text: 'Highlight ADLab media planning experience (Audi, Lynk & Co)', name: 'Highlight ADLab media planning experience (Audi, Lynk & Co)', done: true },
-      { id: 't_cv_3', text: 'Incorporate Egyptian/international remote job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', name: 'Incorporate Egyptian/remote and international job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', done: false },
+      { id: 't_cv_3', text: 'Incorporate Egyptian and remote job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', name: 'Incorporate Egyptian and remote job keyword matrix (Advantage+, CAPI, CAC/ROAS, Attribution)', done: false },
       { id: 't_cv_4', text: 'Run through Jobscan ATS simulator and score above 90%', name: 'Run through Jobscan ATS simulator and score above 90%', done: false }
     ],
     notes: 'Never list generic duties; always state Action + Metric + Result.'
@@ -2020,7 +2020,7 @@ const LIFE_OS_PROJECTS = [
       { id: 't_ai_4', text: 'Document end-to-end SOP in Knowledge Base', name: 'Document end-to-end SOP in Knowledge Base', done: false }
     ],
     subtasks: [
-      { id: 't_ai_1', text: 'Draft 3 direct-response Arabic hook formulas for remote and international audience', name: 'Draft 3 direct-response Arabic hook formulas for remote and international audience', done: true },
+      { id: 't_ai_1', text: 'Draft 3 direct-response Arabic hook formulas for Egyptian and international audiences', name: 'Draft 3 direct-response Arabic hook formulas for remote and international audience', done: true },
       { id: 't_ai_2', text: 'Generate natural Arabic voiceover narration in ElevenLabs', name: 'Generate natural Arabic voiceover narration in ElevenLabs', done: true },
       { id: 't_ai_3', text: 'Assemble avatar presenter and overlay B-roll in CapCut', name: 'Assemble avatar presenter and overlay B-roll in CapCut', done: false },
       { id: 't_ai_4', text: 'Document end-to-end SOP in Knowledge Base', name: 'Document end-to-end SOP in Knowledge Base', done: false }
