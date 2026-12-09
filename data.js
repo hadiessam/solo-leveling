@@ -2410,7 +2410,7 @@ const FOUNDATION_PROFILE = {
     { domain: 'Portfolio & Professional Development', minutes: 60, icon: 'career', color: '#c084fc', desc: 'Case studies, proposals, proof of results, and professional positioning' },
     { domain: 'English Pitch Practice', minutes: 30, icon: 'mic', color: 'var(--sys-blue)', desc: 'Client pitches, discovery calls, professional writing, and clear communication' },
     { domain: 'AI Automation & Skill Practice', minutes: 30, icon: 'skills', color: 'var(--green)', desc: 'Build practical workflows that improve client delivery and save time' },
-    { domain: 'Germany Master\'s Research', minutes: 0, weeklySessions: '2x 30–45 min/week', icon: 'selfdev', color: '#38bdf8', desc: 'Optional non-daily strategic research (DAAD programs, ECTS requirements)' }
+    { domain: 'Business Strategy & Leadership Learning', minutes: 0, weeklySessions: '2x 30–45 min/week', icon: 'selfdev', color: '#38bdf8', desc: 'Optional online learning in finance, strategy, sales, and business operations' }
 
   ],
 
