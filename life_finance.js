@@ -35,7 +35,7 @@ const FinanceSystem = (function(){
       }
     }
     const estimatedMonthlyBurn = fixedTotal + subTotal + recorded30Days;
-    const savings = Math.max(0, Number(fp.liquidSavings) || 0);
+    const savings = Math.max(0, Number((S.emergencyFund && S.emergencyFund.current) ?? fp.liquidSavings) || 0);
     const runwayMonths = estimatedMonthlyBurn > 0 ? Number((savings / estimatedMonthlyBurn).toFixed(1)) : null;
     const runwayDays = runwayMonths === null ? null : Math.round(runwayMonths * 30);
     return {
