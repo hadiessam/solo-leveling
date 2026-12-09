@@ -267,6 +267,45 @@ function repairState(state){
     checkinHistory: Array.isArray(oldLifeStatus.checkinHistory) ? oldLifeStatus.checkinHistory : []
   };
   state.activeRoadmap = 'egypt_remote';
+  // Retire destination-specific records from active career views while preserving them in an archive.
+  const archived = state.archivedCareerRecords || { applications: [], contacts: [], customTasks: [] };
+  const isLegacyDestinationRecord = value => /saudi|riyadh|jeddah|\bksa\b|السعودية|الرياض|جدة|سعودي/i.test(JSON.stringify(value || {}));
+  if(state.jobHunt && Array.isArray(state.jobHunt.applications)){
+    const oldApps = state.jobHunt.applications.filter(isLegacyDestinationRecord);
+    if(oldApps.length) archived.applications.push(...oldApps);
+    state.jobHunt.applications = state.jobHunt.applications.filter(app => !isLegacyDestinationRecord(app));
+  }
+  if(state.network && Array.isArray(state.network.contacts)){
+    const oldContacts = state.network.contacts.filter(isLegacyDestinationRecord);
+    if(oldContacts.length) archived.contacts.push(...oldContacts);
+    state.network.contacts = state.network.contacts.filter(contact => !isLegacyDestinationRecord(contact));
+  }
+  if(Array.isArray(state.customTasks)){
+    const oldTasks = state.customTasks.filter(isLegacyDestinationRecord);
+    if(oldTasks.length) archived.customTasks.push(...oldTasks);
+    state.customTasks = state.customTasks.filter(task => !isLegacyDestinationRecord(task));
+  }
+  state.archivedCareerRecords = archived;
+  if(state.planner){
+    const blocks = state.planner.timeBlocks || {};
+    Object.keys(blocks).forEach(key => {
+      const block = blocks[key];
+      if(block && /saudi|riyadh|jeddah|السعودية|الرياض|جدة/i.test(JSON.stringify(block))){
+        block.category = 'Client Acquisition';
+        block.title = 'Prospecting, Outreach & Proposal Follow-ups';
+      }
+    });
+    const hierarchy = state.planner.goalsHierarchy || {};
+    ['yearly','quarterly','monthly'].forEach(tier => {
+      (hierarchy[tier] || []).forEach(goal => {
+        if(goal && /saudi|riyadh|jeddah|السعودية|الرياض|جدة/i.test(JSON.stringify(goal))){
+          goal.title = tier === 'yearly' ? 'Build a Hybrid Career with 15,000–25,000 EGP Monthly Income' : 'Acquire Paying Egyptian Clients and Build Remote Income';
+          goal.why = 'Build reliable income through Egyptian clients, remote employment, and recurring freelance retainers.';
+        }
+      });
+    });
+    if(hierarchy.vision && /saudi|riyadh|jeddah|السعودية|الرياض|جدة/i.test(hierarchy.vision)) hierarchy.vision = 'Independent Performance Marketing Professional & Future Digital Agency Founder';
+  }
   if(state.boss && state.boss.b2){
     state.archivedRaidProgress = state.archivedRaidProgress || {};
     state.archivedRaidProgress.legacyRaid02 = {
