@@ -46,7 +46,7 @@ const MILESTONES  = {5:'TIER 2 UNLOCKED', 10:'COURSE STAGE 2', 15:'TIER 3 UNLOCK
    --------------------------------------------------------------------- */
 function blank(){
   return {
-    ver: 52,
+    ver: 53,
     stateVersion: 6,
     xp: 0, level: 1, streak: 0, best: 0,
     lastActive: '', lastDay: '', lastProcessedDate: '', lastStreakDate: '', lastWeek: '',
@@ -125,7 +125,7 @@ if(!S.foundationProfile){
     dayIndex: 1,
     foundationActive: true,
     recoveryMode: false,
-    totalMandatoryMinutes: 220,
+    totalMandatoryMinutes: 480,
     englishAssessed: false,
     englishEstimatedLevel: 'B1/B2',
     completedFoundationDays: 0,
