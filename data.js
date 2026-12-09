@@ -1845,18 +1845,18 @@ const CAREER_MILESTONES = [
     targetDate: '2027-07-31',
     progress: 25,
     xpReward: 350,
-    desc: 'Accumulate a dedicated emergency savings runway (flight, visa, initial living buffer) through expense discipline and freelance revenue.',
+    desc: 'Build financial resilience through expense discipline, collected client revenue, and an emergency reserve covering essential living costs.',
     icon: 'dollar',
     projects: ['prj_emergency_fund', 'prj_freelance_retainers'],
     objectives: [
       'Build an emergency reserve covering three months of essential living expenses.',
       'Maintain 30-day itemized expense discipline with zero unaccounted spending.',
-      'Establish steady dollar freelance retainers on Upwork/Mostaql or direct clients.'
+      'Establish recurring income from Egyptian clients and international remote retainers.'
     ],
     deliverables: [
       'Emergency reserve covering three months of essential living expenses',
       '30-day itemized expense discipline (zero unaccounted spending)',
-      'Established dollar freelance retainers (Upwork / Mostaql / direct)'
+      'Established recurring income from Egyptian clients and international remote retainers'
     ]
   }
 ];
@@ -1875,7 +1875,7 @@ const LIFE_OS_PROJECTS = [
     targetDate: '2026-11-20',
     objective: 'Write and design a comprehensive case study documenting the lowest CPL educational campaign in account history.',
     desc: 'Write and design a comprehensive case study documenting the lowest CPL educational campaign in account history.',
-    outcome: 'Polished 3-page PDF and web case study ready to send to Egyptian recruiters.',
+    outcome: 'Polished case study ready to share with Egyptian clients, agencies, and remote employers.',
     tasks: [
       { id: 't_phd_1', text: 'Extract raw Meta Ads Manager export for PhD campaign', name: 'Extract raw Meta Ads Manager export for PhD campaign', done: true },
       { id: 't_phd_2', text: 'Draft Problem & Challenge statement (niche target audience in Arab world)', name: 'Draft Problem & Challenge statement (niche target audience in Arab world)', done: true },
