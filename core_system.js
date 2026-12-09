@@ -289,6 +289,10 @@ function repairState(state){
     state.customTasks = state.customTasks.filter(task => !isLegacyDestinationRecord(task));
   }
   state.archivedCareerRecords = archived;
+  if(state.moneyProgress && Object.keys(state.moneyProgress).length){
+    state.archivedMoneyProgress = state.archivedMoneyProgress || state.moneyProgress;
+    state.moneyProgress = {};
+  }
   if(state.planner){
     const blocks = state.planner.timeBlocks || {};
     Object.keys(blocks).forEach(key => {
@@ -319,7 +323,9 @@ function repairState(state){
     delete state.boss.b2;
   }
   if(state.projects){
+    if(state.projects.prj_linkedin_saudi && !state.projects.prj_linkedin_authority) state.projects.prj_linkedin_authority = state.projects.prj_linkedin_saudi;
     if(state.projects.prj_linkedin_egypt && !state.projects.prj_linkedin_authority) state.projects.prj_linkedin_authority = state.projects.prj_linkedin_egypt;
+    delete state.projects.prj_linkedin_saudi;
     delete state.projects.prj_linkedin_egypt;
     if(state.projects.prj_relocation_fund && !state.projects.prj_emergency_fund) state.projects.prj_emergency_fund = state.projects.prj_relocation_fund;
     delete state.projects.prj_relocation_fund;
