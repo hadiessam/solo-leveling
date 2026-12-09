@@ -272,8 +272,8 @@ function repairState(state){
     city: 'Cairo',
     workMode: 'Hybrid',
     careerRoute: 'Freelance + Remote Employment',
-    monthlyIncomeTargetMin: 15000,
-    monthlyIncomeTargetMax: 25000,
+    monthlyIncomeTargetMin: 30000,
+    monthlyIncomeTargetMax: 50000,
     activeFocus: 'Client Acquisition',
     currentDifficulty: oldLifeStatus.currentDifficulty || 1,
     difficultyName: oldLifeStatus.difficultyName || 'Level 1 — Normal',
@@ -336,7 +336,7 @@ function repairState(state){
     ['yearly','quarterly','monthly'].forEach(tier => {
       (Array.isArray(hierarchy[tier]) ? hierarchy[tier] : []).forEach(goal => {
         if(goal && /saudi|riyadh|jeddah|السعودية|الرياض|جدة/i.test(JSON.stringify(goal))){
-          goal.title = tier === 'yearly' ? 'Build a Hybrid Career with 15,000–25,000 EGP Monthly Income' : 'Acquire Paying Egyptian Clients and Build Remote Income';
+          goal.title = tier === 'yearly' ? 'Build a Hybrid Career with 30,000–50,000 EGP Monthly Income' : 'Acquire Paying Egyptian Clients and Build Remote Income';
           goal.why = 'Build reliable income through Egyptian clients, remote employment, and recurring freelance retainers.';
           goal.progress = 0;
           goal.status = 'in_progress';
