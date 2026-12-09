@@ -330,7 +330,7 @@ function repairState(state){
   }
   if(state.weeklyBoss && typeof state.weeklyBoss === 'object'){
     state.archivedWeeklyBossProgress = state.archivedWeeklyBossProgress || {};
-    ['wb2','wb3','wb5'].forEach(id => {
+    ['wb3','wb5'].forEach(id => {
       if(typeof state.weeklyBoss[id] !== 'undefined'){
         state.archivedWeeklyBossProgress[id] = state.weeklyBoss[id];
         delete state.weeklyBoss[id];
