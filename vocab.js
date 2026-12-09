@@ -55,7 +55,7 @@ const VOCAB = [
     "phonetic": "/siː-piː-em/",
     "ar": "تكلفة الألف ظهور",
     "def": "Cost Per Mille: the price of 1,000 ad impressions on an advertising network.",
-    "ex": "During Q4 holiday bidding, CPM rates across the Gulf rose by 40%."
+    "ex": "During Q4 holiday bidding, CPM rates across international markets rose by 40%."
   },
   {
     "w": "CPA",
@@ -167,7 +167,7 @@ const VOCAB = [
     "phonetic": "/ˌhɒrɪˈzɒntəl ˈskeɪlɪŋ/",
     "ar": "التوسع الأفقي",
     "def": "Expanding campaigns by duplicating winning ads into new audiences, angles, and geographic markets.",
-    "ex": "We used horizontal scaling to launch our proven Egyptian creative in Saudi Arabia and the UAE."
+    "ex": "We used horizontal scaling to launch our proven Egyptian creative across new remote client markets."
   },
   {
     "w": "Vertical Scaling",
