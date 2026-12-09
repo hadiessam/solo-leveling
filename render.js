@@ -2249,14 +2249,14 @@ function drawHabitsSection(){
   container.innerHTML = html;
 }
 
-/* 4. SAUDI ROADMAP SECTION ENGINE */
+/* 4. CAREER ROADMAP SECTION ENGINE */
 function drawRoadmapSection(){
   const container = $('roadList');
   if(!container) return;
 
   const milestones = typeof CAREER_MILESTONES !== 'undefined' ? CAREER_MILESTONES : [];
 
-  let html = '<div class="saudi-hero-card" style="margin-bottom:20px;">'
+  let html = '<div class="career-hero-card" style="margin-bottom:20px;">'
     + '<div class="shc-header">'
     +   '<div class="shc-badge"><span class="pulse-dot"></span> UNIFIED DEVELOPMENT PATH</div>'
     +   '<div class="shc-target">90-DAY INCOME BUILDING PLAN</div>'
@@ -2773,31 +2773,5 @@ function handleCheckinSubmit(){
 function setSystemDifficulty(lvl){
   if(typeof updateLifeStatus === 'function'){
     updateLifeStatus('currentDifficulty', lvl);
-  }
-}
-
-function toggleFlightStatus(){
-  const current = !!(S.lifeStatus && S.lifeStatus.flightBooked);
-  const next = !current;
-  let details = '';
-  if(next){
-    details = prompt('Enter flight details (e.g. Cairo to Riyadh, Nov 26, Flynas / Saudia):', 'Cairo to Riyadh, Late Nov 2026') || 'Late Nov 2026';
-    if(S.lifeStatus) S.lifeStatus.flightDetails = details;
-  }
-  if(typeof updateLifeStatus === 'function'){
-    updateLifeStatus('flightBooked', next);
-  }
-}
-
-function toggleSaudiPhoneStatus(){
-  const current = !!(S.lifeStatus && S.lifeStatus.saudiPhone);
-  const next = !current;
-  let number = '';
-  if(next){
-    number = prompt('Enter your local Saudi phone number (e.g. +966 5X XXX XXXX):', '+966 5') || '+966';
-    if(S.lifeStatus) S.lifeStatus.saudiPhoneNumber = number;
-  }
-  if(typeof updateLifeStatus === 'function'){
-    updateLifeStatus('saudiPhone', next);
   }
 }
