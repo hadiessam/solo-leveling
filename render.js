@@ -960,7 +960,7 @@ const CHAPTERS = [
 
   {id:'c8', lvl:85, name:'Chapter 8 — Financial Independence',
    req:'Create durable financial stability and long-term options through profitable work and disciplined saving.',
-   missions:['Reach 25,000 EGP monthly income','Build a three-month emergency reserve','Maintain recurring revenue','Review business profitability quarterly','Invest in sustainable long-term growth'],
+   missions:['Reach 50,000 EGP monthly income','Build a three-month emergency reserve','Maintain recurring revenue','Review business profitability quarterly','Invest in sustainable long-term growth'],
    paths:[
      {n:'EGYPT', w:'Maintain a stable home base, controlled expenses, and a growing professional reputation.'},
      {n:'REMOTE', w:'Keep access to global opportunities and diversify income sources.'},
@@ -2561,7 +2561,7 @@ function drawFinanceSection(){
       + '<div class="runway-widget">'
       + (target ? '<div class="bar" style="height:14px;margin-bottom:14px;"><i style="width:' + pct + '%;background:linear-gradient(90deg,var(--gold),#ffe066);"></i></div>' : '')
       + '<div class="runway-breakdown-grid">'
-      + '<div class="rb-item"><span class="rb-title">Monthly income target</span><span class="rb-val">15,000–25,000 EGP</span><span class="rb-sub">Initial collected-income milestone</span></div>'
+      + '<div class="rb-item"><span class="rb-title">Monthly income target</span><span class="rb-val">30,000–50,000 EGP</span><span class="rb-sub">Monthly collected-income target</span></div>'
       + '<div class="rb-item"><span class="rb-title">Home base</span><span class="rb-val">Egypt</span><span class="rb-sub">Local and remote work model</span></div>'
       + '<div class="rb-item"><span class="rb-title">Financial priority</span><span class="rb-val">Emergency reserve</span><span class="rb-sub">Build toward 3 months of essential expenses</span></div>'
       + '</div>'
@@ -2699,8 +2699,8 @@ function drawLifeCommandCenter(){
   const diffLevel = ls.currentDifficulty || 1;
   const isRecovery = !!fp.recoveryMode;
   const unlocks = (S.systemUnlocks || []).filter(u => u.bossId !== 'b2');
-  const targetMin = Number(ls.monthlyIncomeTargetMin || 15000);
-  const targetMax = Number(ls.monthlyIncomeTargetMax || 25000);
+  const targetMin = Number(ls.monthlyIncomeTargetMin || 30000);
+  const targetMax = Number(ls.monthlyIncomeTargetMax || 50000);
   let html = '<div class="life-status-hero">'
     + '<div class="lsh-top"><div class="lsh-badge"><span class="pulse-dot"></span> EGYPT-BASED CAREER EXECUTION</div><div class="lsh-window">HYBRID WORK MODEL</div></div>'
     + '<h1 class="lsh-title">BUILD YOUR CAREER FROM EGYPT</h1>'
