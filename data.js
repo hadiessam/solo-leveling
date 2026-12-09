@@ -580,26 +580,26 @@ const DIFFICULTY_LEVELS = [
 const BOSSES = [
   {
     id: 'b1',
-    raidId: 'raid_germany',
-    name: 'BOSS RAID 01 — Master\'s in Germany',
-    nameAr: 'غارة الزعيم الأولى — دراسة الماجستير في ألمانيا',
-    desc: 'Long-term strategic objective: Prepare academic eligibility, language credentials, university shortlists, documents, and financial roadmap for graduate studies in Germany.',
-    descAr: 'الهدف الاستراتيجي بعيد المدى: بحث متطلبات القبول، الشروط اللغوية، الأوراق الرسمية، وخارطة الطريق الواقعية لدراسة الماجستير في ألمانيا.',
+    raidId: 'raid_business_strategy',
+    name: 'BOSS RAID 01 — Business Strategy & Leadership Mastery',
+    nameAr: 'غارة الزعيم الأولى — إتقان استراتيجية الأعمال والقيادة',
+    desc: 'Build business judgment through practical online learning in finance, strategy, sales, operations, and leadership while working from Egypt.',
+    descAr: 'تطوير التفكير التجاري من خلال التعلم العملي عن بُعد في التمويل والاستراتيجية والمبيعات والتشغيل والقيادة أثناء العمل من مصر.',
     xp: 150,
     reward: 2500,
     stages: [
-      { name: 'Research & Academic Eligibility', stepsRange: [0, 3] },
-      { name: 'Language, Finance & Roadmap', stepsRange: [4, 7] }
+      { name: 'Business Foundations', stepsRange: [0, 3] },
+      { name: 'Applied Strategy & Leadership', stepsRange: [4, 7] }
     ],
     steps: [
-      'Research 8 suitable German universities & marketing/data analytics programs (DAAD database)',
-      'Analyze academic eligibility & ECTS credit equivalence for Egyptian bachelor\'s degree',
-      'Research English (IELTS 6.5+ / TOEFL) & German (Goethe A1/A2) language requirements',
-      'Identify required academic documents, certified transcripts, and APS / uni-assist evaluation criteria',
-      'Research tuition fees, semester contributions, and blocked account (Sperrkonto) living expenses',
-      'Identify scholarship opportunities (DAAD, Deutschlandstipendium, and university-specific grants)',
-      'Map out program application intake deadlines (Winter / Summer semester timelines)',
-      'Build an actionable multi-year Germany Master\'s preparation roadmap and milestone schedule'
+      'Study business finance fundamentals: cash flow, pricing, margins, and profitability',
+      'Learn strategic positioning and how to choose a profitable customer segment',
+      'Practise consultative sales, discovery conversations, and negotiation',
+      'Understand service operations, client retention, and recurring revenue models',
+      'Document standard operating procedures for campaign delivery and reporting',
+      'Analyze three Egyptian businesses and identify practical growth opportunities',
+      'Draft a lean business plan for a digital marketing and AI solutions agency',
+      'Create a 12-month business learning and implementation roadmap'
     ]
   },
   {
@@ -1620,7 +1620,7 @@ const VISION_BOARD = [
   {id:'v1', icon:'flag', title:'Egypt Base', desc:'Build a profitable, independent career while living and working from Egypt'},
   {id:'v2', icon:'career', title:'Dream Job', desc:'Performance Marketing / Media Buyer'},
   {id:'v3', icon:'building', title:'My Agency', desc:'Own a digital marketing and AI solutions agency serving clients worldwide'},
-  {id:'v4', icon:'graduation', title:'MBA Germany', desc:'Master of Business Administration'},
+  {id:'v4', icon:'graduation', title:'Advanced Business Education', desc:'Build business, finance, strategy, and leadership expertise through flexible online learning'},
   {id:'v5', icon:'muscle', title:'Healthy Body', desc:'BMI under 25, strong and energetic'},
   {id:'v6', icon:'globe', title:'Global Network', desc:'10+ clients and international connections'}
 ];
