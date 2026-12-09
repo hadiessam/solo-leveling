@@ -254,7 +254,7 @@ const PlannerSystem = (function(){
     const worked = prompt(`[${cadence.toUpperCase()} REVIEW]\n\n1. What worked best and generated real traction?`, 'Consistent 60m Bassem School study and recorded interview defense drill');
     if(!worked) return;
     const failed = prompt('2. What caused friction or wasted time?', 'Unfocused phone scrolling during morning transition');
-    const highLeverage = prompt('3. What is the single highest-leverage priority next?', 'Finalize flight ticket and complete IRA case study');
+    const highLeverage = prompt('3. What is the single highest-leverage priority next?', 'Send 5 personalized client outreach messages and complete one portfolio case study');
     submitReview(cadence, { whatWorked: worked, whatFailed: failed, highLeverage: highLeverage });
     if(typeof renderEverything === 'function') renderEverything();
   }
