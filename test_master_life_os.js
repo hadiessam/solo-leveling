@@ -94,7 +94,7 @@ filesToTest.forEach(file => {
 assert(!secretFound, 'No legacy JSONBin credential signature in active scripts');
 
 const swContent = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-assert(/const CACHE\s*=\s*'solo-leveling-v53-agency-release-2'/.test(swContent), 'Service Worker uses the v53 agency workspace cache');
+assert(/const CACHE\s*=\s*'solo-leveling-v53-player-system'/.test(swContent), 'Service Worker uses the restored player system cache');
 assert(!swContent.includes('life_career.js') && !swContent.includes('life_brain.js'), 'Service Worker excludes removed career/brain modules');
 
 const manifestContent = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
@@ -131,6 +131,7 @@ function makeMockEl(id) {
       contains(c) { return this._set.has(c); }
     },
     appendChild(child) { this.children.push(child); return child; },
+    addEventListener() {},
     remove() {},
     setAttribute() {}
   };
@@ -145,6 +146,7 @@ const mockLocalStorage = {
 };
 
 global.window = global;
+global.addEventListener = () => {};
 global.requestAnimationFrame = fn => fn();
 global.localStorage = mockLocalStorage;
 global.alert = () => {};
@@ -200,7 +202,8 @@ function loadGlobalScript(file) {
   'bassem_engine.js',
   'ui_command_center.js',
   'ui_command_palette.js',
-  'ui_diagnostics.js'
+  'ui_diagnostics.js',
+  'workspace_ui.js'
 ].forEach(loadGlobalScript);
 
 // Helper to override Cairo clock deterministically during rollover tests

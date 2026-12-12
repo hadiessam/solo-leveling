@@ -17,8 +17,6 @@ const EXPENSE_CATEGORIES = {
 let expNavYear = null;
 let expNavMonth = null; // 0-11
 let expSelectedDate = null;
-let expSearchQuery = '';
-let expFilterCat = 'all';
 
 function expenseRows(date){
   const bucket=S.expenses?.[date];
@@ -26,17 +24,11 @@ function expenseRows(date){
   return bucket?.total!=null ? [{amount:Number(bucket.total),category:'other',note:'Historical daily total'}] : [];
 }
 
-function canEditExpenseDay(date) {
-  if(!S.expenses?.[date] || Array.isArray(S.expenses[date])) return true;
-  alert('This date has a historical daily total. Its original record is read-only.');
-  return false;
-}
-
 function initExpenseNav(){
-  const now = new Date();
+  const [year,month] = dayKey().split('-').map(Number);
   if(expNavYear === null || expNavMonth === null){
-    const curYear = now.getFullYear();
-    const curMonth = now.getMonth();
+    const curYear = year;
+    const curMonth = month - 1;
     const curKey = curYear + '-' + String(curMonth + 1).padStart(2, '0');
 
     // Check if current month has any expenses
@@ -50,9 +42,9 @@ function initExpenseNav(){
       }
     }
 
-    if(!hasCurMonthExpenses && S && S.expenses && Object.keys(S.expenses).length > 0){
+    if(!hasCurMonthExpenses && Object.keys(S.expenses || {}).some(AgencyOS.validDate)){
       // Default to latest month that has logged data (e.g. October 2026)
-      const sortedKeys = Object.keys(S.expenses).sort();
+      const sortedKeys = Object.keys(S.expenses).filter(AgencyOS.validDate).sort();
       const latestKey = sortedKeys[sortedKeys.length - 1];
       const parts = latestKey.split('-');
       expNavYear = parseInt(parts[0], 10);
@@ -84,9 +76,9 @@ function changeExpenseMonth(delta){
 }
 
 function jumpExpenseToToday(){
-  const now = new Date();
-  expNavYear = now.getFullYear();
-  expNavMonth = now.getMonth();
+  const [year,month] = dayKey().split('-').map(Number);
+  expNavYear = year;
+  expNavMonth = month - 1;
   expSelectedDate = dayKey();
   const inp = document.getElementById('expenseDate');
   if(inp) inp.value = expSelectedDate;
@@ -100,21 +92,11 @@ function selectExpenseDate(dateKey){
   drawExpenseCalendar();
 }
 
-function onExpenseSearch(val){
-  expSearchQuery = (val || '').trim();
-  drawExpenseSearchLedger();
-}
-
-function setExpenseFilterCat(catKey){
-  expFilterCat = catKey;
-  drawExpenseSearchLedger();
-}
-
 function drawExpenses(){
   initExpenseNav();
   drawExpenseCalendar();
   drawExpenseSummary();
-  drawExpenseSearchLedger();
+  WorkspaceUI.drawFinance();
 }
 
 function drawExpenseCalendar(){
@@ -244,16 +226,25 @@ function drawExpenseCalendar(){
       html += '<span class="exp-cat-icon" style="background:' + cat.color + '22;color:' + cat.color + '">' + cat.icon + '</span>';
       html += '<div class="exp-item-info">';
       html += '<div class="exp-note">' + esc(exp.note || 'No note') + '</div>';
-      html += '<div class="exp-cat-badge" style="color:' + cat.color + '">' + cat.label + '</div>';
+      html += '<div class="exp-cat-badge" style="color:' + cat.color + '">' + esc(EXPENSE_CATEGORIES[exp.category]?.label || exp.category || cat.label) + '</div>';
       html += '</div>';
       html += '<span class="exp-amount">' + AgencyOS.expenseAmount(exp).toFixed(2) + ' EGP</span>';
-      html += '<button class="exp-delete" title="Delete record" onclick="deleteExpense(\'' + activeSelected + '\', ' + i + ')">×</button>';
+      if(Array.isArray(S.expenses[activeSelected])){
+        const id = exp.workspaceId || 'legacy-' + activeSelected + '-' + i;
+        html += '<button class="xbtn" data-feature-action="tx" data-id="' + esc(id) + '">Edit</button>';
+      }
       html += '</div>';
     });
     html += '</div>';
   } else {
     html += '<div class="hint" style="padding:12px;background:var(--card);border:1px dashed var(--line);border-radius:6px;text-align:center;margin:10px 0">';
     html += 'No expenses logged for this day yet. Record what you spent or log a zero-spend day.</div>';
+  }
+
+  if(!AgencyOS.validDate(activeSelected) || activeSelected > dayKey() ||
+      (S.expenses[activeSelected] && !Array.isArray(S.expenses[activeSelected]))){
+    el.innerHTML = html + '</div>';
+    return;
   }
 
   /* Quick Log row for selected day */
@@ -274,7 +265,7 @@ function drawExpenseCalendar(){
   html += '</div>';
 
   html += '<div class="exp-quick-fields">';
-  html += '<input type="number" id="quickExpAmount" placeholder="Amount (EGP)" min="0" step="0.01" style="max-width:130px">';
+  html += '<input type="number" id="quickExpAmount" placeholder="Amount (EGP)" step="0.01" style="max-width:130px">';
   html += '<select id="quickExpCategory" style="max-width:160px">';
   Object.keys(EXPENSE_CATEGORIES).forEach(function(ck){
     html += '<option value="' + ck + '">' + EXPENSE_CATEGORIES[ck].icon + ' ' + EXPENSE_CATEGORIES[ck].label + '</option>';
@@ -292,23 +283,12 @@ function drawExpenseCalendar(){
 
 
 function logZeroSpendDay(dateKey){
-  const targetDate = dateKey || expSelectedDate || dayKey();
-  if(!S.expenses) S.expenses = {};
-  if(!canEditExpenseDay(targetDate)) return;
-  if(!S.expenses[targetDate]) S.expenses[targetDate] = [];
-  
-  // Check if zero spend already logged
-  const hasZero = S.expenses[targetDate].some(e => AgencyOS.expenseAmount(e) === 0);
-  if(hasZero){
-    alert('Zero spend already logged for ' + targetDate + '.');
+  const date = dateKey || expSelectedDate || dayKey();
+  if(expenseRows(date).some(row => AgencyOS.expenseAmount(row) === 0)){
+    alert('Zero spend already logged for ' + date + '.');
     return;
   }
-  
-  S.expenses[targetDate].push({ amount: 0, note: "i didn't spend anything today", category: "other" });
-  addXP(5, 'money', false, 'expense');
-  log('ZERO SPEND', 'Logged <b>0 EGP</b> on ' + targetDate + '. Financial discipline shield maintained (+5 XP).');
-  save();
-  renderAll();
+  recordExpense(date, '0', "i didn't spend anything today", 'other', 5);
 }
 
 function fillQuickPreset(category, defaultNote){
@@ -320,73 +300,37 @@ function fillQuickPreset(category, defaultNote){
   }
 }
 
-function addQuickExpense(dateKey){
-  const amtEl = document.getElementById('quickExpAmount');
-  const noteEl = document.getElementById('quickExpNote');
-  const catEl = document.getElementById('quickExpCategory');
-
-  if(!amtEl || !noteEl || !catEl) return;
-
-  const amount = parseFloat(amtEl.value);
-  const note = (noteEl.value || '').trim();
-  const category = catEl.value || 'other';
-
-  if(isNaN(amount) || amount < 0 || !note){
-    alert('Please enter an amount and note (or note "Zero spend").');
-    return;
-  }
-
-  if(!S.expenses) S.expenses = {};
-  if(!canEditExpenseDay(dateKey)) return;
-  if(!S.expenses[dateKey]) S.expenses[dateKey] = [];
-
-  S.expenses[dateKey].push({ amount: amount, note: note, category: category });
-  addXP(2, 'money', false, 'expense');
-  log('MONEY', 'Logged <b>' + amount.toFixed(2) + ' EGP</b> on ' + dateKey + ' (' + esc(note) + '). Awareness builds control.');
-  save();
-  renderAll();
+function addQuickExpense(date){
+  const amount = document.getElementById('quickExpAmount')?.value;
+  const note = document.getElementById('quickExpNote')?.value;
+  const category = document.getElementById('quickExpCategory')?.value;
+  recordExpense(date, amount, note, category);
 }
 
 function addExpense(){
-  const dateEl = document.getElementById('expenseDate');
-  const amtEl = document.getElementById('expenseAmount');
-  const noteEl = document.getElementById('expenseNote');
-  const catEl = document.getElementById('expenseCategory');
-
-  const date = (dateEl && dateEl.value) || expSelectedDate || dayKey();
-  const amount = amtEl ? parseFloat(amtEl.value) : 0;
-  const note = (noteEl && noteEl.value || '').trim();
-  const category = (catEl && catEl.value) || 'other';
-
-  if(!date || isNaN(amount) || amount < 0 || !note){
-    alert('Please fill in date, amount, and note.');
-    return;
+  const date = document.getElementById('expenseDate')?.value || expSelectedDate || dayKey();
+  const amount = document.getElementById('expenseAmount');
+  const note = document.getElementById('expenseNote');
+  const category = document.getElementById('expenseCategory')?.value;
+  if(recordExpense(date, amount?.value, note?.value, category)){
+    amount.value = '';
+    note.value = '';
   }
-
-  if(!S.expenses) S.expenses = {};
-  if(!canEditExpenseDay(date)) return;
-  if(!S.expenses[date]) S.expenses[date] = [];
-
-  S.expenses[date].push({ amount: amount, note: note, category: category });
-  if(amtEl) amtEl.value = '';
-  if(noteEl) noteEl.value = '';
-
-  addXP(2, 'money', false, 'expense');
-  log('MONEY', 'Logged expense: <b>' + amount.toFixed(2) + ' EGP</b> on ' + date + ' (' + esc(note) + ').');
-  save();
-  renderAll();
 }
 
-function deleteExpense(dateKey, index){
-  if(!S.expenses || !S.expenses[dateKey] || !canEditExpenseDay(dateKey)) return;
-  const removed = S.expenses[dateKey][index];
-  S.expenses[dateKey].splice(index, 1);
-  if(S.expenses[dateKey].length === 0){
-    delete S.expenses[dateKey];
+function recordExpense(date, amount, note, category, xp = 2){
+  if(!note?.trim()){
+    alert('Please enter a note for the expense.');
+    return false;
   }
-  log('MONEY', 'Removed expense entry' + (removed ? ': ' + removed.amount + ' EGP' : '') + '.');
-  save();
-  renderAll();
+  try {
+    AgencyOS.transaction(AgencyOS.uid(), {type:'expense', date, amount, note, category}, undefined, xp);
+    renderAll();
+    return true;
+  } catch(error) {
+    alert(error.message);
+    return false;
+  }
 }
 
 function drawExpenseSummary(){
@@ -395,7 +339,6 @@ function drawExpenseSummary(){
 
   initExpenseNav();
 
-  const now = new Date();
   const viewPrefix = expNavYear + '-' + String(expNavMonth + 1).padStart(2, '0');
   const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -403,7 +346,7 @@ function drawExpenseSummary(){
   let allTimeTotal = 0;
   let zeroSpendDays = 0;
   let loggedDaysInView = 0;
-  const categoryTotals = {};
+  const categoryTotals = Object.create(null);
 
   Object.keys(S.expenses || {}).forEach(function(dateKey){
     const list = expenseRows(dateKey);
@@ -418,7 +361,7 @@ function drawExpenseSummary(){
       }
     });
 
-    if(dateKey.startsWith(viewPrefix)){
+    if(list.length && dateKey.startsWith(viewPrefix)){
       loggedDaysInView++;
       if(list.length && dayTotal === 0){
         zeroSpendDays++;
@@ -470,141 +413,13 @@ function drawExpenseSummary(){
       html += '<div class="exp-cat-item">';
       html += '<span class="exp-cat-icon" style="background:' + cat.color + '22;color:' + cat.color + '">' + cat.icon + '</span>';
       html += '<div class="exp-cat-main">';
-      html += '<div class="exp-cat-label-row"><span>' + cat.label + '</span><b>' + amt.toFixed(2) + ' EGP (' + pct + '%)</b></div>';
+      html += '<div class="exp-cat-label-row"><span>' + esc(EXPENSE_CATEGORIES[ck]?.label || ck) + '</span><b>' + amt.toFixed(2) + ' EGP (' + pct + '%)</b></div>';
       html += '<div class="bar thin" style="margin:4px 0 0"><i style="width:' + pct + '%;background:' + cat.color + '"></i></div>';
       html += '</div>';
       html += '</div>';
     });
     html += '</div>';
   }
-
-  el.innerHTML = html;
-}
-
-function drawExpenseSearchLedger(){
-  let el = document.getElementById('expenseSearchLedger');
-  if(!el){
-    // If not found in index.html, try to inject before summary
-    const parent = document.getElementById('expenses');
-    if(parent){
-      const panel = document.createElement('div');
-      panel.className = 'panel';
-      panel.innerHTML = '<div class="st"><h2>Financial Memory Ledger &amp; Search</h2><span class="tag">سجل الذاكرة المالية</span></div>'
-                      + '<div class="hint">ابحث في أي وقت عن أي مصروف سابق نسيته (مثال: كشري, سفر, مواصلات, قهوة, كورة)، واسترجع تاريخه وقيمته بدقة.</div>'
-                      + '<div id="expenseSearchLedger"></div>';
-      parent.appendChild(panel);
-      el = document.getElementById('expenseSearchLedger');
-    }
-  }
-  if(!el) return;
-
-  const query = (expSearchQuery || '').toLowerCase();
-  const filter = expFilterCat || 'all';
-
-  // Gather and flatten all historical records
-  const allEntries = [];
-  if(S && S.expenses){
-    Object.keys(S.expenses).forEach(function(dateKey){
-      const list = expenseRows(dateKey);
-      list.forEach(function(e, idx){
-        allEntries.push({
-          date: dateKey,
-          index: idx,
-          amount: AgencyOS.expenseAmount(e),
-          note: e.note || '',
-          category: e.category || 'other'
-        });
-      });
-    });
-  }
-
-  // Sort descending by date
-  allEntries.sort(function(a, b){
-    if(a.date !== b.date) return b.date.localeCompare(a.date);
-    return b.amount - a.amount;
-  });
-
-  // Filter
-  const filtered = allEntries.filter(function(item){
-    if(filter !== 'all' && item.category !== filter) return false;
-    if(!query) return true;
-    const noteLower = item.note.toLowerCase();
-    const catObj = EXPENSE_CATEGORIES[item.category] || EXPENSE_CATEGORIES.other;
-    const catLabelLower = catObj.label.toLowerCase();
-    return noteLower.indexOf(query) !== -1 || catLabelLower.indexOf(query) !== -1 || item.date.indexOf(query) !== -1;
-  });
-
-  const totalFiltered = filtered.reduce(function(sum, x){ return sum + x.amount; }, 0);
-
-  let html = '<div class="exp-memory-card">';
-  html += '<div class="exp-search-bar-row">';
-  html += '<div class="exp-search-input-wrap">';
-  html += '<span class="exp-search-icon">🔍</span>';
-  html += '<input type="text" id="expSearchInput" class="exp-search-input" value="' + esc(expSearchQuery) + '" '
-        + 'placeholder="ابحث في ذاكرة المصروفات (مثال: كشري, سفر, مواصلات, كورة, حلاقة, قهوة)..." '
-        + 'oninput="onExpenseSearch(this.value)">';
-  if(expSearchQuery){
-    html += '<button class="exp-clear-search" onclick="onExpenseSearch(\'\')">✕</button>';
-  }
-  html += '</div>';
-  html += '</div>';
-
-  /* Category pills */
-  html += '<div class="exp-cat-pills">';
-  html += '<button class="exp-pill' + (filter === 'all' ? ' active' : '') + '" onclick="setExpenseFilterCat(\'all\')">الكل (All)</button>';
-  Object.keys(EXPENSE_CATEGORIES).forEach(function(ck){
-    const c = EXPENSE_CATEGORIES[ck];
-    const isAct = (filter === ck);
-    html += '<button class="exp-pill' + (isAct ? ' active' : '') + '" '
-          + 'style="' + (isAct ? 'background:' + c.color + ';border-color:' + c.color + ';color:#000' : '') + '" '
-          + 'onclick="setExpenseFilterCat(\'' + ck + '\')">'
-          + c.icon + ' ' + c.label + '</button>';
-  });
-  html += '</div>';
-
-  /* Search results stats banner */
-  html += '<div class="exp-results-stat-bar">';
-  html += '<span>تم العثور على <b>' + filtered.length + '</b> مصروف مسجل</span>';
-  html += '<span class="exp-stat-sum">إجمالي المبلغ: <b style="color:var(--gold)">' + totalFiltered.toFixed(2) + ' EGP</b></span>';
-  html += '</div>';
-
-  /* Results Table */
-  if(filtered.length > 0){
-    html += '<div class="exp-table-scroll">';
-    html += '<table class="exp-ledger-table">';
-    html += '<thead><tr>';
-    html += '<th>التاريخ (Date)</th>';
-    html += '<th>القسم (Category)</th>';
-    html += '<th>البيان والملاحظات (Note)</th>';
-    html += '<th style="text-align:right">المبلغ (Amount)</th>';
-    html += '<th style="text-align:center">إجراء</th>';
-    html += '</tr></thead>';
-    html += '<tbody>';
-
-    const weekdayNamesAr = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-
-    filtered.forEach(function(item){
-      const cat = EXPENSE_CATEGORIES[item.category] || EXPENSE_CATEGORIES.other;
-      const dObj = new Date(item.date);
-      const dowAr = weekdayNamesAr[dObj.getDay()] || '';
-
-      html += '<tr>';
-      html += '<td class="exp-td-date"><span class="exp-td-dnum">' + item.date + '</span><span class="exp-td-dow">' + dowAr + '</span></td>';
-      html += '<td><span class="exp-td-cat" style="color:' + cat.color + '">' + cat.icon + ' ' + cat.label + '</span></td>';
-      html += '<td class="exp-td-note">' + esc(item.note) + '</td>';
-      html += '<td class="exp-td-amount" style="text-align:right">' + item.amount.toFixed(2) + ' EGP</td>';
-      html += '<td style="text-align:center"><button class="exp-delete" title="Delete record" onclick="deleteExpense(\'' + item.date + '\', ' + item.index + ')">×</button></td>';
-      html += '</tr>';
-    });
-
-    html += '</tbody></table>';
-    html += '</div>';
-  } else {
-    html += '<div class="hint" style="text-align:center;padding:24px;border:1px dashed var(--line);border-radius:6px;margin-top:10px">';
-    html += 'لم يتم العثور على أي مصروف يطابق كلمة البحث "' + esc(expSearchQuery) + '". جرب كلمة أخرى أو اختر قسماً مختلفاً.</div>';
-  }
-
-  html += '</div>';
 
   el.innerHTML = html;
 }

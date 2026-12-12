@@ -213,7 +213,7 @@
                 <div style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.6;">
                   • <b>Network State:</b> ${isOnline ? 'Online 🌐' : 'Offline 📴'}<br>
                   • <b>Service Worker:</b> ${swActive ? 'Active & Caching ✅' : 'Installed'}<br>
-                  • <b>Cache Version:</b> solo-leveling-v53-agency-release-2<br>
+                  • <b>Cache Version:</b> solo-leveling-v53-player-system<br>
                   • <b>Offline Readiness:</b> 100% Native
                 </div>
               </div>

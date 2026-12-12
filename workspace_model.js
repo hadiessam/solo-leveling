@@ -42,6 +42,7 @@
       data().rewards[key] = title;
       const badge='agency:'+key;
       if ((key.startsWith('raid-') || key.startsWith('books-')) && !S.badges.includes(badge)) S.badges.push(badge);
+      if(result.granted) log('MILESTONE CLEARED', esc(title)+' · +'+amount+' XP');
     }
   }
   function milestone(index, input) {
@@ -51,8 +52,14 @@
     requireValue(!data().raid[index]?.done,'This milestone is already complete.');
     const evidence = String(input.evidence||'').trim();
     if (input.done) requireValue(input.first && input.second && evidence.length>=8, 'Confirm both deliverables and enter a specific evidence reference.');
+    const receipt = Object.hasOwn(data().transactions, input.receipt) ? data().transactions[input.receipt] : null;
+    if(index===8 && input.done) requireValue(receipt?.type==='received' && receipt.amount>0 && receipt.date<=today(), 'Select the received payment from the finance ledger.');
     data().raid[index] = {first:!!input.first, second:!!input.second, evidence, done:!!input.done, date:input.done?today():''};
-    if (input.done) reward('raid-'+index,100,step[1],step[0]);
+    if(index===8 && receipt) data().raid[index].receiptId=receipt.id;
+    if (input.done) {
+      const stat = index===3 ? 'money' : [2,4,5,10,11,12].includes(index) ? 'skills' : 'career';
+      reward('raid-'+index,100,stat,step[0]);
+    }
     save();
   }
   function list(kind) {
@@ -64,7 +71,10 @@
     return rows.map(row=>{
       const legacy = !row.custom && legacyBooks.find(b=>b.t===row.title && b.a===row.author);
       if(legacy) return {...row,legacyKey:legacy.key,progress:S.books?.[legacy.key]?100:Math.min(row.progress||0,99),completed:S.books?.[legacy.key]||''};
-      if (kind==='courses' && row.id==='ads-search') return {...row,progress:S.courses?.c1?100:Math.min(row.progress||0,99)};
+      if (kind==='courses' && row.id==='ads-search') {
+        const done = !!S.courses?.c1;
+        return {...row,progress:done?100:Math.min(row.progress||0,99),completed:done?row.completed||'':''};
+      }
       return row;
     });
   }
@@ -78,15 +88,17 @@
     if (kind!=='words') {
       row.progress = Number(row.progress||0);
       requireValue(Number.isInteger(row.progress) && row.progress>=0 && row.progress<=100,'Progress must be 0–100%.');
-      row.completed = row.progress===100 ? fields.completed || old?.completed || today() : '';
+      row.completed = row.progress===100 ? fields.completed || (validDate(old?.completed)?old.completed:today()) : '';
       if(row.completed) requireValue(validDate(row.completed) && row.completed<=today(),'Completion date must be today or earlier.');
-      if(old?.legacyKey && Boolean(S.books?.[old.legacyKey]) !== (row.progress===100)) {
-        toggleBook(old.legacyKey);
+      if(old?.legacyKey) {
+        if(Boolean(S.books?.[old.legacyKey]) !== (row.progress===100)) toggleBook(old.legacyKey,{saveAndRender:false});
         if(row.progress===100) S.books[old.legacyKey]=row.completed;
       }
       if (!row.custom && row.id==='ads-search' && kind==='courses') {
-        if(row.progress===100 && !S.courses.c1) completeCourse();
-        else if(row.progress<100 && S.courses.c1) throw new Error('Update the completed certification in your original course tree first.');
+        if(Boolean(S.courses.c1) !== (row.progress===100)){
+          requireValue(courseOpen(COURSES.find(course=>course.id==='c1')),'Unlock the certification in the Course Tree first.');
+          toggleCourse('c1',{saveAndRender:false});
+        }
       }
     } else {
       for (const key of ['definition','arabic','example','part','difficulty']) requireValue(String(row[key]||'').trim(),'Complete all vocabulary fields.');
@@ -94,11 +106,6 @@
     data()[kind][id]=row;
     if(row.progress===100 && !row.legacyKey && !(kind==='courses' && id==='ads-search')) reward(kind+'-'+id,kind==='books'?35:50,'selfdev',row.title);
     save();
-    function completeCourse() {
-      // Use the existing completion path for the corresponding certification.
-      toggleCourse('c1');
-      requireValue(S.courses.c1,'Complete the prerequisite in the course tree.');
-    }
   }
   function remove(kind,id) {
     writable();
@@ -141,7 +148,7 @@
     const rows=ledger().filter(r=>validDate(r.date) && r.date<=asOf && (!opening || r.date>=opening.date));
     return opening && opening.date>asOf?null:(opening?.amount||0)+totals(rows).net;
   }
-  function transaction(id,input,previous) {
+  function transaction(id,input,previous,expenseLogXP=0) {
     writable();
     requireValue(safeKey(id),'Invalid transaction ID.');
     const existing=ledger().find(r=>r.id===id);
@@ -166,10 +173,17 @@
       (S.expenses[input.date] ||= []).push({...priorFields,workspaceId:id,amount:amount/100,category,note});
     } else data().transactions[id]={id,type:input.type,date:input.date,amount,category,note};
     if(!data().categories.includes(category)) data().categories.push(category);
+    if(!existing && input.type==='expense' && expenseLogXP){
+      addXP(expenseLogXP,'money',false,'expense');
+      log(expenseLogXP===5?'ZERO SPEND':'MONEY', 'Logged <b>'+ (amount/100).toFixed(2) +' EGP</b> on '+ input.date +' ('+esc(note)+').');
+    }
     save();
   }
   function erase(row) {
-    if(row.legacy) S.expenses[row.date].splice(row.index,1);
+    if(row.legacy) {
+      S.expenses[row.date].splice(row.index,1);
+      if(!S.expenses[row.date].length) delete S.expenses[row.date];
+    }
     else delete data().transactions[row.id];
   }
   function deleteTransaction(id,previous) {

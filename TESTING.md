@@ -1,18 +1,19 @@
 # Solo Leveling Life OS · Verification
 
-Verified on the agency expansion branch with Node.js v22.23.2 and headless Google Chrome on Windows. The original v53 repairs remain in the suite. Its earlier 166 assertions provided the baseline.
+Verified on `solo-leveling-agency-expansion` with Node.js v22.23.2 and headless Google Chrome on Windows.
 
 | Check | Executed result |
 | --- | --- |
 | Node syntax check on every root JavaScript file | 33 passed |
 | Node syntax check on both test helpers under `tests/` | 2 passed |
-| `node test_master_life_os.js` | 233/233 assertions passed |
-| Same Node suite invoked by absolute path from the parent directory | 233/233 assertions passed |
-| `node tests/browser_smoke.cjs` | 19/19 checks passed in real headless Chrome |
+| `node test_master_life_os.js` | 235/235 assertions passed |
+| `node tests/browser_smoke.cjs` | 31/31 checks passed in headless Chrome |
+| Browser suite against staged Pages publish files at `/solo-leveling/` | 31/31 checks passed |
+| `git diff --check` | Passed |
 
 ## Reproduce
 
-Run these commands in PowerShell from the checkout root. The browser runner uses a temporary profile and serves the checkout only on a local loopback port. Set `CHROME_BIN` to use a different installed Chromium executable.
+Run these commands in PowerShell from the checkout root. The browser runner uses a temporary profile and serves `/solo-leveling/` on a local loopback port. Set `CHROME_BIN` to use a different installed Chromium executable. Set `SOLO_LEVELING_SITE_DIR` to run against a staged static site. The staging check applies the tracked asset list and the include/exclude rules in `_config.yml`.
 
 ```powershell
 $scripts = @(Get-ChildItem -File -Filter *.js) + @(Get-ChildItem tests -File -Filter *.cjs)
@@ -31,10 +32,11 @@ The Node harness resolves the checkout from its own directory. It uses a mocked 
 
 - Existing Cairo day rollover, missed-mission penalties, XP deduplication and reversal, vocabulary rotation, habits, original library and active-module wiring.
 - Migration of saved XP, level, streak, preferences, course and book history, expenses, badges, career records and the Egypt/remote income target. Repeating workspace initialization preserves existing records.
-- Evidence and predecessor requirements across fifteen agency milestones, draft progress, XP, achievement persistence and zero generated revenue.
+- Evidence and predecessor requirements across fifteen agency milestones, recorded payment linkage for the first client, draft progress, player stat XP, achievements and unchanged ledger totals after clearing milestones.
 - Course and book creation, editing, completion dates, notes, deletion and reload. Shared historical book and course completions are recognized. Professional vocabulary tests cover custom entries, quizzes, review spacing, difficult terms and shared mastery.
 - Expected → invoiced → received transitions, duplicate creates and stale edits, missing or impossible dates, future cash entries, zero amounts, negative expense refunds, exact two-decimal amounts, multiple reporting periods, budgets, savings, verified opening balances, historical daily totals and genuine one-piastre expenses.
-- Actual browser startup, decoded responsive artwork and installation icons, course search, every original portal tab, six routes at 1440, 820 and 390 CSS pixels, form submissions, flashcards, quizzes, navigation to original missions, and recovery after offline reload. The browser runner removes both localStorage caches **in its temporary profile** and verifies recovery from IndexedDB. It checks backup checksums and records uncaught exceptions and console errors.
+- Original Dashboard, HUD and portal dock at startup, all original portal tabs at 1440, 820, 390 and 320 CSS pixels, previous workspace bookmarks, browser Back, course search, flashcards, quizzes, mission and habit completion, original sound settings and Diagnostics.
+- Shared expense calendar and ledger, one card for each linked course or book, and offline reload of original and merged progress. The browser runner tests missing and malformed localStorage in its temporary profile, confirms IndexedDB recovery and preservation of the malformed value, and verifies a pre-expansion save upgrade. It checks backup checksums and records uncaught exceptions and console errors.
 
 ## Coverage limits
 

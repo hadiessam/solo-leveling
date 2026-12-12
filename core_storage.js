@@ -83,7 +83,7 @@ const StorageManager = (function(){
       const raw = localStorage.getItem(LOCAL_CACHE_KEY);
       if(raw){
         const parsed = JSON.parse(raw);
-        if(parsed && typeof parsed.xp === 'number'){
+        if(Number.isFinite(parsed?.xp)){
           return parsed;
         }
       }

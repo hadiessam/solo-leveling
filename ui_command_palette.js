@@ -67,7 +67,6 @@
 
     getAllActions: function () {
       const actions = [
-        ...Object.entries(window.WorkspaceUI?.pages || {}).map(([id,title]) => ({ title, category:'Workspace', icon:'→', fn:()=>window.goTab(id) })),
         // Navigation Tabs
         { title: 'Go to Command Center (Dashboard)', category: 'Navigation', icon: '🎯', fn: () => window.goTab('dash') },
         { title: 'Go to Daily Missions (5-7/Day)', category: 'Navigation', icon: '⚔️', fn: () => window.goTab('daily') },
