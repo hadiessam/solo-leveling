@@ -228,7 +228,7 @@
             <span style="color: #f59e0b; font-weight: 700;">CURRENT BLOCK:</span> ${blockName}
           </div>
           <div>
-            <span style="color: #10b981; font-weight: 700;">SYSTEM:</span> v53 AGENCY WORKSPACE
+            <span style="color: #10b981; font-weight: 700;">SYSTEM:</span> v53 UNIFIED ENGINE (OFFLINE-FIRST)
           </div>
         </div>
       `;

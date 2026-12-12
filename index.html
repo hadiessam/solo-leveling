@@ -7,7 +7,7 @@
 
 <!-- install as a phone app -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b1016">
+<meta name="theme-color" content="#04060c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,7 +20,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="workspace.css">
 </head>
 <body>
 
@@ -28,7 +27,7 @@
 <div id="veil"></div>
 <div id="lines"></div>
 <div class="scanline-overlay"></div>
-<div id="log"></div>
+<div id="log" role="status"></div>
 
 <!-- ============ JIN-WOO FLOATING GUIDE ============ -->
 <div id="guidePop">
@@ -195,17 +194,7 @@
 </div>
 
 <div class="wrap">
-  <button class="ws-skip" onclick="document.querySelector('#workspace-nav nav button')?.focus()">Skip to navigation</button>
-  <aside tabindex="-1" id="workspace-nav" aria-label="Workspace"></aside>
-  <main class="page workspace-page" id="overview" tabindex="-1"></main>
-  <main class="page workspace-page" id="agency" tabindex="-1"></main>
-  <main class="page workspace-page" id="academy" tabindex="-1"></main>
-  <main class="page workspace-page" id="english" tabindex="-1"></main>
-  <main class="page workspace-page" id="reading" tabindex="-1"></main>
-  <main class="page workspace-page" id="accounts" tabindex="-1"></main>
-  <dialog id="workspace-dialog" aria-labelledby="workspace-dialog-title"></dialog>
-  <input hidden type="file" accept=".json,application/json" id="workspace-import" onchange="DiagnosticsModal.handleFileImport(event)">
-  <div id="workspace-notice" role="status"></div>
+  <p id="save-notice" class="hint" role="status"></p>
 
   <!-- ============ SYSTEM HUD (STATUS WINDOW) ============ -->
   <div class="panel system-hud-panel">
@@ -398,8 +387,10 @@
     <div class="panel">
       <div class="st"><h2>Boss Raids</h2><span class="tag">LONG TERM</span></div>
       <div class="hint">Each raid is a real goal, split into steps. Clear every step and the boss falls.</div>
+      <button class="btn secondary" onclick="goTab('agency')">Advertising Agency Raid</button>
       <div id="bossList"></div>
     </div>
+    <div id="agencyRaid" class="agency-raid"></div>
   </div>
 
   <!-- ============ COURSES ============ -->
@@ -413,7 +404,9 @@
       <div class="panel">
         <div class="st"><h2>All Courses</h2><span class="tag" id="courseTag">0 / 36 DONE</span></div>
         <div class="hint">Full list of all courses. Stage 1 opens now, stage 2 at level 10, stage 3 at level 30.</div>
+        <div id="courseFilters"></div>
         <div id="courseList"></div>
+        <div id="professionalCourses"></div>
       </div>
     </div>
 
@@ -478,7 +471,9 @@
       <div class="panel">
         <div class="st"><h2>Library</h2><span class="tag" id="libTag">0 / 15 READ</span></div>
         <div class="hint">Real books, free and legal, readable right now. Open one with <b>READ FREE</b>, then come back and mark it done for XP. Start with <b>As a Man Thinketh</b> &mdash; it takes 35 minutes.</div>
+        <div id="libraryFilters"></div>
         <div id="libList"></div>
+        <div id="professionalBooks"></div>
       </div>
     <div class="panel">
       <div class="st"><h2>English &mdash; Your Measured Profile</h2><span class="tag">EF SET 4-SKILL</span></div>
@@ -591,6 +586,7 @@
       <div class="hint">Every day you complete at least one mission lights up. The colour shows how much you did. Your streak is the run of lit days ending today &mdash; that is what the multiplier is built on.</div>
       <div id="heatMap"></div>
       <div id="streakStats" class="grid" style="margin-top:18px"></div>
+      <div id="weeklyMissionActivity"></div>
     </div>
 
     <div class="panel">
@@ -665,6 +661,7 @@
       <div id="vocabToday"></div>
       <button class="btn" style="margin-top:14px" onclick="learnAllVocab()">Mark All Learned Today</button>
     </div>
+    <div id="professionalWords"></div>
     <div class="panel">
       <div class="st"><h2>Progress</h2><span class="tag" id="vocabTotalTag">0 WORDS</span></div>
       <div class="grid">
@@ -754,7 +751,7 @@
       <div class="st"><h2>Add Expense</h2><span class="tag">LOG IT</span></div>
       <div class="expense-form">
         <input type="date" id="expenseDate">
-        <input type="number" id="expenseAmount" placeholder="Amount (EGP)" min="0" step="0.01">
+        <input type="number" id="expenseAmount" placeholder="Amount (EGP)" step="0.01">
         <input type="text" id="expenseNote" placeholder="What did you spend on?">
         <select id="expenseCategory">
           <option value="food">Food & Drinks</option>
@@ -808,6 +805,8 @@
 </div>
 
 
+<dialog class="panel feature-dialog" id="feature-dialog" aria-labelledby="feature-dialog-title"></dialog>
+
 <script src="data.js"></script>
 <script src="core_system.js"></script>
 <script src="core_storage.js"></script>
@@ -838,14 +837,11 @@
 <script src="workspace_ui.js"></script>
 <script>
 StorageManager.ready.then(async () => {
-  if(storageProblem) throw new Error(storageProblem);
-  const durable = await StorageManager.load();
-  if (durable && (!S || !localStorage.getItem(SAVE_KEY) || durable.lastModified > (S.lastModified || 0))) S = finalizeLoadedState(durable);
-  if (!S) throw new Error('Saved data could not be read. Restore your backup before continuing.');
+  await loadPlayerSave();
   boot();
 }).catch(error => {
   const message = document.createElement('p'); message.setAttribute('role','alert');
-  message.textContent = 'Workspace could not open. ' + error.message;
+  message.textContent = 'The Player System could not open. ' + error.message;
   document.body.replaceChildren(message);
   const restore = document.createElement('input'); restore.type = 'file'; restore.accept = '.json'; restore.setAttribute('aria-label','Restore a player backup');
   restore.onchange = event => DiagnosticsModal.handleFileImport(event); document.body.append(restore);
@@ -929,10 +925,7 @@ StorageManager.ready.then(async () => {
   }
 })();
 
-window.addEventListener('popstate', () => {
-  const target = document.getElementById(location.hash.slice(1));
-  switchTab(target?.classList.contains('page') ? target.id : 'overview', false);
-});
+window.addEventListener('popstate', openCurrentRoute);
 </script>
 </body>
 </html>

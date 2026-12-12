@@ -4782,6 +4782,8 @@ body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:1
 }
 
 .marker-100 .marker-flag {
+  right: 0;
+  transform: none;
   color: #fbbf24;
   background: rgba(251, 191, 36, 0.15);
   border: 1px solid rgba(251, 191, 36, 0.4);
@@ -4952,4 +4954,84 @@ body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:1
   border-color: #8b5cf6 !important;
   box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
   transform: translateY(-2px);
+}
+
+.feature-actions, .feature-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 10px;
+}
+.feature-line { justify-content: space-between; }
+.mission-activity { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px; text-align: center; }
+#weeklyMissionActivity { margin-top: 18px; }
+.mission-activity small { font-size: 10px; }
+.feature-actions .btn { white-space: normal; }
+.feature-filters { margin-block: 14px; align-items: flex-end; }
+.feature-filters label { display: grid; gap: 4px; flex: 1 1 130px; min-width: 0; }
+.feature-filters :is(input,select) { width: 100%; min-width: 0; }
+.feature-filters input[type="text"] { min-width: 0; }
+.feature-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr));
+  gap: 8px;
+}
+.feature-catalog .course { min-width: 0; overflow-wrap: anywhere; }
+.feature-catalog .btn { margin: 4px 5px 0 0; }
+.feature-catalog .xbtn { display: inline-block; margin-right: 8px; }
+:is(.feature-catalog,.agency-raid) progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin-block: 10px;
+  accent-color: var(--glow);
+}
+.agency-raid > .panel {
+  background: linear-gradient(180deg,rgba(4,6,12,.78),var(--card) 265px),url('assets/agency-gate.webp') top center / 100% auto no-repeat,var(--card);
+}
+.feature-milestones details { border-top: 1px solid var(--line); padding: 12px 0; overflow-wrap: anywhere; }
+.feature-milestones summary { cursor: pointer; }
+.feature-milestones .tag { margin-inline-start: 8px; }
+.feature-milestones ol { padding-inline-start: 24px; }
+.feature-milestones p { margin-block: 8px; }
+.feature-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(560px,calc(100% - 24px));
+  max-height: 88dvh;
+  overflow: auto;
+  color: var(--text);
+  color-scheme: dark;
+}
+.feature-dialog::backdrop { background: rgba(4,6,12,.8); }
+.feature-dialog :is(header,footer) { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.feature-dialog footer { justify-content: flex-end; }
+.feature-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-block: 16px; }
+.feature-fields label { min-width: 0; display: grid; gap: 4px; }
+.feature-fields :is(input,select,textarea) {
+  min-width: 0;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.feature-fields .feature-check { display: flex; align-items: flex-start; gap: 8px; }
+.feature-check input { width: auto; margin-top: 5px; }
+.feature-fields :is(.feature-check,.feature-wide,p) { grid-column: 1/-1; }
+.feature-dialog .btn { white-space: normal; }
+#feature-error { color: var(--red); margin-bottom: 10px; }
+#feature-error:empty, #save-notice:empty { display: none; }
+#finance-results { margin-block: 12px; }
+@media(max-width: 600px) {
+  .agency-raid > .panel {
+    background-image: linear-gradient(180deg,rgba(4,6,12,.8),var(--card) 220px),url('assets/agency-gate-mobile.webp');
+  }
+  .feature-fields { grid-template-columns: 1fr; }
+  .runway-update-row { flex-wrap: wrap; }
+  .runway-update-row input { min-width: 0; flex: 1 1 125px; }
 }

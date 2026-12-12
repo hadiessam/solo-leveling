@@ -103,6 +103,8 @@ function blank(){
 }
 
 let storageProblem = '';
+let unreadablePrimarySave = '';
+let loadedLocalKey = '';
 var S = read();
 if(typeof window !== 'undefined') window.S = S;
 if(!S.lifeStatus){
@@ -155,15 +157,40 @@ function read(){
     for (const key of [SAVE_KEY,'soloAutoState','soloV5','soloV4','soloV3']) {
       const raw = localStorage.getItem(key);
       if (!raw) continue;
-      const parsed = JSON.parse(raw);
-      if (!Number.isFinite(parsed?.xp)) throw new Error('Invalid player save in '+key);
-      return finalizeLoadedState(parsed);
+      let parsed;
+      try { parsed = JSON.parse(raw); } catch(error) { parsed = null; }
+      if (!Number.isFinite(parsed?.xp)) {
+        if(key===SAVE_KEY) unreadablePrimarySave=raw;
+        throw new Error('Invalid player save in '+key);
+      }
+      const loaded=finalizeLoadedState(parsed);
+      loadedLocalKey=key;
+      return loaded;
     }
   } catch(error) {
     // Keep the stored original intact, including saves from a newer version.
     storageProblem = error.message;
   }
   return blank();
+}
+
+async function loadPlayerSave(){
+  const durable = await StorageManager.load();
+  if(storageProblem){
+    if(!unreadablePrimarySave) throw new Error(storageProblem);
+    const emergency = localStorage.getItem('soloAutoState');
+    let snapshot;
+    try { snapshot = emergency && JSON.parse(emergency); } catch(error) { snapshot = null; }
+    const selected = Number.isFinite(snapshot?.xp) && (!durable || (snapshot.lastModified||0)>(durable.lastModified||0)) ? snapshot : durable;
+    if(!selected) throw new Error(storageProblem);
+    const recovered = finalizeLoadedState(selected);
+    localStorage.setItem('sl_before_recovering_corrupt_save_'+Date.now(),unreadablePrimarySave);
+    await StorageManager.save(recovered);
+    S = recovered;
+    storageProblem = '';
+    return;
+  }
+  if(durable && (!loadedLocalKey || (durable.lastModified||0)>(S.lastModified||0))) S = finalizeLoadedState(durable);
 }
 /* ---------------------------------------------------------------------
    SHADOW — grows automatically as you complete missions
@@ -554,7 +581,7 @@ function save(){
   S.lastModified = Date.now();
   if(typeof StorageManager !== 'undefined' && StorageManager.save){
     StorageManager.save(S).catch(error=>{
-      const notice=document.getElementById('workspace-notice');
+      const notice=document.getElementById('save-notice');
       if(notice) notice.textContent=error.message;
     });
   } else {
@@ -1231,7 +1258,7 @@ function statOverall(key){
    COURSES
    --------------------------------------------------------------------- */
 function courseOpen(c){ return S.level >= (STAGE_LEVELS[c.stage] || 1); }
-function toggleCourse(id){
+function toggleCourse(id, {saveAndRender=true} = {}){
   const c = COURSES.find(x => x.id === id);
   if(!c || !courseOpen(c)) return;
   if(S.courses[id]){
@@ -1243,8 +1270,14 @@ function toggleCourse(id){
     log('COURSE','Completed: <b>'+c.name+'</b> (+60 XP)');
     if(typeof reactTo === 'function') reactTo('courseDone');
   }
-  save();
-  renderAll();
+  if(saveAndRender){
+    if(id==='c1'){
+      const courses=AgencyOS.data().courses;
+      courses['ads-search']={...courses['ads-search'],completed:S.courses.c1?dayKey():''};
+    }
+    save();
+    renderAll();
+  }
 }
 
 /* ---------------------------------------------------------------------
@@ -1280,7 +1313,7 @@ function allBooks(){
   return out;
 }
 
-function toggleBook(key){
+function toggleBook(key, {saveAndRender=true} = {}){
   const bk = allBooks().find(b => b.key === key);
   if(!bk) return;
   if(!S.books) S.books = {};
@@ -1303,8 +1336,7 @@ function toggleBook(key){
       log('BOOK','Finished <b>'+bk.t+'</b>. <b>+'+bk.xp+' XP</b>.');
     }, 400);
   }
-  save();
-  renderAll();
+  if(saveAndRender){ save(); renderAll(); }
 }
 
 function booksRead(){ return S.books ? Object.keys(S.books).length : 0; }
@@ -1824,17 +1856,15 @@ function saveJournalReflection(wins, blockers, lessons){
 }
 
 function updateEmergencyFund(amount){
-  if(!S.emergencyFund) S.emergencyFund = { target: 0, current: 0, currency: 'EGP' };
-  S.emergencyFund.current = Math.max(0, Number(amount) || 0);
-  save();
+  try { AgencyOS.plan('emergency',{amount,target:S.emergencyFund?.target ?? 0}); }
+  catch(error) { alert(error.message); return; }
   renderAll();
   log('FINANCE SAVED', 'Emergency savings updated: <b>' + S.emergencyFund.current.toLocaleString() + ' EGP</b>.');
 }
 
 function updateEmergencyFundTarget(amount){
-  if(!S.emergencyFund) S.emergencyFund = { target: 0, current: 0, currency: 'EGP' };
-  S.emergencyFund.target = Math.max(0, Number(amount) || 0);
-  save();
+  try { AgencyOS.plan('emergency',{amount:S.emergencyFund?.current ?? 0,target:amount}); }
+  catch(error) { alert(error.message); return; }
   renderAll();
   log('FINANCE TARGET UPDATED', 'Emergency savings target set to <b>' + S.emergencyFund.target.toLocaleString() + ' EGP</b>.');
 }

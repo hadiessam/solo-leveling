@@ -23,11 +23,17 @@ module.exports = function workspaceChecks(assert){
   rejected(()=>os.milestone(0,{first:true,second:true,done:true}),'Milestone evidence required');
   os.milestone(0,{first:true,evidence:'Draft fixture'});
   assert(!os.data().raid[0].done&&S.xp===xp,'Draft deliverables grant no XP');
-  for(let i=0;i<15;i++)os.milestone(i,{first:true,second:true,evidence:'Verified test deliverable '+i,done:true});
+  for(let i=0;i<8;i++)os.milestone(i,{first:true,second:true,evidence:'Verified test deliverable '+i,done:true});
+  const firstClient={first:true,second:true,evidence:'Verified test deliverable 8',done:true,receipt:'first-client'};
+  rejected(()=>os.milestone(8,firstClient),'A received ledger transaction is required to close the first paying client');
+  os.transaction('first-client',{type:'received',amount:'100',date:iso,category:'Sales'});
+  os.milestone(8,firstClient);
+  for(let i=9;i<15;i++)os.milestone(i,{first:true,second:true,evidence:'Verified test deliverable '+i,done:true});
   assert(Object.values(os.data().raid).filter(x=>x.done).length===15&&S.xp===xp+1500,'All fifteen milestones require explicit completion and award exact XP');
   rejected(()=>os.milestone(14,{done:true}),'Repeated milestone cannot award XP');
   assert(S.badges.includes('agency:raid-14'),'Final agency achievement uses the player badge collection');
-  assert(os.ledger().length===0,'Completing agency raid never creates revenue');
+  assert(os.ledger().length===1&&os.balance()===10000,'Completing agency raid leaves recorded revenue unchanged');
+  assert(S.statXP.career+S.statXP.money+S.statXP.skills===1500,'Milestone XP credits the original player stats');
   reset();
   for(const kind of ['courses','books']){
     os.put(kind,'custom-one',{title:'Custom fixture',category:'Business',progress:25,notes:'First draft'});

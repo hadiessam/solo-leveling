@@ -4,14 +4,13 @@
    Bump CACHE when you change any file, otherwise the phone serves the old one.
    ===================================================================== */
 
-const CACHE   = 'solo-leveling-v53-agency-release-2';
+const CACHE   = 'solo-leveling-v53-player-system';
 
 /* code + markup — these MUST always be fresh */
 const CORE = [
   './',
   './index.html',
   './styles.css',
-  './workspace.css',
   './workspace_catalog.js',
   './workspace_model.js',
   './workspace_ui.js',
@@ -50,6 +49,11 @@ const MEDIA = [
   './assets/avatar.jpg',
   './assets/jinwoo.png',
   './assets/jinwoo.ico',
+  './assets/bg/bg-system-gate.jpg',
+  './assets/bg/bg-hunter-status.jpg',
+  './assets/bg/bg-hunter.jpg',
+  './assets/bg/bg-academy-training.jpg',
+  './assets/bg/bg-vault.jpg',
   './assets/shadows/char1.jpg',
   './assets/shadows/char2.jpg',
   './assets/shadows/char3.jpg',

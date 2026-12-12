@@ -15,13 +15,27 @@ const icF = (name, size) => icoFill(name, size || 18);
 function log(hdr, txt, bad){
   S.hist.unshift({h:hdr, t:txt, d:new Date().toLocaleString()});
   if(S.hist.length > 30) S.hist.pop();
+  if(currentActiveTab==='dash') drawSystemLog();
+  showSystemMessage(hdr,txt,bad);
+}
 
+function showSystemMessage(hdr,txt,bad){
   const el = document.createElement('div');
   el.className = 'msg' + (bad ? ' bad' : '');
   el.innerHTML = '<div class="hd">'+esc(hdr)+'</div>'+txt;
   $('log').appendChild(el);
   setTimeout(()=>{ el.style.transition='opacity .5s'; el.style.opacity='0';
     setTimeout(()=>{ if(el.parentNode) el.parentNode.removeChild(el); else if(el.remove) el.remove(); },500); }, 4500);
+}
+
+function drawSystemLog(){
+  const host = $('history');
+  if(!host) return;
+  const entry = document.createElement('template');
+  host.innerHTML = (S.hist || []).slice(0,8).map(row => {
+    entry.innerHTML = String(row.t || '');
+    return '<div class="feature-line"><span><b>'+esc(row.h)+'</b> · '+esc(entry.content?.textContent || row.t)+'</span><small>'+esc(row.d)+'</small></div>';
+  }).join('') || 'No activity recorded yet. Start your first mission.';
 }
 
 function beep(f, d, type){
@@ -879,9 +893,12 @@ function drawCourses(){
 
   const cList = $('courseList');
   if(!cList) return;
-  cList.innerHTML = COURSES.map(c => {
+  const googleCourse = AgencyOS.list('courses').find(row => row.id==='ads-search');
+  cList.innerHTML = COURSES.flatMap(c => {
     const open = courseOpen(c);
     const fin = !!S.courses[c.id];
+    const linked = c.id==='c1' ? googleCourse : null;
+    if(!WorkspaceUI.matchesStudyFilter('courses',linked || {title:c.name,provider:c.provider||c.platform,category:c.provider||c.platform,progress:fin?100:0})) return [];
     return '<div class="course '+(fin?'done':'')+'" style="'+(open?'':'opacity:.5')+'">'
       + '<div class="sb2" onclick="toggleCourse(\''+c.id+'\')">'+(fin?ic('check',16):'')+'</div>'
       + '<div class="cin">'
@@ -892,8 +909,9 @@ function drawCourses(){
       +   (c.nextLesson ? '<div class="c-next" style="margin-top:4px;font-size:12px;color:var(--gold);"><b style="color:var(--gold);">Next Lesson:</b> '+esc(c.nextLesson)+'</div>' : '')
       +   (c.practicalExercise ? '<div class="c-ex" style="margin-top:4px;font-size:12px;color:var(--green);"><b style="color:var(--green);">Hands-On Exercise:</b> '+esc(c.practicalExercise)+'</div>' : '')
       +   '<div class="cf2">'+esc(c.proof)+'</div>'
+      +   (open ? WorkspaceUI.nativeStudyControls('courses',linked) : '')
       + '</div>'
-      + (open ? '<a class="xbtn" href="'+c.url+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">OPEN &#8599;</a>' : '')
+      + (open ? '<a class="xbtn" href="'+esc(linked?.url || c.url)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">OPEN &#8599;</a>' : '')
       + '</div>';
   }).join('');
 }
@@ -1001,11 +1019,13 @@ function drawLibrary(){
   const tag = $('libTag');
   if(tag) tag.textContent = read + ' / ' + total + ' READ';
 
-  $('libList').innerHTML = BOOKS.map(c =>
-    '<div class="cat"><h4>'+esc(c.cat)+'</h4>'
-    + c.items.map(b => {
+  const linkedBooks = new Map(AgencyOS.list('books').filter(row=>row.legacyKey).map(row=>[row.legacyKey,row]));
+  $('libList').innerHTML = BOOKS.map(c => {
+    const items = c.items.flatMap(b => {
         const k = bookKey(c.cat, b.t);
         const done = S.books && S.books[k];
+        const linked = linkedBooks.get(k);
+        if(!WorkspaceUI.matchesStudyFilter('library',linked || {title:b.t,author:b.a,category:c.cat,progress:done?100:0})) return [];
         return '<div class="bk bookCard '+(done?'bookDone':'')+'">'
         + '<div class="bkTop">'
         +   '<div><div class="t">'+(done?ic('check',16) + ' ':'')+esc(b.t)+'</div>'
@@ -1020,9 +1040,11 @@ function drawLibrary(){
         +   '<button class="btn doneBtn '+(done?'on':'')+'" onclick="toggleBook(\''+k+'\')">'
         +     (done ? ic('check',14) + ' READ' : 'MARK AS READ')+'</button>'
         + '</div>'
+        + WorkspaceUI.nativeStudyControls('books',linked)
         + '</div>';
-      }).join('')
-    + '</div>').join('');
+      }).join('');
+    return items?'<div class="cat"><h4>'+esc(c.cat)+'</h4>'+items+'</div>':'';
+  }).join('');
 
   drawSkills();
 
@@ -1554,16 +1576,26 @@ function drawRecords(){
 
 /* ---- badges: earned ones light up, locked ones stay grey ---- */
 function drawBadges(){
-  const got = S.badges.length;
-  $('badgeTag').textContent = got + ' / ' + BADGES.length + ' EARNED';
-  $('badgeGrid').innerHTML = BADGES.map(b => {
-    const on = S.badges.includes(b.id);
+  const earnedStudy = Object.entries(AgencyOS.data().rewards)
+    .map(([key,name]) => ({id:'agency:'+key, name, icon:'check', desc:'Agency or learning milestone'}));
+  const badges = [...BADGES,...earnedStudy];
+  updateBadgeCount();
+  $('badgeGrid').innerHTML = badges.map(b => {
+    const on = S.badges.includes(b.id) || b.id.startsWith('agency:');
     return '<div class="badgeItem '+(on?'got':'')+'">'
       + '<div class="bIcon">'+(on ? ic(b.icon,30) : ic('lock',30))+'</div>'
       + '<div class="bName">'+esc(b.name)+'</div>'
       + '<div class="bDesc">'+esc(b.desc)+'</div>'
       + '</div>';
   }).join('');
+}
+
+function updateBadgeCount(){
+  const tag = $('badgeTag');
+  if(!tag) return;
+  const originalEarned = BADGES.filter(b => S.badges.includes(b.id)).length;
+  const activityEarned = Object.keys(AgencyOS.data().rewards).length;
+  tag.textContent = (originalEarned + activityEarned) + ' / ' + (BADGES.length + activityEarned) + ' EARNED';
 }
 
 /* ---------------------------------------------------------------------
@@ -1654,6 +1686,17 @@ function drawInsights(){
       + statCard('Monthly XP', '+' + (analytics.thisMonth || 0).toLocaleString(), 'this month from ledger', 'var(--gold)')
       + statCard('Active Days (30d)', active30, missed30 + ' missed days', active30 >= 20 ? 'var(--green)' : 'var(--gold)')
       + statCard('Completion Rate', compRate + '%', '30-day mission rate', compRate >= 60 ? 'var(--green)' : 'var(--muted)');
+  }
+  const activity=$('weeklyMissionActivity');
+  if(activity){
+    const days=Array.from({length:7},(_,index)=>{
+      const date=SystemClock.shiftDayKey(today,index-6);
+      return {date,count:Number(S.dailyHistory?.[date]?.missionsCompleted)||0};
+    });
+    const max=Math.max(1,...days.map(day=>day.count));
+    activity.innerHTML='<div class="st"><h2>Missions Cleared by Day</h2></div><div class="mission-activity">'
+      +days.map(({date,count})=>`<div title="${date} · ${count} missions cleared"><b>${count}</b><div class="bar thin"><i style="width:${count/max*100}%"></i></div><small>${date.slice(5)}</small></div>`).join('')
+      +'</div>';
   }
 
   /* XP Trend (Last 14 Days from Ledger) & Source Breakdown */
@@ -1929,31 +1972,21 @@ const PORTALS = {
 
 let currentPortal = 'dash';
 let currentActiveTab = 'dash';
+const TAB_ALIASES = {tasks:'daily',overview:'dash',agency:'boss',academy:'courses',english:'vocab',reading:'library',accounts:'expenses'};
 
 function switchPortal(portalId, targetTabId){
   const p = PORTALS[portalId];
   if(!p) return;
-  currentPortal = portalId;
-
-  document.querySelectorAll('.portal-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.portal === portalId);
-  });
-
-  const subnav = $('subnavContainer');
-  if(subnav){
-    subnav.innerHTML = p.tabs.map(t =>
-      `<button class="subnav-pill" data-page="${t.id}" onclick="switchTab('${t.id}')">${t.label}</button>`
-    ).join('');
-  }
-
-  const chosenTab = targetTabId || p.tabs[0].id;
-  switchTab(chosenTab);
+  switchTab(targetTabId || p.tabs[0].id);
 }
 
 function switchTab(tabId, recordHistory = true){
-  const cleanId = (tabId === 'tasks') ? 'daily' : tabId;
+  const cleanId = Object.hasOwn(TAB_ALIASES,tabId) ? TAB_ALIASES[tabId] : tabId;
   if (!$(cleanId)?.classList.contains('page')) return;
-  if(recordHistory && typeof history !== 'undefined' && location.hash!=='#'+cleanId) history.pushState(null,'','#'+cleanId);
+  if(typeof history !== 'undefined' && location.hash!=='#'+cleanId){
+    if(recordHistory) history.pushState(null,'','#'+cleanId);
+    else if(tabId!==cleanId) history.replaceState(null,'','#'+cleanId);
+  }
   let ownerPortal = null;
   for(const pid in PORTALS){
     if(PORTALS[pid].tabs.some(t => t.id === cleanId)){
@@ -1976,10 +2009,12 @@ function switchTab(tabId, recordHistory = true){
   }
 
   currentActiveTab = cleanId;
-  if(window.WorkspaceUI) WorkspaceUI.navigation(cleanId);
 
   document.querySelectorAll('.subnav-pill').forEach(p => {
-    p.classList.toggle('active', p.dataset.page === cleanId);
+    const active = p.dataset.page === cleanId;
+    p.classList.toggle('active', active);
+    if(active) p.setAttribute('aria-current','page');
+    else p.removeAttribute('aria-current');
   });
 
   document.querySelectorAll('.page').forEach(page => {
@@ -1987,13 +2022,23 @@ function switchTab(tabId, recordHistory = true){
   });
 
   const bg = (PORTALS[ownerPortal] && PORTALS[ownerPortal].bg) || 'assets/bg/bg-system-gate.jpg';
-  if(!window.WorkspaceUI?.pages[cleanId]) setBG(bg);
+  setBG(bg);
 
   sfx('tab');
   drawTab(cleanId);
+  if(tabId==='agency'){
+    const raid=$('agencyRaid');
+    raid.tabIndex=-1;
+    raid.focus();
+  }
 }
 
 window.goTab = switchTab;
+
+function openCurrentRoute(){
+  const tab = location.hash.slice(1);
+  switchTab(Object.hasOwn(TAB_ALIASES,tab) || $(tab)?.classList.contains('page') ? tab : 'dash', false);
+}
 
 function renderAll(){
   drawHUD();
@@ -2002,12 +2047,11 @@ function renderAll(){
   if($('fDebt'))  $('fDebt').textContent  = FREEZE.punishmentXP;
   if($('fEvery')) $('fEvery').textContent = FREEZE.earnEvery;
   if($('courseTag')) $('courseTag').textContent = Object.keys(S.courses || {}).length + ' / ' + COURSES.length + ' DONE';
-  if($('badgeTag'))  $('badgeTag').textContent  = (S.badges || []).length + ' / ' + BADGES.length + ' EARNED';
+  updateBadgeCount();
   if($('libTag'))    $('libTag').textContent    = booksRead() + ' / ' + allBooks().length + ' READ';
 }
 
 function drawTab(page){
-  if(window.WorkspaceUI && WorkspaceUI.pages[page]) { WorkspaceUI.render(page); return; }
   switch(page){
     case 'dash':       drawDashboardLifeOS(); break;
     case 'lifestatus': drawLifeCommandCenter(); break;
@@ -2020,18 +2064,19 @@ function drawTab(page){
     case 'projects':   drawProjectsSection(); break;
     case 'knowledge':  drawKnowledgeBaseSection(); break;
     case 'skills':     drawSkillsSection(); break;
-    case 'vocab':      drawVocab(); break;
+    case 'vocab':      drawVocab(); WorkspaceUI.drawCatalog('vocab'); break;
     case 'expenses':   drawFinanceSection(); break;
     case 'journal':    drawJournalSection(); break;
     case 'weekly':     drawWeekly(); break;
-    case 'boss':       drawBosses(); break;
-    case 'courses':    drawCourses(); drawCourseTree(); break;
-    case 'library':    drawLibrary(); break;
+    case 'boss':       drawBosses(); WorkspaceUI.drawRaid(); break;
+    case 'courses':    drawCourses(); drawCourseTree(); WorkspaceUI.drawCatalog('courses'); break;
+    case 'library':    drawLibrary(); WorkspaceUI.drawCatalog('library'); break;
     case 'review':     drawReview(); break;
     case 'insight':    drawInsights(); break;
     case 'shadow':     drawEggs(); drawShadow(); drawVision(); if(typeof renderEquipmentPanel === 'function') renderEquipmentPanel(); break;
     case 'speaking':   drawSpeaking(); break;
     case 'uptodate':   drawUpToDate(); break;
+    case 'money':      drawMoney(); break;
     case 'podcasts':   drawPodcasts(); break;
   }
 }
@@ -2050,12 +2095,7 @@ function boot(){
   }
 
   /* 2. Render initial portal smoothly */
-  const initialHash = (location.hash || '').replace('#','');
-  if (initialHash && $(initialHash)?.classList.contains('page')) {
-    switchTab(initialHash, false);
-  } else {
-    switchTab('overview', false);
-  }
+  openCurrentRoute();
   drawHUD();
 
   autoBackup();
@@ -2156,7 +2196,7 @@ function drawDashboardLifeOS(){
   html += '<div class="grid" style="margin-bottom:16px;">'
     + '<div class="stat" style="cursor:pointer;" onclick="switchTab(\'vocab\')">'
     +   '<div class="h"><span class="n">Today\'s Vocabulary</span><span class="lv" style="color:var(--glow);">' + vLearned + ' / ' + vWords.length + '</span></div>'
-    +   '<div class="sb">15 daily words &middot; Tap to practice &rarr;</div>'
+    +   '<div class="sb">15 daily words &middot; ' + WorkspaceUI.dueReviewCount() + ' professional reviews due &rarr;</div>'
     + '</div>'
     + '<div class="stat" style="cursor:pointer;" onclick="switchTab(\'habits\')">'
     +   '<div class="h"><span class="n">Daily Habits</span><span class="lv" style="color:var(--green);">' + hDone + ' / ' + hList.length + '</span></div>'
@@ -2174,6 +2214,8 @@ function drawDashboardLifeOS(){
   }
 
   dashList.innerHTML = html;
+  drawSystemLog();
+  WorkspaceUI.drawDashboardSummary();
 }
 
 function drawTaskManager(){ drawDaily(); }
@@ -2557,6 +2599,7 @@ function drawFinanceSection(){
     const current = Math.max(0, Number(fund.current) || 0);
     const target = Math.max(0, Number(fund.target) || 0);
     const pct = target > 0 ? Math.min(100, Math.round((current / target) * 100)) : 0;
+    const runway = FinanceSystem.getRunwaySummary();
     const legacyNote = fund.previousBalanceNeedsVerification ? '<div class="hint">A previous savings figure of EGP ' + Number(fund.previousUnverifiedBalance || 0).toLocaleString() + ' was preserved for reference but is not counted until you verify and enter it above.</div>' : '';
     let html = '<div class="panel">'
       + '<div class="st"><h2>Emergency Savings & Financial Runway</h2><span class="tag gold-num">' + (target ? current.toLocaleString() + ' / ' + target.toLocaleString() + ' EGP (' + pct + '%)' : 'SET YOUR REAL TARGET') + '</span></div>'
@@ -2566,10 +2609,10 @@ function drawFinanceSection(){
       + (target ? '<div class="bar" style="height:14px;margin-bottom:14px;"><i style="width:' + pct + '%;background:linear-gradient(90deg,var(--gold),#ffe066);"></i></div>' : '')
       + '<div class="runway-breakdown-grid">'
       + '<div class="rb-item"><span class="rb-title">Monthly income target</span><span class="rb-val">30,000–50,000 EGP</span><span class="rb-sub">Monthly collected-income target</span></div>'
-      + '<div class="rb-item"><span class="rb-title">Home base</span><span class="rb-val">Egypt</span><span class="rb-sub">Local and remote work model</span></div>'
+      + '<div class="rb-item"><span class="rb-title">Savings runway</span><span class="rb-val">' + (runway.runwayMonths === null ? 'Uncalculated' : runway.runwayMonths + ' months') + '</span><span class="rb-sub">Estimated burn: ' + runway.estimatedMonthlyBurn.toLocaleString() + ' EGP / month</span></div>'
       + '<div class="rb-item"><span class="rb-title">Financial priority</span><span class="rb-val">Emergency reserve</span><span class="rb-sub">Build toward 3 months of essential expenses</span></div>'
       + '</div>'
-      + '<div class="runway-update-row"><input type="number" id="runwayInput" placeholder="Actual savings (EGP)" value="' + current + '"><input type="number" id="runwayTargetInput" placeholder="Savings target (EGP)" value="' + target + '"><button class="btn" onclick="updateEmergencyFund($(\'runwayInput\').value);">Update Savings</button><button class="btn secondary" onclick="updateEmergencyFundTarget($(\'runwayTargetInput\').value);">Update Target</button></div>'
+      + '<div class="runway-update-row"><input type="number" id="runwayInput" aria-label="Actual savings in EGP" min="0" step="0.01" value="' + current + '"><input type="number" id="runwayTargetInput" aria-label="Savings target in EGP" min="0" step="0.01" value="' + target + '"><button class="btn" onclick="updateEmergencyFund($(\'runwayInput\').value)">Update Savings</button><button class="btn secondary" onclick="updateEmergencyFundTarget($(\'runwayTargetInput\').value)">Update Target</button></div>'
       + '</div></div>';
     runwayContainer.innerHTML = html;
   }

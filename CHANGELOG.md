@@ -3,12 +3,12 @@ All notable changes to the Solo Leveling Life OS project are documented in this 
 
 ---
 
-## Agency workspace (v53 engine, workspace schema 1) — development branch
+## Player System restoration (v53 engine, workspace schema 1)
 
-- Added a responsive command center and six workspace routes tied to the original mission, XP and storage systems.
-- Added the fifteen-milestone advertising agency raid, verified official courses, professional English review and a structured reading library.
-- Added an EGP cash ledger with distinct expected, invoiced and received income, expense refunds, reports, monthly budgets, savings goals and verified opening balances.
-- Preserved historical expense records, corrected rolling runway and zero-spend handling, and added backup integrity checks and offline recovery coverage.
+- Restored the original Dashboard, HUD, portal dock and responsive styling. Previous workspace links open the corresponding original pages.
+- Integrated the fifteen-milestone advertising agency raid, professional courses, English reviews and reading progress into Boss Raids, Courses, Vocabulary and Library.
+- Consolidated expected income, invoices, receipts, refunds, budgets, savings goals and opening balances in the original Expenses calendar and transaction ledger.
+- Retained the player and expansion save schemas, added recovery for unreadable primary saves, and verified historical migration, offline recovery and responsive navigation.
 - See [architecture and recovery](SYSTEM_ARCHITECTURE.md), [learning sources](COURSE_SOURCES.md) and [verification results](TESTING.md).
 
 ## [v53.0 — Egypt & Remote Life OS] - 2026-12-09
