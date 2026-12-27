@@ -4,17 +4,15 @@
    Bump CACHE when you change any file, otherwise the phone serves the old one.
    ===================================================================== */
 
-const CACHE   = 'solo-leveling-v53-agency-release-2';
+const CACHE   = 'solo-leveling-v54-missions-hq';
 
 /* code + markup — these MUST always be fresh */
 const CORE = [
   './',
   './index.html',
   './styles.css',
-  './workspace.css',
   './workspace_catalog.js',
   './workspace_model.js',
-  './workspace_ui.js',
   './assets/agency-gate.webp',
   './assets/agency-gate-mobile.webp',
   './data.js',

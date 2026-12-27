@@ -2054,7 +2054,7 @@ function boot(){
   if (initialHash && $(initialHash)?.classList.contains('page')) {
     switchTab(initialHash, false);
   } else {
-    switchTab('overview', false);
+    switchTab('daily', false);
   }
   drawHUD();
 

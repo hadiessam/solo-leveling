@@ -20,7 +20,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="workspace.css">
 </head>
 <body>
 
@@ -195,17 +194,8 @@
 </div>
 
 <div class="wrap">
-  <button class="ws-skip" onclick="document.querySelector('#workspace-nav nav button')?.focus()">Skip to navigation</button>
-  <aside tabindex="-1" id="workspace-nav" aria-label="Workspace"></aside>
-  <main class="page workspace-page" id="overview" tabindex="-1"></main>
-  <main class="page workspace-page" id="agency" tabindex="-1"></main>
-  <main class="page workspace-page" id="academy" tabindex="-1"></main>
-  <main class="page workspace-page" id="english" tabindex="-1"></main>
-  <main class="page workspace-page" id="reading" tabindex="-1"></main>
-  <main class="page workspace-page" id="accounts" tabindex="-1"></main>
-  <dialog id="workspace-dialog" aria-labelledby="workspace-dialog-title"></dialog>
   <input hidden type="file" accept=".json,application/json" id="workspace-import" onchange="DiagnosticsModal.handleFileImport(event)">
-  <div id="workspace-notice" role="status"></div>
+  <div id="workspace-notice" role="status" hidden></div>
 
   <!-- ============ SYSTEM HUD (STATUS WINDOW) ============ -->
   <div class="panel system-hud-panel">
@@ -835,7 +825,6 @@
 <script src="ui_command_center.js"></script>
 <script src="ui_command_palette.js"></script>
 <script src="ui_diagnostics.js"></script>
-<script src="workspace_ui.js"></script>
 <script>
 StorageManager.ready.then(async () => {
   if(storageProblem) throw new Error(storageProblem);
@@ -845,7 +834,7 @@ StorageManager.ready.then(async () => {
   boot();
 }).catch(error => {
   const message = document.createElement('p'); message.setAttribute('role','alert');
-  message.textContent = 'Workspace could not open. ' + error.message;
+  message.textContent = 'Solo Leveling could not open. ' + error.message;
   document.body.replaceChildren(message);
   const restore = document.createElement('input'); restore.type = 'file'; restore.accept = '.json'; restore.setAttribute('aria-label','Restore a player backup');
   restore.onchange = event => DiagnosticsModal.handleFileImport(event); document.body.append(restore);
