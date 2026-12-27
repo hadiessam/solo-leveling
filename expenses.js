@@ -128,8 +128,8 @@ function drawExpenseCalendar(){
     'July','August','September','October','November','December'
   ];
   const monthNamesAr = [
-    'يناير','فبراير','مارس','أبريل','مايو','يونيو',
-    'يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'
+    'January','February','March','April','May','June',
+    'July','August','September','October','November','December'
   ];
 
   const year = expNavYear;
@@ -489,8 +489,8 @@ function drawExpenseSearchLedger(){
     if(parent){
       const panel = document.createElement('div');
       panel.className = 'panel';
-      panel.innerHTML = '<div class="st"><h2>Financial Memory Ledger &amp; Search</h2><span class="tag">سجل الذاكرة المالية</span></div>'
-                      + '<div class="hint">ابحث في أي وقت عن أي مصروف سابق نسيته (مثال: كشري, سفر, مواصلات, قهوة, كورة)، واسترجع تاريخه وقيمته بدقة.</div>'
+      panel.innerHTML = '<div class="st"><h2>Financial Memory Ledger &amp; Search</h2><span class="tag">FINANCIAL MEMORY</span></div>'
+                      + '<div class="hint">Search any past expense you forgot (e.g. koshary, travel, transport, coffee, football) and pull back its date and amount.</div>'
                       + '<div id="expenseSearchLedger"></div>';
       parent.appendChild(panel);
       el = document.getElementById('expenseSearchLedger');
@@ -541,7 +541,7 @@ function drawExpenseSearchLedger(){
   html += '<div class="exp-search-input-wrap">';
   html += '<span class="exp-search-icon">🔍</span>';
   html += '<input type="text" id="expSearchInput" class="exp-search-input" value="' + esc(expSearchQuery) + '" '
-        + 'placeholder="ابحث في ذاكرة المصروفات (مثال: كشري, سفر, مواصلات, كورة, حلاقة, قهوة)..." '
+        + 'placeholder="Search your expense memory (e.g. koshary, travel, transport, football, haircut, coffee)..." '
         + 'oninput="onExpenseSearch(this.value)">';
   if(expSearchQuery){
     html += '<button class="exp-clear-search" onclick="onExpenseSearch(\'\')">✕</button>';
@@ -551,7 +551,7 @@ function drawExpenseSearchLedger(){
 
   /* Category pills */
   html += '<div class="exp-cat-pills">';
-  html += '<button class="exp-pill' + (filter === 'all' ? ' active' : '') + '" onclick="setExpenseFilterCat(\'all\')">الكل (All)</button>';
+  html += '<button class="exp-pill' + (filter === 'all' ? ' active' : '') + '" onclick="setExpenseFilterCat(\'all\')">All Categories</button>';
   Object.keys(EXPENSE_CATEGORIES).forEach(function(ck){
     const c = EXPENSE_CATEGORIES[ck];
     const isAct = (filter === ck);
@@ -564,8 +564,8 @@ function drawExpenseSearchLedger(){
 
   /* Search results stats banner */
   html += '<div class="exp-results-stat-bar">';
-  html += '<span>تم العثور على <b>' + filtered.length + '</b> مصروف مسجل</span>';
-  html += '<span class="exp-stat-sum">إجمالي المبلغ: <b style="color:var(--gold)">' + totalFiltered.toFixed(2) + ' EGP</b></span>';
+  html += '<span><b>' + filtered.length + '</b> recorded expenses found</span>';
+  html += '<span class="exp-stat-sum">Total: <b style="color:var(--gold)">' + totalFiltered.toFixed(2) + ' EGP</b></span>';
   html += '</div>';
 
   /* Results Table */
@@ -573,15 +573,15 @@ function drawExpenseSearchLedger(){
     html += '<div class="exp-table-scroll">';
     html += '<table class="exp-ledger-table">';
     html += '<thead><tr>';
-    html += '<th>التاريخ (Date)</th>';
-    html += '<th>القسم (Category)</th>';
-    html += '<th>البيان والملاحظات (Note)</th>';
-    html += '<th style="text-align:right">المبلغ (Amount)</th>';
-    html += '<th style="text-align:center">إجراء</th>';
+    html += '<th>Date</th>';
+    html += '<th>Category</th>';
+    html += '<th>Note</th>';
+    html += '<th style="text-align:right">Amount</th>';
+    html += '<th style="text-align:center">Action</th>';
     html += '</tr></thead>';
     html += '<tbody>';
 
-    const weekdayNamesAr = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    const weekdayNamesAr = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
     filtered.forEach(function(item){
       const cat = EXPENSE_CATEGORIES[item.category] || EXPENSE_CATEGORIES.other;
@@ -601,7 +601,7 @@ function drawExpenseSearchLedger(){
     html += '</div>';
   } else {
     html += '<div class="hint" style="text-align:center;padding:24px;border:1px dashed var(--line);border-radius:6px;margin-top:10px">';
-    html += 'لم يتم العثور على أي مصروف يطابق كلمة البحث "' + esc(expSearchQuery) + '". جرب كلمة أخرى أو اختر قسماً مختلفاً.</div>';
+    html += 'No expense matches "' + esc(expSearchQuery) + '". Try another word or pick a different category.</div>';
   }
 
   html += '</div>';

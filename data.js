@@ -265,13 +265,13 @@ const COURSES = [
    Addressing Hadi's real bottlenecks: Writing 33 A2, Level 1 Money, BMI 30.5 Health
    --------------------------------------------------------------- */
 const DAILY_THEMES = [
-  { day: 0, dayName: 'الأحد (Sunday)', title: 'Market Intelligence & Weekly Strategy', titleAr: 'دراسة السوق وتحديد هدف الأسبوع' },
-  { day: 1, dayName: 'الإثنين (Monday)', title: 'Technical Tracking & Conversion Deep Dive', titleAr: 'التعمق التقني في التتبع والـ CAPI' },
-  { day: 2, dayName: 'الثلاثاء (Tuesday)', title: 'Interview & Spoken Pitch Fluency', titleAr: 'طلاقة المقابلات والعرض بالإنجليزية' },
-  { day: 3, dayName: 'الأربعاء (Wednesday)', title: 'Direct Income Action & Freelance Pitch', titleAr: 'عروض العمل الحر والتحصيل المالي' },
-  { day: 4, dayName: 'الخميس (Thursday)', title: 'Professional Outreach & Networking', titleAr: 'بناء العلاقات وشبكة العملاء في مصر والعمل عن بُعد' },
-  { day: 5, dayName: 'الجمعة (Friday)', title: 'Weekly Performance Audit & Reflection', titleAr: 'مراجعة أداء الأسبوع والتأمل' },
-  { day: 6, dayName: 'السبت (Saturday)', title: 'Content Output & Portfolio Proof', titleAr: 'صناعة المحتوى وتوثيق البورتفوليو' }
+  { day: 0, dayName: 'Sunday', title: 'Market Intelligence & Weekly Strategy', titleAr: 'Market study and weekly target' },
+  { day: 1, dayName: 'Monday', title: 'Technical Tracking & Conversion Deep Dive', titleAr: 'Tracking and CAPI deep dive' },
+  { day: 2, dayName: 'Tuesday', title: 'Interview & Spoken Pitch Fluency', titleAr: 'Interview and pitch fluency' },
+  { day: 3, dayName: 'Wednesday', title: 'Direct Income Action & Freelance Pitch', titleAr: 'Freelance offers and collecting income' },
+  { day: 4, dayName: 'Thursday', title: 'Professional Outreach & Networking', titleAr: 'Networking in Egypt and remote markets' },
+  { day: 5, dayName: 'Friday', title: 'Weekly Performance Audit & Reflection', titleAr: 'Weekly performance review' },
+  { day: 6, dayName: 'Saturday', title: 'Content Output & Portfolio Proof', titleAr: 'Content output and portfolio proof' }
 ];
 
 const DAILY = [
@@ -349,10 +349,10 @@ const DAILY = [
    Core Weekly Anchors + 4 Evolving Rotational Cycles
    --------------------------------------------------------------- */
 const WEEKLY_THEMES = [
-  { id: 0, name: 'Proof & Case Studies Evolution', nameAr: 'المرحلة الأولى: هندسة دراسات الحالة والإثبات الرقمي' },
-  { id: 1, name: 'Technical Tracking & Conversion Architecture', nameAr: 'المرحلة الثانية: البنية التحتية للتتبع و Conversions API' },
-  { id: 2, name: 'Direct Revenue & Market Pitch Execution', nameAr: 'المرحلة الثالثة: العروض المباشرة وتحصيل الدخل المستقل' },
-  { id: 3, name: 'Creative Automation & ATS Optimization', nameAr: 'المرحلة الرابعة: الأتمتة الإبداعية وتجهيز السيرة للفرص المحلية وعن بُعد' }
+  { id: 0, name: 'Proof & Case Studies Evolution', nameAr: 'Phase 1: Case studies and digital proof' },
+  { id: 1, name: 'Technical Tracking & Conversion Architecture', nameAr: 'Phase 2: Tracking infrastructure and Conversions API' },
+  { id: 2, name: 'Direct Revenue & Market Pitch Execution', nameAr: 'Phase 3: Direct offers and independent income' },
+  { id: 3, name: 'Creative Automation & ATS Optimization', nameAr: 'Phase 4: Creative automation and CV readiness' }
 ];
 
 const WEEKLY = [
@@ -431,96 +431,96 @@ const WEEKLY_RAID_BOSSES = [
     id: 'wb1',
     rank: 'B-RANK GATE',
     name: 'Gate of Chaos: Procrastination Monarch',
-    titleAr: 'منجم التسويف ومشتتات التركيز (مالاكور)',
+    titleAr: 'Malakor, Mine of Procrastination',
     hp: 1000,
     avatar: 'assets/shadows/char1.jpg',
-    lore: 'وحش التسويف يتغذى على تأجيل المهام وتجاهل مراجعة المصروفات. القضاء عليه يفتح تدفق الإنتاجية الصافية.',
+    lore: 'The procrastination beast feeds on postponed missions and ignored expense reviews. Slay it and pure productivity flows again.',
     reward: 350,
     phases: [
-      { text: 'تسجيل المصروفات يومياً لمدة 5 أيام دون انقطاع (Zero unlogged expenses)', dmg: 250, xp: 75 },
-      { text: 'الالتزام بصلاة الفجر في وقتها 7 أيام متتالية (Morning Anchor)', dmg: 250, xp: 75 },
-      { text: 'إتمام 5 جلسات كتابة إنجليزية على Write & Improve (كسر حاجز 33 A2)', dmg: 250, xp: 75 },
-      { text: 'إنجاز 100% من مهام الأسبوع الأساسية قبل ريسيت الجمعة', dmg: 250, xp: 75 }
+      { text: 'Log expenses daily for 5 straight days (zero unlogged expenses)', dmg: 250, xp: 75 },
+      { text: 'Fajr prayer on time for 7 straight days (morning anchor)', dmg: 250, xp: 75 },
+      { text: 'Complete 5 English writing sessions on Write & Improve (break the A2 wall)', dmg: 250, xp: 75 },
+      { text: 'Clear 100% of core weekly missions before the Friday reset', dmg: 250, xp: 75 }
     ]
   },
   {
     id: 'wb2',
     rank: 'A-RANK GATE',
     name: 'Gate of Fog: The CAPI Archon',
-    titleAr: 'حارس بيانات التتبع والتحويلات الرقمية',
+    titleAr: 'Guardian of Tracking & Conversion Data',
     hp: 1200,
     avatar: 'assets/shadows/char2.jpg',
-    lore: 'حارس غامض يختبر دقتك الهندسية في ربط Meta Conversions API وتتبع الأحداث بدقة تتجاوز 7.0 EMQ.',
+    lore: 'A mysterious guardian testing your precision in wiring Meta Conversions API and event tracking beyond 7.0 EMQ.',
     reward: 400,
     phases: [
-      { text: 'التحقق من تتبع Meta Pixel و CAPI واختبار Deduplication في Events Manager', dmg: 300, xp: 75 },
-      { text: 'مراجعة وتوثيق أحداث التحويل المخصصة (Custom Events) في GA4', dmg: 300, xp: 75 },
-      { text: 'بناء شيت متكامل لتوزيع الميزانيات وتوقع الـ CPL و ROAS لكل حملة', dmg: 300, xp: 75 },
-      { text: 'نشر دراسة حالة فنية حول حل مشكلات التتبع في الإعلانات المحلية والدولية', dmg: 300, xp: 75 }
+      { text: 'Verify Meta Pixel + CAPI tracking and test deduplication in Events Manager', dmg: 300, xp: 75 },
+      { text: 'Review and document custom conversion events in GA4', dmg: 300, xp: 75 },
+      { text: 'Build a full budget-allocation sheet forecasting CPL and ROAS per campaign', dmg: 300, xp: 75 },
+      { text: 'Publish a technical case study on solving ad tracking problems locally and remotely', dmg: 300, xp: 75 }
     ]
   },
   {
     id: 'wb3',
     rank: 'A-RANK GATE',
     name: 'Gate of Ice: The ATS Dreadnought',
-    titleAr: 'فلتر التوظيف الاحترافي الصارم (الروبوت الأوتوماتيكي)',
+    titleAr: 'The Strict ATS Gatekeeper',
     hp: 1200,
     avatar: 'assets/shadows/char3.jpg',
-    lore: 'درع رقمي متجمد يستبعد السير الذاتية الضعيفة. يجب أن تثبت جاهزية سيرتك لاجتياز أنظمة الفرز لدى الشركات المصرية والجهات التي توظف عن بُعد.',
+    lore: 'A frozen digital shield that rejects weak CVs. Prove your CV can pass screening systems at Egyptian and remote employers.',
     reward: 450,
     phases: [
-      { text: 'تحديث الـ CV الإنجليزي ومطابقته لكلمات ATS في 3 وظائف مصرية أو عن بُعد', dmg: 300, xp: 75 },
-      { text: 'حصر وتوثيق 5 وكالات تسويق مصرية أو شركات توظف عن بُعد (قاعدة بيانات الفرص)', dmg: 300, xp: 75 },
-      { text: 'ممارسة 3 إجابات للمقابلات باللغة الإنجليزية بصوت عالٍ وتسجيلها', dmg: 300, xp: 75 },
-      { text: 'التفاعل وبناء تواصل احترافي مع 3 مديري تسويق أو أصحاب أعمال في مصر أو شركات عن بُعد على LinkedIn', dmg: 300, xp: 75 }
+      { text: 'Update the English CV and match ATS keywords for 3 Egyptian or remote roles', dmg: 300, xp: 75 },
+      { text: 'Catalogue 5 Egyptian agencies or remote employers (opportunity database)', dmg: 300, xp: 75 },
+      { text: 'Practice 3 interview answers in English out loud and record them', dmg: 300, xp: 75 },
+      { text: 'Connect professionally with 3 marketing managers or business owners on LinkedIn', dmg: 300, xp: 75 }
     ]
   },
   {
     id: 'wb4',
     rank: 'S-RANK GATE',
     name: 'Gate of Shadows: The Zero-Income Beast',
-    titleAr: 'وحش الركود المالي والمبيعات الصفرية',
+    titleAr: 'Beast of Financial Stagnation & Zero Sales',
     hp: 1500,
     avatar: 'assets/shadows/char4.jpg',
-    lore: 'وحش شرس يحبس قدرتك على تحقيق دخل مستقل. الحل الوحيد هو تقديم عروض حقيقية وجلب أول تدفق مالي.',
+    lore: 'A savage beast locking away your independent income. The only key: real offers and your first cash flow.',
     reward: 500,
     phases: [
-      { text: 'صياغة وإرسال 3 عروض مراجعة إعلانات (Meta Audit) لبيزنس محلي', dmg: 375, xp: 75 },
-      { text: 'نشر خدمة متخصصة واحدة على موقع مستقل أو خمسات مع نماذج سابقة', dmg: 375, xp: 75 },
-      { text: 'تحصيل 100 جنيه أو أكثر من أي عمل حر أو استشارة إعلانية سريعة', dmg: 375, xp: 75 },
-      { text: 'حساب ميزانية مدرج الطوارئ (Runway) ومصروفات الشهر بدقة في الكالندر', dmg: 375, xp: 75 }
+      { text: 'Write and send 3 Meta Ads audit offers to local businesses', dmg: 375, xp: 75 },
+      { text: 'Publish one specialized service on Mostaql or Khamsat with past samples', dmg: 375, xp: 75 },
+      { text: 'Collect EGP 100 or more from any freelance work or quick ads consultation', dmg: 375, xp: 75 },
+      { text: 'Calculate your emergency runway and monthly expenses precisely in the calendar', dmg: 375, xp: 75 }
     ]
   },
   {
     id: 'wb5',
     rank: 'A-RANK GATE',
     name: 'Gate of Fire: The Creative Wyrm',
-    titleAr: 'تنين التكرار الإعلاني وضعف الابتكار',
+    titleAr: 'Dragon of Ad Repetition & Weak Creative',
     hp: 1200,
     avatar: 'assets/shadows/char5.jpg',
-    lore: 'تنين ناري يحرق الميزانيات بالإعلانات التقليدية. التغلب عليه يتطلب زوايا إبداعية مبتكرة وفيديوهات UGC قوية.',
+    lore: 'A fire dragon burning budgets with copycat ads. Defeat it with fresh creative angles and strong UGC video.',
     reward: 400,
     phases: [
-      { text: 'كتابة 3 سكريبتات إعلانية بزوايا مختلفة (ألم مباشر، إثبات اجتماعي، عرض محدود)', dmg: 300, xp: 75 },
-      { text: 'مونتاج فيديو إعلاني قصير كامل على CapCut مع ترجمة ديناميكية وتأثيرات', dmg: 300, xp: 75 },
-      { text: 'تحليل 5 إعلانات ناجحة للمنافسين في مكتبة إعلانات Meta في السوق المصري', dmg: 300, xp: 75 },
-      { text: 'تصميم قالبين كاروسيل (Carousel) تفاعلية قابلة للنشر على Canva Pro', dmg: 300, xp: 75 }
+      { text: 'Write 3 ad scripts from different angles (direct pain, social proof, limited offer)', dmg: 300, xp: 75 },
+      { text: 'Edit one complete short ad video on CapCut with dynamic captions and effects', dmg: 300, xp: 75 },
+      { text: 'Analyze 5 winning competitor ads in the Meta Ad Library for the Egyptian market', dmg: 300, xp: 75 },
+      { text: 'Design 2 publishable interactive carousel templates on Canva', dmg: 300, xp: 75 }
     ]
   },
   {
     id: 'wb6',
     rank: 'S-RANK GATE',
     name: 'Gate of Iron: The Sovereign\'s Discipline',
-    titleAr: 'محاكمة السيادة والانضباط الذاتي المطلق',
+    titleAr: 'Trial of Sovereignty & Absolute Self-Discipline',
     hp: 1500,
     avatar: 'assets/shadows/char6.jpg',
-    lore: 'الاختبار الأسمى لمن يريد حكم جيش الظلال. لا مجال للأعذار: انضباط بدني، ذهني، ومالي كامل.',
+    lore: 'The ultimate test for whoever would command the Shadow Army. No excuses: full physical, mental and financial discipline.',
     reward: 500,
     phases: [
-      { text: 'الالتزام التام بالتمارين المنزلية (4 من 4 جلسات) دون أي تفويت', dmg: 375, xp: 75 },
-      { text: 'شرب 2 لتر ماء يومياً لمدة 7 أيام متتالية (تحسين الهيدريشن)', dmg: 375, xp: 75 },
-      { text: 'الالتزام بـ 30 دقيقة بدون هاتف بعد الاستيقاظ وقبل النوم طوال الأسبوع', dmg: 375, xp: 75 },
-      { text: 'تحقيق معدل إنجاز 100% في جميع المهام الأسبوعية النشطة', dmg: 375, xp: 75 }
+      { text: 'Complete all home workouts (4 of 4 sessions) with zero misses', dmg: 375, xp: 75 },
+      { text: 'Drink 2 liters of water daily for 7 straight days (hydration upgrade)', dmg: 375, xp: 75 },
+      { text: '30 phone-free minutes after waking and before sleep, all week', dmg: 375, xp: 75 },
+      { text: 'Hit 100% completion across all active weekly missions', dmg: 375, xp: 75 }
     ]
   }
 ];
@@ -534,41 +534,41 @@ const DIFFICULTY_LEVELS = [
     level: 1,
     name: 'Normal',
     badge: 'LEVEL 1 — NORMAL',
-    titleAr: 'المستوى 1 — عادي (تأسيس الاستمرارية)',
-    targetTasks: '3–5 مهام يومية',
-    avgDuration: '15–25 دقيقة لكل مهمة',
+    titleAr: 'Level 1 — Normal (build consistency)',
+    targetTasks: '3-5 daily missions',
+    avgDuration: '15-25 min per mission',
     desc: 'Manageable, sustainable workload focused on building unbreakable consistency without burnout or overwhelm.',
-    descAr: 'مهام واضحة، متوازنة، غير مجهدة، تبني الروتين المستدام دون أي ضغط أو تعقيد.'
+    descAr: 'Clear, balanced, low-strain missions that build a sustainable routine with no pressure.'
   },
   {
     level: 2,
     name: 'Developing',
     badge: 'LEVEL 2 — DEVELOPING',
-    titleAr: 'المستوى 2 — متطور (توسيع المهارات)',
-    targetTasks: '4–6 مهام يومية',
-    avgDuration: '25–35 دقيقة لكل مهمة',
+    titleAr: 'Level 2 — Advanced (expand skills)',
+    targetTasks: '4-6 daily missions',
+    avgDuration: '25-35 min per mission',
     desc: 'Deeper practice sessions, small working automations, and expanded English speaking drills.',
-    descAr: 'جلسات أطول، تدريبات عملية ملموسة، وتحسين البورتفوليو وبناء أتمتة بسيطة.'
+    descAr: 'Longer sessions, practical drills, portfolio upgrades and simple automation.'
   },
   {
     level: 3,
     name: 'Advanced',
     badge: 'LEVEL 3 — ADVANCED',
-    titleAr: 'المستوى 3 — متقدم (مشاريع احترافية)',
-    targetTasks: '5–7 مهام يومية',
-    avgDuration: '30–45 دقيقة لكل مهمة',
+    titleAr: 'Level 3 — Expert (professional projects)',
+    targetTasks: '5-7 daily missions',
+    avgDuration: '30-45 min per mission',
     desc: 'Full portfolio case studies, structured content publishing, and integrated multi-agent workflows.',
-    descAr: 'مشاريع متكاملة، محاكاة مقابلات كاملة بالإنجليزي، محتوى منشور، وأتمتة شاملة.'
+    descAr: 'Full projects, complete English mock interviews, published content and full automation.'
   },
   {
     level: 4,
     name: 'Elite',
     badge: 'LEVEL 4 — ELITE',
-    titleAr: 'المستوى 4 — نخبوي (قيادة واستقلالية)',
-    targetTasks: '6–8 مهام يومية (سقف صارم: 10 كحد أقصى)',
-    avgDuration: '40–60 دقيقة لكل مهمة',
+    titleAr: 'Level 4 — Elite (leadership & independence)',
+    targetTasks: '6-8 daily missions (hard cap: 10 max)',
+    avgDuration: '40-60 min per mission',
     desc: 'High-impact sovereign execution, complete automation systems, and major career milestones.',
-    descAr: 'إدارة استراتيجية متقدمة، إنتاج مستقل، وأنظمة أتمتة كاملة.'
+    descAr: 'Strategic management, independent production and complete automation systems.'
   }
 ];
 
@@ -582,9 +582,9 @@ const BOSSES = [
     id: 'b1',
     raidId: 'raid_business_strategy',
     name: 'SIDE RAID — Agency Foundations (unlock after first income)',
-    nameAr: 'غارة الزعيم الأولى — إتقان استراتيجية الأعمال والقيادة',
+    nameAr: 'Boss Raid 1 — Business Strategy & Leadership Mastery',
     desc: 'Agency infrastructure comes AFTER first income. Client acquisition first - this raid unlocks once the Main Raid pays.',
-    descAr: 'تطوير التفكير التجاري من خلال التعلم العملي عن بُعد في التمويل والاستراتيجية والمبيعات والتشغيل والقيادة أثناء العمل من مصر.',
+    descAr: 'Build business thinking through practical remote learning in finance, strategy, sales, operations and leadership while working from Egypt.',
     xp: 75,
     reward: 1000,
     stages: [
@@ -606,15 +606,15 @@ const BOSSES = [
     id: 'b5',
     raidId: 'raid_egypt_remote',
     name: 'MAIN RAID — First Income: Job + First Client (EGP 20-30k to 50k)',
-    nameAr: 'غارة الزعيم الثانية — اختراق الدخل والعمل عن بُعد من مصر',
+    nameAr: 'Boss Raid 2 — Income Breakthrough & Remote Work from Egypt',
     desc: 'THE main quest: land an EGP 20,000-30,000/mo role and/or first paid client, then build collected income to 30,000-50,000 EGP/mo from Egypt.',
-    descAr: 'تحديد الخدمات والأسعار، جذب عملاء يدفعون في مصر، وبناء مصدر دخل مستقر من العمل عن بُعد.',
+    descAr: 'Define services and pricing, win paying clients in Egypt, and build a stable remote income source.',
     xp: 175,
     reward: 3000,
     stages: [
-      { id: 'stage1', name: 'Stage 1: Positioning & Offer Design', nameAr: 'المرحلة 1: تحديد التخصص والعروض', active: true, stepsRange: [0, 4] },
-      { id: 'stage2', name: 'Stage 2: Egyptian Client Acquisition Sprint', nameAr: 'المرحلة 2: اكتساب العملاء في السوق المصري', active: false, stepsRange: [5, 9] },
-      { id: 'stage3', name: 'Stage 3: Recurring Revenue & Remote Expansion', nameAr: 'المرحلة 3: الدخل المتكرر والتوسع عن بُعد', active: false, stepsRange: [10, 15] }
+      { id: 'stage1', name: 'Stage 1: Positioning & Offer Design', nameAr: 'Stage 1: Positioning & Offer Design', active: true, stepsRange: [0, 4] },
+      { id: 'stage2', name: 'Stage 2: Egyptian Client Acquisition Sprint', nameAr: 'Stage 2: Egyptian Client Acquisition Sprint', active: false, stepsRange: [5, 9] },
+      { id: 'stage3', name: 'Stage 3: Recurring Revenue & Remote Expansion', nameAr: 'Stage 3: Recurring Revenue & Remote Expansion', active: false, stepsRange: [10, 15] }
     ],
     steps: [
       'Define one primary service offer: Meta Ads lead generation and campaign optimization',
@@ -639,9 +639,9 @@ const BOSSES = [
     id: 'b3',
     raidId: 'raid_content',
     name: 'SIDE RAID — Content & Personal Brand',
-    nameAr: 'غارة الزعيم الثالثة — صناعة المحتوى وبناء الحضور الرقمي',
+    nameAr: 'Boss Raid 3 — Content Creation & Digital Presence',
     desc: 'Build an authentic, high-converting content presence across LinkedIn, YouTube, and short-form video without overwhelm.',
-    descAr: 'بناء حضور رقمي قوي كصانع محتوى في التسويق الإعلاني ونمو البيزنس، من الفكرة والسكريبت حتى المونتاج والنشر المستدام.',
+    descAr: 'Build a strong digital presence as an ads-marketing and business-growth creator, from idea and script to editing and consistent publishing.',
     xp: 60,
     reward: 800,
     stages: [
@@ -665,9 +665,9 @@ const BOSSES = [
     id: 'b4',
     raidId: 'raid_automation',
     name: 'SIDE RAID — Practical AI Automation',
-    nameAr: 'غارة الزعيم الرابعة — أتمتة الذكاء الاصطناعي العملية',
+    nameAr: 'Boss Raid 4 — Practical AI Automation',
     desc: 'Build practical, real-world AI automation systems that multiply professional output and client leverage.',
-    descAr: 'بناء أنظمة وأتمتة عملية حقيقية بالذكاء الاصطناعي لرفع الإنتاجية، معالجة البيانات، وإدارة الإعلانات بكفاءة عالية.',
+    descAr: 'Build real AI systems and automations that raise productivity, process data and manage ads efficiently.',
     xp: 75,
     reward: 900,
     stages: [
@@ -704,7 +704,7 @@ const RANKS = [
    --------------------------------------------------------------- */
 const ASSESSMENT = [
   {title:'What is genuinely strong',
-   body:'You are not a beginner pretending to be experienced \u2014 you are experienced and underselling it. TL 171,000 managed, 11,406 leads, 27 concurrent programs, and a documented CPL recovery from 130.62 to 50.79. Most people applying for media buyer roles in Egypt cannot show a recovery case study. You can. Your CV and portfolio are already better than the average applicant\'s.'},
+   body:'You are not a beginner pretending to be experienced \u2014 you are experienced and underselling it. TL 170,000+ managed, 11,406 leads, 27 concurrent programs, and a documented CPL recovery from 130.62 to 50.79. Most people applying for media buyer roles in Egypt cannot show a recovery case study. You can. Your CV and portfolio are already better than the average applicant\'s.'},
   {title:'Your English, measured properly',
    body:'EF SET scored all four skills separately. This is the most useful thing you have learned about yourself this year:\n\nLISTENING 63 \u2014 C1 Advanced. You understand extended speech, films, idiomatic expressions. This is a genuinely strong skill and it is the reason you believed your English was fine. It is \u2014 one part of it.\n\nSPEAKING 50 \u2014 B1. One point from B2. Closer than you thought.\n\nREADING 48 \u2014 B1. Three points from B2.\n\nWRITING 33 \u2014 A2 Elementary. This is the problem. It is a full two levels below your listening.\n\nAverage 49, which reads as B1. But you are not a uniform B1. You are a C1 listener wearing a B1 label because of one skill.\n\nThe math: raise writing from 33 to 43 and your average hits 51. That is B2. One skill. Ten points.'},
   {title:'What is actually blocking you',
@@ -774,13 +774,13 @@ const GUIDE_PHRASES = [
   "A C1 listener with A2 writing. Close that one gap and the whole picture changes.",
 
   /* --- about consistency and streaks --- */
-  "434 days. You already proved you can do this. Point it at something that matters.",
+  "You have kept streaks before. You already proved you can do this. Point it at something that matters.",
   "You showed up yesterday. That is already more than most people manage.",
   "The streak is not a number. It is evidence.",
   "Miss a day and you lose a day. Miss a week and you lose the habit.",
 
   /* --- about work and money --- */
-  "You managed TL 171,000 and 11,406 leads. You are not a beginner. Start acting like the professional you already are.",
+  "You managed TL 170,000+ and 11,406 leads. You are not a beginner. Start acting like the professional you already are.",
   "Your CV is stronger than you think. The problem is that nobody knows it exists yet.",
   "Two months without income is not a failure. It is a deadline.",
   "The agency does not start when you register it. It starts the day you decide.",
@@ -1020,6 +1020,63 @@ const EVENT_PHRASES = {
 /* ---------------------------------------------------------------------
    GENERAL MOTIVATION \u2014 100+ lines for random rotation.
    --------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------
+   JIN-WOO WISDOM — v2 expansion. Original lines in his voice:
+   cold, direct, earned. Context pools wired in smartPhrase().
+   --------------------------------------------------------------------- */
+const WISDOM_PHRASES = [
+  "Strength is not given. It is taken, one cleared quest at a time.",
+  "The weak wait for permission. The strong open the gate themselves.",
+  "Fear is a signal, not a stop sign. Walk through it.",
+  "You do not rise to your goals. You fall to your daily quest.",
+  "A hunter who trains only when motivated is prey with a schedule.",
+  "Excuses are just fear wearing a polite face.",
+  "The dungeon does not care about your mood. Clear it anyway.",
+  "Every level you want is hiding behind work you keep postponing.",
+  "Comfort is the slowest form of defeat.",
+  "Do not pray for an easier gate. Train for a stronger hunter.",
+  "Your shadow grows every time you keep a promise to yourself.",
+  "Talent opens the first gate. Discipline clears the rest.",
+  "The System rewards the hunter who shows up on the ugly days.",
+  "One honest hour beats ten hours of planning to start.",
+  "You are not tired. You are untrained for this weight. Train.",
+  "A missed day is data. A missed week is a decision.",
+  "The monarch was once the weakest hunter in the room. Remember that.",
+  "Stop asking if you are ready. Readiness is built inside the gate.",
+  "Your future income is a boss with a health bar. Chip it daily.",
+  "Clients do not buy potential. They buy proof. Build proof.",
+  "The market is a dungeon. Enter it every day or someone else loots it.",
+  "Speak the English badly today so you can speak it well in the interview.",
+  "Nobody claps for the grind. The results will speak in your place.",
+  "Rest like a hunter: deliberately, then back into the gate.",
+  "The streak is not the goal. The streak is the weapon.",
+  "Small damage every day kills any boss. That is the whole secret.",
+  "You cannot level up in a gate you refuse to enter.",
+  "Write the offer. Send the message. The worst answer is silence, and silence costs nothing.",
+  "Your agency will not be built by a logo. It will be built by the first client who pays.",
+  "Cairo is your starting zone, not your ceiling.",
+  "The System does not need you perfect. It needs you present.",
+  "Arise is not a word. It is what you do after every fall."
+];
+const MORNING_PHRASES = [
+  "A new gate has opened, Hunter. Six missions. Clear them before midnight.",
+  "Morning. The Daily Quest is already written. Begin with the income mission.",
+  "You woke up. That means the System still has plans for you. Move.",
+  "First mission before the phone eats your morning. Choose strength."
+];
+const NIGHT_PHRASES = [
+  "The day is closing. Whatever remains uncleared, face it honestly, then sleep like a hunter.",
+  "Night report, Hunter: count what you cleared, not what you missed. Tomorrow the gate reopens.",
+  "Rest now. A monarch who never sleeps makes mistakes no shadow can fix.",
+  "Before sleep, one honest look at the quest log. Then lights out."
+];
+const STREAK_DANGER_PHRASES = [
+  "Your streak is bleeding, Hunter. One mission — any mission — stops it.",
+  "Hours left, nothing cleared. The System is patient. The streak is not.",
+  "Do not let a whole chain die for one lazy evening. Clear one quest. Now."
+];
+
 const GENERAL_PHRASES = [
   "The System is always watching.",
   "You are the protagonist of your own story.",
@@ -2168,10 +2225,10 @@ const KNOWLEDGE_BASE_DATA = [
     readTime: '4 min',
     summary: 'Step-by-step SOP for generating high-converting Arabic video creatives in under 20 minutes.',
     content: `### 1. Scripting (Direct-Response Formula)
-- **Seconds 0-3 (The Hook):** Visual surprise + problem callout ("بتصرف ميزانية إعلاناتك ومش بتشوف مبيعات حقيقية؟").
+- **Seconds 0-3 (The Hook):** Visual surprise + problem callout ("Spending your ad budget and seeing no real sales?").
 - **Seconds 4-15 (Agitation & Insight):** Explain why ordinary tactics fail (algorithm changes, high CPL).
 - **Seconds 16-35 (The Solution & Proof):** Introduce the offer, show verified dashboard numbers.
-- **Seconds 36-45 (Call to Action):** Low-friction command ("اضغط على الرابط وسجل الآن").
+- **Seconds 36-45 (Call to Action):** Low-friction command ("Tap the link and register now").
 
 ### 2. Audio & Avatar Assembly
 - Voice: ElevenLabs Arabic model (Deep, confident, natural inflection).
@@ -2190,7 +2247,7 @@ const KNOWLEDGE_BASE_DATA = [
 **English Script:**
 "I am Hadi Essam, a Performance Marketing and Social Media Specialist with over 14 months of hands-on paid media experience managing cross-channel campaigns.
 
-In my recent tenure at IRA Academy, I had full operational responsibility for managing paid advertising across 27 distinct educational programs. During that period, I managed over 171,000 Turkish Liras in ad spend, delivering 11,406 qualified leads at an exceptionally lean blended Cost Per Lead of 15.06 TL across 5 brand pages.
+In my recent tenure at IRA Academy, I had full operational responsibility for managing paid advertising across 27 distinct educational programs. During that period, I managed over 170,000 Turkish Liras in ad spend, delivering 11,406 Instant Form leads (around 4,000 sales-qualified) at an exceptionally lean blended Cost Per Lead of 15.06 TL across 5 brand pages.
 
 My core edge is combining technical attribution—like server-side CAPI and GA4 funnel tracking—with creative direct-response copy that converts cold Arab audiences.
 
@@ -2228,35 +2285,35 @@ I am looking to bring this exact data-driven execution and budget efficiency to 
    - No location-based gate for remote work or job applications
    --------------------------------------------------------------- */
 const DAILY_MISSIONS_POOL = [
-  { id: 'm_read_30', name: 'اقرأ لمدة 30 دقيقة (Read 30 min)', sub: 'Reading', stat: 'selfdev', xp: 15, duration: '30 min', priority: 'medium', steps: ['1. Open a marketing, mindset, or business book.', '2. Read focused for 30 minutes without distractions.', '3. Note 1 actionable takeaway.'] },
-  { id: 'm_eng_60', active: false, name: 'تعلّم الإنجليزية لمدة 60 دقيقة (Learn English 60 min)', sub: 'English', stat: 'selfdev', xp: 30, duration: '60 min', priority: 'high', steps: ['1. Practice writing, speaking, or grammar for 60 min total.', '2. Review today\'s 15 Vocabulary words.', '3. Speak key phrases out loud.'] },
-  { id: 'm_skill_30', name: 'مارس مهارة لمدة 30 دقيقة (Practice Core Skill 30 min)', sub: 'Skills', stat: 'skills', xp: 20, duration: '30 min', priority: 'medium', steps: ['1. Pick one high-income skill (Excel, Canva, CapCut, Meta Ads).', '2. Practice hands-on for 30 minutes.', '3. Save your work sample.'] },
-  { id: 'm_course_45', name: 'ادرس في الكورس لمدة 30 دقيقة (Study Course 30 min)', sub: 'Learning', stat: 'selfdev', xp: 20, duration: '30 min', priority: 'high', steps: ['1. Open Bassem School or your active certification track.', '2. Complete 30 minutes of focused study.', '3. Summarize the core lesson in 3 bullets.'] },
-  { id: 'm_workout_20', name: 'تمرّن لمدة 20 دقيقة (Workout 20 min)', sub: 'Health', stat: 'health', xp: 20, duration: '20 min', priority: 'high', steps: ['1. Warm up 2 minutes.', '2. Complete 3–4 bodyweight/cardio rounds.', '3. Log session in Health & Recovery.'] },
-  { id: 'm_write_30', name: 'اكتب بالإنجليزية لمدة 30 دقيقة (Write 30 min)', sub: 'English', stat: 'selfdev', xp: 25, duration: '30 min', priority: 'high', steps: ['1. Write 200+ words on a B1/B2 topic or case study.', '2. Check grammar and clarity.', '3. Read the final text aloud once.'] },
-  { id: 'm_review_20', name: 'راجع ما تعلمته لمدة 20 دقيقة (Review Notes 20 min)', sub: 'Learning', stat: 'selfdev', xp: 15, duration: '20 min', priority: 'medium', steps: ['1. Revisit recent study notes or vocabulary.', '2. Test yourself without looking at answers.', '3. Mark key gaps to fix tomorrow.'] },
-  { id: 'm_project_45', name: 'اعمل على مشروعك لمدة 30 دقيقة (Project Work 30 min)', sub: 'Projects', stat: 'career', xp: 25, duration: '30 min', priority: 'high', steps: ['1. Pick the top pending deliverable on your portfolio or brand.', '2. Execute uninterrupted deep work for 30 minutes.', '3. Commit or save progress.'] },
-  { id: 'm_speak_20', name: 'Speaking للانترفيو — سجّل إجابتين (Interview Speaking 20 min)', sub: 'English', stat: 'selfdev', xp: 20, duration: '20 min', priority: 'high', steps: ['1. Record 2 minutes explaining a marketing metric or campaign.', '2. Play back and spot pronunciation errors.', '3. Re-record smoothly without hesitation.'] },
-  { id: 'm_plan_10', active: false, name: 'رتّب مهام الغد لمدة 10 دقائق (Plan Tomorrow 10 min)', sub: 'Productivity', stat: 'discipline', xp: 10, duration: '10 min', priority: 'medium', steps: ['1. List tomorrow\'s Top 3 priorities.', '2. Block dedicated hours on your schedule.', '3. Clear tonight\'s desk.'] },
-  { id: 'm_capi_30', active: false, name: 'ادرس Meta CAPI لمدة 30 دقيقة (Study Meta CAPI 30 min)', sub: 'Skills', stat: 'skills', xp: 25, duration: '30 min', priority: 'high', steps: ['1. Review browser vs server-side tracking and deduplication.', '2. Study Event Match Quality parameters.', '3. Document setup steps clearly.'] },
-  { id: 'm_client_outreach_30', name: 'اكتساب عملاء — 3 لمسات مخصصة (Client Acquisition 30m)', sub: 'Client Acquisition', stat: 'money', xp: 30, duration: '30 min', priority: 'high', steps: ['1. Pick 3 qualified Egyptian/GCC prospects or follow-ups due today.', '2. Send 3 personalized touches (message, follow-up, or 1 tailored proposal) tied to a specific problem.', '3. Log each prospect and set the next follow-up date. Quality over volume.'] },
-  { id: 'm_apply_20', name: 'خط الوظائف مع بوني — 20 دقيقة (Job Pipeline 20 min)', sub: 'Career', stat: 'career', xp: 25, duration: '20 min', priority: 'high', steps: ['1. Check replies and interview invites from the 40+ applications already sent.', '2. Approve todays new-application round and decide any pending screening answers.', '3. Send follow-ups due today and log every response.'] },
-  { id: 'q_bassem_daily', name: 'ادرس في كورس باسم مجدي لمدة 30 دقيقة (Bassem School 30m)', sub: 'Learning', stat: 'career', xp: 20, duration: '30 min', priority: 'high', steps: ['1. Open Bassem School Raid curriculum.', '2. Watch and take notes for 30 minutes, then apply one idea.', '3. Check off finished lessons.'] },
-  { id: 'm_cv_30', active: false, name: 'حسّن السيرة الذاتية أو البورتفوليو لمدة 30 دقيقة (CV/Portfolio 30m)', sub: 'Career', stat: 'career', xp: 20, duration: '30 min', priority: 'medium', steps: ['1. Refine 2–3 quantified bullets (TL 170,000+ spend, 11,406 leads).', '2. Verify ATS formatting.', '3. Export clean PDF copy.'] },
-  { id: 'm_interview_20', name: 'تدرّب على أسئلة المقابلة بالإنجليزية لمدة 20 دقيقة (Interview Prep 20m)', sub: 'Career', stat: 'career', xp: 20, duration: '20 min', priority: 'high', steps: ['1. Answer: "How do you fix rising CPL & ad fatigue?" out loud.', '2. Use real IRA Academy numbers.', '3. Keep your answer crisp under 2 minutes.'] },
-  { id: 'm_casestudy_30', name: 'لخّص دراسة حالة حملة إعلانية لمدة 30 دقيقة (Case Study 30m)', sub: 'Projects', stat: 'career', xp: 25, duration: '30 min', priority: 'medium', steps: ['1. Pick one winning campaign (e.g. PhD or CPL Recovery).', '2. Write Problem -> Strategy -> Results.', '3. Attach screenshot proof.'] },
-  { id: 'm_vocab_15', active: false, name: 'تعلّم 15 كلمة إنجليزية جديدة اليوم (15 Daily Vocab)', sub: 'English', stat: 'selfdev', xp: 20, duration: '15 min', priority: 'medium', steps: ['1. Open Vocabulary tab.', '2. Listen and review all 15 words for today.', '3. Mark learned/mastered status.'] },
-  { id: 'm_analytics_25', name: 'حلل أرقام حملات أو ملف Excel لمدة 25 دقيقة (Analytics 25m)', sub: 'Skills', stat: 'skills', xp: 20, duration: '25 min', priority: 'medium', steps: ['1. Practice CPL, ROAS, and pivot calculations.', '2. Check tracking formulas.', '3. Identify 1 optimization rule.'] },
-  { id: 'm_ai_30', name: 'طبّق أداة ذكاء اصطناعي أو أتمتة لمدة 30 دقيقة (AI Workflow 30m)', sub: 'Skills', stat: 'skills', xp: 25, duration: '30 min', priority: 'medium', steps: ['1. Test 1 practical AI prompt or automation flow.', '2. Measure time saved.', '3. Save the working template.'] },
-  { id: 'm_walk_25', name: 'امشِ خارج البيت لمدة 25 دقيقة (Outdoor Walk 25m)', sub: 'Health', stat: 'health', xp: 15, duration: '25 min', priority: 'medium', steps: ['1. Leave screens behind or listen passively.', '2. Walk briskly for 25 minutes.', '3. Drink water afterward.'] },
-  { id: 'm_deepwork_60', active: false, name: 'ساعة تركيز عميق بدون هاتف (60 min Deep Work)', sub: 'Discipline', stat: 'discipline', xp: 25, duration: '60 min', priority: 'high', steps: ['1. Put phone in another room.', '2. Work on ONE single priority for 60 min.', '3. Do not check notifications until timer ends.'] },
-  { id: 'm_content_25', name: 'اكتب بوست LinkedIn أو سكريبت فيديو لمدة 25 دقيقة (Content 25m)', sub: 'Projects', stat: 'skills', xp: 20, duration: '25 min', priority: 'medium', steps: ['1. Pick 1 real lesson from performance marketing.', '2. Draft a strong hook + practical breakdown.', '3. Prepare visual or carousel slide note.'] },
-  { id: 'm_gads_30', name: 'لاب عملي: Google Ads / GA4 / TikTok — 30 دقيقة (Practical Lab 30m)', sub: 'Learning', stat: 'skills', xp: 25, duration: '30 min', priority: 'medium', steps: ['1. Rotate by weekday: Google Ads (build a mock Search campaign), GA4 (exploration on demo data), TikTok Ads Manager (walkthrough + 1 Spark concept).', '2. Hands-on only - build something, do not just watch.', '3. Note 1 thing you can now do that you could not yesterday.'] },
-  { id: 'm_network_15', name: 'تواصل مع زميل أو مدير تسويق لمدة 15 دقيقة (Networking 15m)', sub: 'Career', stat: 'relations', xp: 15, duration: '15 min', priority: 'low', steps: ['1. Engage thoughtfully on 2 industry posts.', '2. Send 1 genuine follow-up message.', '3. Build warm professional rapport.'] },
-  { id: 'm_expenses_15', active: false, name: 'راجع مصاريفك وسجّل اليوم لمدة 15 دقيقة (Expense Review 15m)', sub: 'Productivity', stat: 'money', xp: 15, duration: '15 min', priority: 'medium', steps: ['1. Open Expenses tab.', '2. Log every spend today accurately.', '3. Check monthly burn rate.'] },
-  { id: 'm_typing_15', active: false, name: 'تدرّب على الكتابة السريعة بالإنجليزية لمدة 15 دقيقة (Typing 15m)', sub: 'Skills', stat: 'selfdev', xp: 15, duration: '15 min', priority: 'low', steps: ['1. Open Keybr or Monkeytype.', '2. Focus on accuracy above 95%.', '3. Log current WPM.'] },
-  { id: 'm_podcast_20', active: false, name: 'اسمع بودكاست تسويق بالإنجليزية لمدة 20 دقيقة (Podcast 20m)', sub: 'Reading', stat: 'selfdev', xp: 15, duration: '20 min', priority: 'low', steps: ['1. Pick a marketing/growth episode from Podcasts tab.', '2. Listen at 1.0x speed.', '3. Summarize the main point in 2 sentences.'] },
-  { id: 'm_clean_15', active: false, name: 'رتّب المكتب والملفات لمدة 15 دقيقة (Workspace Cleanup 15m)', sub: 'Discipline', stat: 'discipline', xp: 15, duration: '15 min', priority: 'low', steps: ['1. Clear physical desk clutter.', '2. Organize desktop downloads and campaign folders.', '3. Reset environment for deep work.'] }
+  { id: 'm_read_30', name: 'Reading — 30 min', sub: 'Reading', stat: 'selfdev', xp: 15, duration: '30 min', priority: 'medium', steps: ['1. Open a marketing, mindset, or business book.', '2. Read focused for 30 minutes without distractions.', '3. Note 1 actionable takeaway.'] },
+  { id: 'm_eng_60', active: false, name: 'English Study — 60 min', sub: 'English', stat: 'selfdev', xp: 30, duration: '60 min', priority: 'high', steps: ['1. Practice writing, speaking, or grammar for 60 min total.', '2. Review today\'s 15 Vocabulary words.', '3. Speak key phrases out loud.'] },
+  { id: 'm_skill_30', name: 'Core Skill Practice — 30 min', sub: 'Skills', stat: 'skills', xp: 20, duration: '30 min', priority: 'medium', steps: ['1. Pick one high-income skill (Excel, Canva, CapCut, Meta Ads).', '2. Practice hands-on for 30 minutes.', '3. Save your work sample.'] },
+  { id: 'm_course_45', name: 'Course Study — 30 min', sub: 'Learning', stat: 'selfdev', xp: 20, duration: '30 min', priority: 'high', steps: ['1. Open Bassem School or your active certification track.', '2. Complete 30 minutes of focused study.', '3. Summarize the core lesson in 3 bullets.'] },
+  { id: 'm_workout_20', name: 'Workout — 20 min', sub: 'Health', stat: 'health', xp: 20, duration: '20 min', priority: 'high', steps: ['1. Warm up 2 minutes.', '2. Complete 3–4 bodyweight/cardio rounds.', '3. Log session in Health & Recovery.'] },
+  { id: 'm_write_30', name: 'English Writing — 30 min', sub: 'English', stat: 'selfdev', xp: 25, duration: '30 min', priority: 'high', steps: ['1. Write 200+ words on a B1/B2 topic or case study.', '2. Check grammar and clarity.', '3. Read the final text aloud once.'] },
+  { id: 'm_review_20', name: 'Review Notes — 20 min', sub: 'Learning', stat: 'selfdev', xp: 15, duration: '20 min', priority: 'medium', steps: ['1. Revisit recent study notes or vocabulary.', '2. Test yourself without looking at answers.', '3. Mark key gaps to fix tomorrow.'] },
+  { id: 'm_project_45', name: 'Project Work — 30 min', sub: 'Projects', stat: 'career', xp: 25, duration: '30 min', priority: 'high', steps: ['1. Pick the top pending deliverable on your portfolio or brand.', '2. Execute uninterrupted deep work for 30 minutes.', '3. Commit or save progress.'] },
+  { id: 'm_speak_20', name: 'Interview Speaking — record 2 answers (20 min)', sub: 'English', stat: 'selfdev', xp: 20, duration: '20 min', priority: 'high', steps: ['1. Record 2 minutes explaining a marketing metric or campaign.', '2. Play back and spot pronunciation errors.', '3. Re-record smoothly without hesitation.'] },
+  { id: 'm_plan_10', active: false, name: 'Plan Tomorrow — 10 min', sub: 'Productivity', stat: 'discipline', xp: 10, duration: '10 min', priority: 'medium', steps: ['1. List tomorrow\'s Top 3 priorities.', '2. Block dedicated hours on your schedule.', '3. Clear tonight\'s desk.'] },
+  { id: 'm_capi_30', active: false, name: 'Meta CAPI Study — 30 min', sub: 'Skills', stat: 'skills', xp: 25, duration: '30 min', priority: 'high', steps: ['1. Review browser vs server-side tracking and deduplication.', '2. Study Event Match Quality parameters.', '3. Document setup steps clearly.'] },
+  { id: 'm_client_outreach_30', name: 'Client Acquisition — 3 touches (30 min)', sub: 'Client Acquisition', stat: 'money', xp: 30, duration: '30 min', priority: 'high', steps: ['1. Pick 3 qualified Egyptian/GCC prospects or follow-ups due today.', '2. Send 3 personalized touches (message, follow-up, or 1 tailored proposal) tied to a specific problem.', '3. Log each prospect and set the next follow-up date. Quality over volume.'] },
+  { id: 'm_apply_20', name: 'Job Pipeline with Bonny — 20 min', sub: 'Career', stat: 'career', xp: 25, duration: '20 min', priority: 'high', steps: ['1. Check replies and interview invites from the 40+ applications already sent.', '2. Approve todays new-application round and decide any pending screening answers.', '3. Send follow-ups due today and log every response.'] },
+  { id: 'q_bassem_daily', name: 'Bassem School — 30 min', sub: 'Learning', stat: 'career', xp: 20, duration: '30 min', priority: 'high', steps: ['1. Open Bassem School Raid curriculum.', '2. Watch and take notes for 30 minutes, then apply one idea.', '3. Check off finished lessons.'] },
+  { id: 'm_cv_30', active: false, name: 'CV / Portfolio Polish — 30 min', sub: 'Career', stat: 'career', xp: 20, duration: '30 min', priority: 'medium', steps: ['1. Refine 2–3 quantified bullets (TL 170,000+ spend, 11,406 leads).', '2. Verify ATS formatting.', '3. Export clean PDF copy.'] },
+  { id: 'm_interview_20', name: 'Interview Prep — 20 min', sub: 'Career', stat: 'career', xp: 20, duration: '20 min', priority: 'high', steps: ['1. Answer: "How do you fix rising CPL & ad fatigue?" out loud.', '2. Use real IRA Academy numbers.', '3. Keep your answer crisp under 2 minutes.'] },
+  { id: 'm_casestudy_30', name: 'Campaign Case Study — 30 min', sub: 'Projects', stat: 'career', xp: 25, duration: '30 min', priority: 'medium', steps: ['1. Pick one winning campaign (e.g. PhD or CPL Recovery).', '2. Write Problem -> Strategy -> Results.', '3. Attach screenshot proof.'] },
+  { id: 'm_vocab_15', active: false, name: 'Daily Vocabulary — 15 words', sub: 'English', stat: 'selfdev', xp: 20, duration: '15 min', priority: 'medium', steps: ['1. Open Vocabulary tab.', '2. Listen and review all 15 words for today.', '3. Mark learned/mastered status.'] },
+  { id: 'm_analytics_25', name: 'Analytics Lab — 25 min', sub: 'Skills', stat: 'skills', xp: 20, duration: '25 min', priority: 'medium', steps: ['1. Practice CPL, ROAS, and pivot calculations.', '2. Check tracking formulas.', '3. Identify 1 optimization rule.'] },
+  { id: 'm_ai_30', name: 'AI Workflow — 30 min', sub: 'Skills', stat: 'skills', xp: 25, duration: '30 min', priority: 'medium', steps: ['1. Test 1 practical AI prompt or automation flow.', '2. Measure time saved.', '3. Save the working template.'] },
+  { id: 'm_walk_25', name: 'Outdoor Walk — 25 min', sub: 'Health', stat: 'health', xp: 15, duration: '25 min', priority: 'medium', steps: ['1. Leave screens behind or listen passively.', '2. Walk briskly for 25 minutes.', '3. Drink water afterward.'] },
+  { id: 'm_deepwork_60', active: false, name: 'Deep Work — 60 min, phone away', sub: 'Discipline', stat: 'discipline', xp: 25, duration: '60 min', priority: 'high', steps: ['1. Put phone in another room.', '2. Work on ONE single priority for 60 min.', '3. Do not check notifications until timer ends.'] },
+  { id: 'm_content_25', name: 'Content — LinkedIn post or video script (25 min)', sub: 'Projects', stat: 'skills', xp: 20, duration: '25 min', priority: 'medium', steps: ['1. Pick 1 real lesson from performance marketing.', '2. Draft a strong hook + practical breakdown.', '3. Prepare visual or carousel slide note.'] },
+  { id: 'm_gads_30', name: 'Practical Lab: Google Ads / GA4 / TikTok — 30 min', sub: 'Learning', stat: 'skills', xp: 25, duration: '30 min', priority: 'medium', steps: ['1. Rotate by weekday: Google Ads (build a mock Search campaign), GA4 (exploration on demo data), TikTok Ads Manager (walkthrough + 1 Spark concept).', '2. Hands-on only - build something, do not just watch.', '3. Note 1 thing you can now do that you could not yesterday.'] },
+  { id: 'm_network_15', name: 'Networking — 15 min', sub: 'Career', stat: 'relations', xp: 15, duration: '15 min', priority: 'low', steps: ['1. Engage thoughtfully on 2 industry posts.', '2. Send 1 genuine follow-up message.', '3. Build warm professional rapport.'] },
+  { id: 'm_expenses_15', active: false, name: 'Expense Review — 15 min', sub: 'Productivity', stat: 'money', xp: 15, duration: '15 min', priority: 'medium', steps: ['1. Open Expenses tab.', '2. Log every spend today accurately.', '3. Check monthly burn rate.'] },
+  { id: 'm_typing_15', active: false, name: 'English Typing — 15 min', sub: 'Skills', stat: 'selfdev', xp: 15, duration: '15 min', priority: 'low', steps: ['1. Open Keybr or Monkeytype.', '2. Focus on accuracy above 95%.', '3. Log current WPM.'] },
+  { id: 'm_podcast_20', active: false, name: 'Marketing Podcast — 20 min', sub: 'Reading', stat: 'selfdev', xp: 15, duration: '20 min', priority: 'low', steps: ['1. Pick a marketing/growth episode from Podcasts tab.', '2. Listen at 1.0x speed.', '3. Summarize the main point in 2 sentences.'] },
+  { id: 'm_clean_15', active: false, name: 'Workspace Cleanup — 15 min', sub: 'Discipline', stat: 'discipline', xp: 15, duration: '15 min', priority: 'low', steps: ['1. Clear physical desk clutter.', '2. Organize desktop downloads and campaign folders.', '3. Reset environment for deep work.'] }
 ];
 
 const INTELLIGENT_QUESTS_POOL = DAILY_MISSIONS_POOL;
@@ -2473,7 +2530,7 @@ const B1_B2_ENGLISH_TRACK = [
     ],
     feedbackCriteria: [
       'Time was strictly between 75 and 100 seconds.',
-      'Included exact metrics (14 months, 27 programs, TL 171,000 spend, 11,406 leads).',
+      'Included exact metrics (27 programs, TL 170,000+ spend, 11,406 leads).',
       'Sounded enthusiastic, professional, and clear.'
     ],
     commonTraps: [

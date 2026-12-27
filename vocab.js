@@ -1822,8 +1822,8 @@ function renderVocabQuizQuestion(){
         </div>
         <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:18px;">
           ${options.map(opt => `
-            <button class="btn" onclick="checkVocabQuizAnswer('${opt.w.replace(/'/g, "\\'")}')" style="text-align:right;direction:rtl;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(0,240,255,0.2);color:#f1f5f9;">
-              ${opt.ar}
+            <button class="btn" onclick="checkVocabQuizAnswer('${opt.w.replace(/'/g, "\\'")}')" style="text-align:left;font-size:.95rem;font-weight:600;line-height:1.45;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(0,240,255,0.2);color:#f1f5f9;">
+              ${opt.def}
             </button>
           `).join('')}
         </div>

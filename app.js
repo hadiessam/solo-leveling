@@ -1349,6 +1349,15 @@ function smartPhrase(){
   const done = av.filter(m => S.daily[m.id]).length;
   const pct = av.length ? done/av.length : 0;
 
+  /* streak in danger tonight outranks routine lines */
+  if(S.started && done === 0 && (S.streak || 0) >= 3 && hr >= 18 && typeof STREAK_DANGER_PHRASES !== 'undefined')
+    return pickLine(STREAK_DANGER_PHRASES);
+  /* morning / night voice */
+  if(hr >= 4 && hr < 10 && Math.random() < .4 && typeof MORNING_PHRASES !== 'undefined')
+    return pickLine(MORNING_PHRASES);
+  if(hr >= 22 && Math.random() < .4 && typeof NIGHT_PHRASES !== 'undefined')
+    return pickLine(NIGHT_PHRASES);
+
   /* away for a while? that outranks everything */
   if(S.lastActive){
     const gap = daysBetween(S.lastActive, dayKey());
@@ -1406,6 +1415,10 @@ function smartPhrase(){
   if(near && Math.random() < .3) return GUIDE_CONTEXT.bossNear;
 
   if(booksRead() === 0 && Math.random() < .2) return GUIDE_CONTEXT.bookWaiting;
+
+  /* wisdom pool shares the rotation with general lines */
+  if(typeof WISDOM_PHRASES !== 'undefined' && Math.random() < .45)
+    return pickLine(WISDOM_PHRASES);
 
   /* otherwise a random motivational line, avoiding an immediate repeat */
   const pool = GENERAL_PHRASES.length > 0 ? GENERAL_PHRASES : GUIDE_PHRASES;

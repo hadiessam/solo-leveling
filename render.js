@@ -393,15 +393,29 @@ function nextPhrase(silent){
   }
 }
 
+let guideTypeTimer = null;
 function showPhrase(){
   const t = $('gBubbleText');
   if(!t) return;
   const line = smartPhrase();
-  t.style.opacity = '0';
-  setTimeout(()=>{
-    t.textContent = line;
-    t.style.opacity = '1';
-  }, 220);
+  if(guideTypeTimer) clearInterval(guideTypeTimer);
+  t.style.opacity = '1';
+  /* System-window typewriter; instant if reduced motion preferred */
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    t.textContent = line; return;
+  }
+  let i = 0;
+  t.innerHTML = '<span class="cursor"></span>';
+  guideTypeTimer = setInterval(()=>{
+    i += 2;
+    if(i >= line.length){
+      clearInterval(guideTypeTimer); guideTypeTimer = null;
+      t.textContent = line;
+    } else {
+      t.textContent = line.slice(0, i);
+      const c = document.createElement('span'); c.className = 'cursor'; t.appendChild(c);
+    }
+  }, 24);
 }
 
 function popGuide(){
@@ -457,6 +471,9 @@ function drawHUD(){
   const analytics = (typeof XpEngine !== 'undefined' && XpEngine.getAnalytics) ? XpEngine.getAnalytics() : { today: 0, thisWeek: 0 };
 
   if($('bLevel'))  $('bLevel').textContent  = S.level || 1;
+  if($('heroLevel'))  $('heroLevel').textContent  = S.level || 1;
+  if($('heroRank'))   $('heroRank').textContent   = cur.name;
+  if($('heroStreak')) $('heroStreak').textContent = (S.streak || 0) + ' DAYS';
   if($('bXP'))     $('bXP').textContent     = (S.xp || 0).toLocaleString();
   if($('bStreak')) $('bStreak').textContent = S.streak || 0;
   if($('bQuests')) $('bQuests').textContent = S.qDone || 0;
@@ -1434,7 +1451,6 @@ function drawVocab(){
       +   '</div>'
       +   '<div class="vcPhonetic" style="font-size:0.8rem;color:var(--muted);font-style:italic;">' + esc(w.phonetic || '') + '</div>'
       + '</div>'
-      + '<div class="vcAr">' + esc(w.ar) + '</div>'
       + '<div class="vcDef">' + esc(w.def) + '</div>'
       + '<div class="vcEx">&ldquo;' + esc(w.ex) + '&rdquo;</div>'
       + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);flex-wrap:wrap;gap:8px;">'
@@ -1474,7 +1490,7 @@ function drawVocab(){
           return '<div class="vbRow ' + st + '">'
             + '<span class="vbWord">' + esc(w.w) + '</span>'
             + '<button class="speak-btn-mini" onclick="speakVocabWord(\'' + cleanW + '\')" style="background:transparent;border:none;color:var(--glow);cursor:pointer;font-size:0.8rem;padding:0 2px;">🔊</button>'
-            + '<span class="vbAr">' + esc(w.ar) + '</span>'
+            + '<span class="vbAr">' + esc((w.def || '').split(':')[0]) + '</span>'
             + (on ? '<span class="vbTick">' + ic('check',14) + '</span>' : '')
             + '</div>';
         }).join('')
@@ -1895,7 +1911,7 @@ const PORTALS = {
     id: 'dash',
     name: 'Command',
     icon: '⚡',
-    bg: 'assets/bg/bg-system-gate.jpg',
+    bg: 'assets/bg/bg-dashboard.jpg',
     tabs: [
       { id: 'dash', label: 'Dashboard' },
       { id: 'lifestatus', label: 'Overview' }
@@ -1905,7 +1921,7 @@ const PORTALS = {
     id: 'quests',
     name: 'Missions',
     icon: '⚔️',
-    bg: 'assets/bg/bg-system-gate.jpg',
+    bg: 'assets/bg/bg-daily.jpg',
     tabs: [
       { id: 'daily', label: 'Daily Missions' },
       { id: 'weekly', label: 'Weekly Missions' },
@@ -1928,7 +1944,7 @@ const PORTALS = {
     id: 'roadmap',
     name: 'Progress',
     icon: '🎯',
-    bg: 'assets/bg/bg-hunter.jpg',
+    bg: 'assets/bg/bg-daily.jpg',
     tabs: [
       { id: 'roadmap', label: 'Roadmap' },
       { id: 'projects', label: 'Projects' },
@@ -1953,7 +1969,7 @@ const PORTALS = {
     id: 'resources',
     name: 'System',
     icon: '💎',
-    bg: 'assets/bg/bg-vault.jpg',
+    bg: 'assets/bg/bg-shadow-realm.jpg',
     tabs: [
       { id: 'expenses', label: 'Expenses' },
       { id: 'journal', label: 'Journal' },
@@ -2022,7 +2038,7 @@ function switchTab(tabId, recordHistory = true){
     page.classList.toggle('active', page.id === cleanId);
   });
 
-  const bg = (PORTALS[ownerPortal] && PORTALS[ownerPortal].bg) || 'assets/bg/bg-system-gate.jpg';
+  const bg = (PORTALS[ownerPortal] && PORTALS[ownerPortal].bg) || 'assets/bg/bg-dashboard.jpg';
   if(!window.WorkspaceUI?.pages[cleanId]) setBG(bg);
 
   sfx('tab');

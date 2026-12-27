@@ -6,7 +6,7 @@
 const BASSEM_RAID_DEF = {
   "id": "bassem_school",
   "name": "Bassem School — AI Digital Marketing Mastery",
-  "nameAr": "مدرسة باسم مجدي — إتقان التسويق الرقمي وصناعة المحتوى بالذكاء الاصطناعي",
+  "nameAr": "Bassem Magdy School — Digital Marketing & AI Content Mastery",
   "rank": "S-RANK LEGENDARY",
   "type": "mastery_raid",
   "category": "Career / Marketing / Content / AI",
@@ -15,7 +15,7 @@ const BASSEM_RAID_DEF = {
     {
       "id": "phase1",
       "name": "Phase 1 — Digital Marketing Mastery",
-      "nameAr": "المرحلة الأولى — دليل تعلم وإتقان التسويق الرقمي",
+      "nameAr": "Phase 1 — Digital Marketing Mastery Guide",
       "desc": "End-to-end performance media buying and strategic digital marketing across Meta, Google, TikTok, Snapchat, LinkedIn, X, and GTM.",
       "courses": [
         {
@@ -282,7 +282,7 @@ const BASSEM_RAID_DEF = {
     {
       "id": "phase2",
       "name": "Phase 2 — Content Creation Mastery",
-      "nameAr": "المرحلة الثانية — دليل تعلم وصناعة المحتوى المرئي والرقمي",
+      "nameAr": "Phase 2 — Visual & Digital Content Creation Guide",
       "desc": "Visual storytelling, video production, lighting, OBS streaming, Filmora/CapCut desktop editing, and AI generative content tools.",
       "courses": [
         {
@@ -463,7 +463,7 @@ const BASSEM_RAID_DEF = {
     {
       "id": "phase3",
       "name": "Phase 3 — E-Commerce & Web Mastery",
-      "nameAr": "المرحلة الثالثة — التجارة الإلكترونية، المتاجر الرقمية وبرمجة المواقع",
+      "nameAr": "Phase 3 — E-commerce, Digital Stores & Web Development",
       "desc": "COD e-commerce with Taager & Easy Order, Shopify stores, Teachable courses, Vibe Coding, web programming, and hosting infrastructure.",
       "courses": [
         {

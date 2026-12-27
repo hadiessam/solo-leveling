@@ -4,7 +4,7 @@
    Bump CACHE when you change any file, otherwise the phone serves the old one.
    ===================================================================== */
 
-const CACHE   = 'solo-leveling-v55-system-overhaul';
+const CACHE   = 'solo-leveling-v56-gate-monarch';
 
 /* code + markup — these MUST always be fresh */
 const CORE = [
@@ -12,6 +12,7 @@ const CORE = [
   './index.html',
   './styles.css',
   './theme-system.css',
+  './theme-v2.css',
   './workspace_catalog.js',
   './workspace_model.js',
   './data.js',
