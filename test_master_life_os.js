@@ -94,7 +94,7 @@ filesToTest.forEach(file => {
 assert(!secretFound, 'No legacy JSONBin credential signature in active scripts');
 
 const swContent = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-assert(/const CACHE\s*=\s*'solo-leveling-v53-agency-release-2'/.test(swContent), 'Service Worker uses the v53 agency workspace cache');
+assert(/const CACHE\s*=\s*'solo-leveling-v55-system-overhaul'/.test(swContent), 'Service Worker uses the v53 agency workspace cache');
 assert(!swContent.includes('life_career.js') && !swContent.includes('life_brain.js'), 'Service Worker excludes removed career/brain modules');
 
 const manifestContent = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
@@ -322,7 +322,7 @@ day1Missions.slice(0, 3).forEach(m => {
   TaskEngine.toggleTask(m.id);
 });
 const xpAfter3 = S.xp;
-const expectedPartialPenalty = day1Missions.slice(3).reduce((sum, m) => sum + ((m.xp || 20) * 2), 0);
+const expectedPartialPenalty = 0; // grace rule: 3/6 cleared = no penalty
 assert(S.dailyHistory['2026-11-12'].missionsCompleted === 3 && S.dailyHistory['2026-11-12'].activeDay === true, 'Scenario 8: 3/6 marked completed and Active Day = true');
 
 // Scenario 6: Advance Cairo clock past midnight while app stays open & run rollover
@@ -330,7 +330,7 @@ mockedCairoNow = new Date('2026-11-13T00:01:00+02:00');
 const rollMidnight = TaskEngine.processDailyRollover({ quiet: true });
 assert(rollMidnight.rolledOver === true && rollMidnight.newDate === '2026-11-13', 'Scenario 6: Midnight clock change automatically triggers rollover without refresh');
 assert(rollMidnight.activeDay === true && rollMidnight.streak >= 5, `Scenario 8: Streak preserved on 3/6 day (${rollMidnight.streak})`);
-assert(rollMidnight.totalPenaltyXP === expectedPartialPenalty, `Scenario 8: Exact -2x penalty deducted for 3 missed missions (${rollMidnight.totalPenaltyXP} === ${expectedPartialPenalty})`);
+assert(rollMidnight.totalPenaltyXP === expectedPartialPenalty, `Scenario 8: Grace rule waives penalty at 50% cleared (${rollMidnight.totalPenaltyXP} === ${expectedPartialPenalty})`);
 assert(S.xp === Math.max(0, xpAfter3 - expectedPartialPenalty), 'Scenario 8: S.xp equals pre-midnight XP minus missed penalties');
 
 // Scenario 7: Idempotency (calling rollover again on same Cairo date does nothing)
@@ -341,12 +341,12 @@ assert(S.xp === xpRightAfterMidnight, 'Scenario 7: Zero extra penalty or reset o
 
 // Scenario 9: Zero missions completed on 2026-11-13 -> rollover to 2026-11-14 (closed overnight)
 const day2Missions = TaskEngine.getDailyMissions('2026-11-13');
-const expectedFullPenalty = day2Missions.reduce((sum, m) => sum + ((m.xp || 20) * 2), 0);
+const expectedFullPenalty = day2Missions.reduce((sum, m) => sum + (m.xp || 20), 0);
 mockedCairoNow = new Date('2026-11-14T09:15:00+02:00');
 const rollZero = TaskEngine.processDailyRollover({ quiet: true });
 assert(rollZero.rolledOver === true, 'Scenario 7 & 9: Closed overnight detected and rolled over on next day open');
 assert(rollZero.activeDay === false && S.streak === 0, 'Scenario 9: 0 completed resets streak to 0 and records Missed Day');
-assert(rollZero.totalPenaltyXP === expectedFullPenalty, `Scenario 9: Full -2x baseXP penalty deducted (${rollZero.totalPenaltyXP})`);
+assert(rollZero.totalPenaltyXP === expectedFullPenalty, `Scenario 9: Full -1x baseXP penalty deducted (${rollZero.totalPenaltyXP})`);
 assert(S.dailyHistory['2026-11-13'].activeDay === false && S.dailyHistory['2026-11-13'].penaltiesApplied === expectedFullPenalty, 'Scenario 9: Missed day logged in dailyHistory');
 
 // Clamp test at 0 XP

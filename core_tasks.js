@@ -111,19 +111,22 @@ const TaskEngine = (function(){
     );
 
     const seed = hashString(targetDate);
-    const ranked = pool.map((m, idx) => ({
+    const ranked = pool.filter(m => m.active !== false).map((m, idx) => ({
       m,
       score: ((idx * 2654435761) ^ seed) >>> 0
     })).sort((a, b) => a.score - b.score).map(x => x.m);
 
     // Ensure healthy daily category balance across 6 missions
+    /* 6 realistic pillars (~2h/day): job pipeline core, client acquisition,
+       interview speaking, practical skills lab, health, proof/projects.
+       Income > career > business > efficiency. */
     const pillarFilters = [
+      m => m.id === 'm_apply_20',
       m => m.sub === 'Client Acquisition',
-      m => m.sub === 'English',
-      m => m.sub === 'Learning',
-      m => m.sub === 'Career' || m.sub === 'Projects',
+      m => m.id === 'm_speak_20' || m.sub === 'English',
+      m => m.sub === 'Learning' || m.sub === 'Skills',
       m => m.sub === 'Health',
-      m => m.sub === 'Skills' || m.sub === 'Reading' || m.sub === 'Productivity' || m.sub === 'Discipline'
+      m => m.sub === 'Projects' || m.sub === 'Reading' || m.sub === 'Career'
     ];
 
     const selected = [];
@@ -179,7 +182,7 @@ const TaskEngine = (function(){
       // Keep any task already completed today visible
       if(S.daily){
         Object.keys(S.daily).forEach(id => {
-          if(!seen.has(id)){
+          if(!seen.has(id) && result.length < 10){
             const def = findTaskDefinition(id);
             if(def && def.type !== 'weekly'){
               result.push(def);
@@ -392,7 +395,7 @@ const TaskEngine = (function(){
   /* -------------------------------------------------------------------
      ONE AUTHORITATIVE DAILY ROLLOVER ENGINE
      Idempotent. Cairo timezone. Archives history, calculates streak,
-     applies -2x baseXP penalty for missed missions once, resets today's
+     applies -1x baseXP penalty for missed missions once, resets today's
      tasks/habits, and rotates daily missions & 15 vocab words.
      ------------------------------------------------------------------- */
   function processDailyRollover(options = {}){
@@ -451,10 +454,12 @@ const TaskEngine = (function(){
       const missedMissions = prevMissionObjs.filter(m => !prevDailyMap[m.id]);
       const activeDay = completedIds.length >= 1 || Object.keys(prevDailyMap).length >= 1;
 
-      // 2. Apply Missed Mission Penalty (-2x base XP per missed mission, strictly idempotent)
+      // 2. Apply Missed Mission Penalty (-1x base XP per missed mission, waived if >=50% cleared, strictly idempotent)
       let penaltiesAppliedCount = 0;
       let totalPenaltyXP = 0;
-      if(s.started && !s.paused && missedMissions.length > 0 && typeof XpEngine !== 'undefined'){
+      /* Grace rule: clearing at least half the day = no penalty. Real life happens. */
+      const graceDay = prevMissionObjs.length > 0 && completedIds.length * 2 >= prevMissionObjs.length;
+      if(s.started && !s.paused && !graceDay && missedMissions.length > 0 && typeof XpEngine !== 'undefined'){
         missedMissions.forEach(m => {
           const pRes = XpEngine.applyPenalty({
             baseXP: m.xp || 20,

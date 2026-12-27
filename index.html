@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-system.css">
 </head>
 <body>
 
@@ -37,6 +38,7 @@
     <div class="gbFoot">
       <button class="gbtn" onclick="nextPhrase()">&#8635;</button>
       <button class="gbtn" onclick="showBriefing()">BRIEF</button>
+      <button class="gbtn" onclick="toggleGuideMini()" title="Minimize">&#8722;</button>
       <button class="gbtn" onclick="toggleGuide()">&#10005;</button>
     </div>
     <div class="gbCustom">
@@ -45,7 +47,7 @@
       <button class="gbtn" onclick="clearCustomPhrase()" title="Clear custom line">&#10005;</button>
     </div>
   </div>
-  <img src="assets/jinwoo.png" alt="Jin-Woo" id="gFig">
+  <img src="assets/jinwoo.png" alt="Jin-Woo" id="gFig" onclick="toggleGuideMini()" title="Sung Jin-Woo">
 </div>
 
 <!-- Floating reopen pill if Jin-Woo guide is minimized -->
@@ -204,6 +206,7 @@
       <div class="sys-title">PLAYER STATUS WINDOW</div>
       <div class="sys-actions">
         <span class="pauseBadge" id="pauseBadge" onclick="togglePause()" title="System Pause Mode">ACTIVE</span>
+        <button class="focus-start" onclick="startPomodoro()" title="25-minute focus timer">&#9654; FOCUS 25:00</button>
         <button class="muteBtn" id="muteBtn" onclick="toggleMute()" title="Toggle sound">Sound On</button>
       </div>
     </div>
@@ -218,18 +221,17 @@
           <span class="nm">HADI ESSAM</span>
           <span class="player-title" id="playerTitle">PERFORMANCE STRATEGIST</span>
         </div>
-        <div class="rk"><span class="rk-label">RANK</span> <span id="rankName">D-RANK HUNTER</span> &bull; <span class="cls-label">CLASS</span> <span id="hudClass">ROGUE</span></div>
+        <div class="rk"><span class="rk-label">RANK</span> <span id="rankName">—</span> &bull; <span class="cls-label">CLASS</span> <span id="hudClass">ROGUE</span></div>
       </div>
       <div class="badges">
-        <div class="badge"><div class="k">Level</div><div class="v" id="bLevel">21</div></div>
-        <div class="badge"><div class="k">Total XP</div><div class="v" id="bXP">8,028</div></div>
-        <div class="badge"><div class="k">Streak</div><div class="v" id="bStreak">28</div></div>
-        <div class="badge"><div class="k">Multiplier</div><div class="v" id="multBadge">x1.14</div></div>
-        <div class="badge"><div class="k">Prestige</div><div class="v" id="prestigeBadge">P0 &bull; x1.0</div></div>
-        <div class="badge"><div class="k">Freezes</div><div class="v" id="bFreeze">2</div></div>
-        <div class="badge"><div class="k">Missions</div><div class="v" id="bQuests">438</div></div>
-        <div class="badge"><div class="k">Gold</div><div class="v" id="bGold">1,450</div></div>
-        <div class="badge"><div class="k">Stat Pts</div><div class="v" id="bStatPts">5</div></div>
+        <div class="badge"><div class="k">Level</div><div class="v" id="bLevel">—</div></div>
+        <div class="badge"><div class="k">Total XP</div><div class="v" id="bXP">—</div></div>
+        <div class="badge"><div class="k">Streak</div><div class="v" id="bStreak">—</div></div>
+        <div class="badge"><div class="k">Multiplier</div><div class="v" id="multBadge">x1.00</div></div>
+        <div class="badge"><div class="k">Prestige</div><div class="v" id="prestigeBadge">P0 &bull; x1.00</div></div>
+        <div class="badge"><div class="k">Freezes</div><div class="v" id="bFreeze">—</div></div>
+        <div class="badge"><div class="k">Missions</div><div class="v" id="bQuests">—</div></div>
+        <div class="badge"><div class="k">Stat Pts</div><div class="v" id="bStatPts">—</div></div>
       </div>
     </div>
 
@@ -250,9 +252,9 @@
     <div class="xpbox">
       <div class="meta"><span>LEVEL PROGRESS</span><span><b id="xpNow">0</b> / <span id="xpNeed">400</span> XP</span></div>
       <div class="bar"><i id="xpBar"></i></div>
-      <div class="meta" style="margin-top:12px"><span>NEXT RANK: <b id="nextRank">D-RANK</b></span><span><b id="rankNow">0</b> / <span id="rankNeed">800</span> XP</span></div>
+      <div class="meta" style="margin-top:12px"><span>NEXT RANK: <b id="nextRank">D-RANK</b></span><span><b id="rankNow">0</b> / <span id="rankNeed">5,000</span> XP</span></div>
       <div class="bar thin"><i id="rankBar"></i></div>
-      <div class="meta" style="margin-top:12px"><span>DAILY QUEST PROGRESS</span><span><b id="penLabel">0 / 10</b></span></div>
+      <div class="meta" style="margin-top:12px"><span>DAILY QUEST PROGRESS</span><span><b id="penLabel">0 / 6</b></span></div>
       <div class="bar thin pen"><i id="penBar"></i></div>
       <div class="meta" id="debtRow" style="margin-top:12px;display:none">
         <span style="color:var(--red)">FREEZE DEBT OUTSTANDING</span>
@@ -276,32 +278,32 @@
   <!-- ============ MASTER SYSTEM PORTALS DOCK ============ -->
   <div class="portal-dock">
     <button type="button" class="portal-btn active" data-portal="dash" onclick="switchPortal('dash', 'dash')">
-      <span class="p-icon">⚡</span>
+      <span class="p-icon">◆</span>
       <span class="p-name">COMMAND</span>
       <span class="p-desc">Today &amp; Progress</span>
     </button>
     <button type="button" class="portal-btn" data-portal="quests" onclick="switchPortal('quests', 'daily')">
-      <span class="p-icon">⚔️</span>
+      <span class="p-icon">▲</span>
       <span class="p-name">MISSIONS</span>
       <span class="p-desc">Daily, Weekly &amp; Raids</span>
     </button>
     <button type="button" class="portal-btn" data-portal="habits" onclick="switchPortal('habits', 'habits')">
-      <span class="p-icon">🔄</span>
+      <span class="p-icon">⬢</span>
       <span class="p-name">HABITS</span>
       <span class="p-desc">Habits, Health &amp; Insights</span>
     </button>
     <button type="button" class="portal-btn" data-portal="roadmap" onclick="switchPortal('roadmap', 'roadmap')">
-      <span class="p-icon">🎯</span>
+      <span class="p-icon">◎</span>
       <span class="p-name">PROGRESS</span>
       <span class="p-desc">Roadmap, Projects &amp; Courses</span>
     </button>
     <button type="button" class="portal-btn" data-portal="knowledge" onclick="switchPortal('knowledge', 'vocab')">
-      <span class="p-icon">🧠</span>
+      <span class="p-icon">✦</span>
       <span class="p-name">KNOWLEDGE</span>
       <span class="p-desc">Vocab (15/day) &amp; Skills</span>
     </button>
     <button type="button" class="portal-btn" data-portal="resources" onclick="switchPortal('resources', 'expenses')">
-      <span class="p-icon">💎</span>
+      <span class="p-icon">⬣</span>
       <span class="p-name">SYSTEM</span>
       <span class="p-desc">Runway, Journal &amp; Shadows</span>
     </button>
@@ -314,7 +316,7 @@
   <div class="page active" id="dash">
     <div class="panel">
       <div class="st"><h2>Today's Missions</h2><span class="tag" id="todayTag">TODAY</span></div>
-      <div class="hint">Complete at least <b>1 mission</b> to secure an Active Day and keep your streak alive. Unchecked missions at midnight Cairo time (00:00 AM) cost <b>-2&times; Base XP</b>.</div>
+      <div class="hint">Complete at least <b>1 mission</b> to secure an Active Day and keep your streak alive. Unchecked missions at midnight Cairo time (00:00 AM) cost <b>-1&times; Base XP</b> (waived if you clear at least half the day).</div>
       <div class="quest-progress-container" style="margin-bottom:16px;">
         <div class="bar thin quest-bar-relative">
           <i id="dashBar"></i>
@@ -369,7 +371,7 @@
 
     <div class="panel">
       <div class="st"><h2>Habit Strength Index</h2><span class="tag">DYNAMIC 0-100</span></div>
-      <div class="hint">Consistent completion strengthens your daily habits. Unchecked daily missions at Cairo midnight deduct <b>-2&times; Base XP</b> via the unified XP ledger.</div>
+      <div class="hint">Consistent completion strengthens your daily habits. Unchecked daily missions at Cairo midnight deduct <b>-1&times; Base XP</b> (waived at 50%+ completion) via the unified XP ledger.</div>
       <div id="strengthBars"></div>
     </div>
   </div>
@@ -661,7 +663,7 @@
         <div class="stat"><div class="h"><span class="n">Words Mastered</span><span class="lv" id="vTotal">0</span></div><div class="sb">Mastered across all days</div></div>
         <div class="stat"><div class="h"><span class="n">Today</span><span class="lv" id="vToday">0 / 15</span></div><div class="sb">Rotates at midnight Cairo</div></div>
         <div class="stat"><div class="h"><span class="n">Days Practiced</span><span class="lv" id="vDays">0</span></div><div class="sb">Daily sets recorded in history</div></div>
-        <div class="stat"><div class="h"><span class="n">Vocabulary Pool</span><span class="lv" id="vPool">0</span></div><div class="sb">Total words available in the system</div></div>
+        <div class="stat"><div class="h"><span class="n">Vocabulary Pool</span><span class="lv" id="vPool">—</span></div><div class="sb">Total words available in the system</div></div>
       </div>
     </div>
     <div class="panel">

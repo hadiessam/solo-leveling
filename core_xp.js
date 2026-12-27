@@ -89,7 +89,8 @@ const XpEngine = (function(){
 
     // 2. Multiplier (applies to non-bonus actions when streak > 1)
     const shouldApplyMult = opts.applyMultiplier !== undefined ? !!opts.applyMultiplier : !isBonus;
-    const multiplier = shouldApplyMult ? getStreakMultiplier() : 1.0;
+    const prestigeMult = Math.min(2.0, Number(S.prestigeMult) || (1 + (Number(S.prestige)||0) * 0.1));
+    const multiplier = shouldApplyMult ? getStreakMultiplier() * prestigeMult : 1.0;
     const finalXP = Math.round(baseXP * multiplier);
 
     // 3. Apply XP & check rank/level changes
@@ -237,7 +238,7 @@ const XpEngine = (function(){
     };
   }
 
-  /* AUTHORITATIVE MISSED MISSION PENALTY (-2x base XP, strictly idempotent) */
+  /* AUTHORITATIVE MISSED MISSION PENALTY (-1x base XP, strictly idempotent) */
   function applyPenalty({ baseXP, sourceId, date, reason }){
     if(typeof S === 'undefined' || !S) return { applied: false, penaltyXP: 0 };
     const bXP = Number(baseXP) || 0;
@@ -251,7 +252,7 @@ const XpEngine = (function(){
       return { applied: false, penaltyXP: 0, reason: 'already_penalized' };
     }
 
-    const penaltyXP = Math.round(bXP * 2); // Missed Task Penalty = baseXP * 2
+    const penaltyXP = Math.round(bXP * 1); // Missed Task Penalty = baseXP (softened from 2x)
     const prevXP = Math.max(0, Number(S.xp) || 0);
     const actualDeducted = Math.min(prevXP, penaltyXP);
 
@@ -277,7 +278,7 @@ const XpEngine = (function(){
       amount: -actualDeducted,
       multiplier: 2.0,
       stat: 'discipline',
-      reason: reason || 'Missed Daily Mission (-2x XP)',
+      reason: reason || 'Missed Daily Mission (-1x XP)',
       runningTotal: S.xp
     });
 

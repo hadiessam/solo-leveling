@@ -364,7 +364,7 @@ function renderBassemRaidBossDetailedView(){
 
     + '<div class="bossPayout">'
     +   '<div class="bpItem"><span class="bpK">Per Lesson</span><span class="bpV">+15 XP</span></div>'
-    +   '<div class="bpItem"><span class="bpK">60m Daily Target</span><span class="bpV gold">+30 to +70 XP</span></div>'
+    +   '<div class="bpItem"><span class="bpK">30m Daily Target</span><span class="bpV gold">+30 to +70 XP</span></div>'
     +   '<div class="bpItem"><span class="bpK">Total Hours Studied</span><span class="bpV big">' + totalHours + 'h</span></div>'
     +   '<div class="bpItem"><span class="bpK">Mastery Bonus</span><span class="bpV gold">+5,000 XP</span></div>'
     + '</div>'
@@ -373,8 +373,8 @@ function renderBassemRaidBossDetailedView(){
     + '<div class="bar thin" style="margin-bottom:18px;"><i style="width:' + overallPct + '%;background:linear-gradient(90deg,var(--glow2),var(--gold));"></i></div>'
 
     + '<div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">'
-    +   '<button class="btn" onclick="promptLogBassemTime()">+ Log Study Time (60 / 90 / 120 min)</button>'
-    +   '<button class="btn secondary" onclick="quickCompleteBassemDaily(60)">&#10003; Quick Complete 60m Daily Quest</button>'
+    +   '<button class="btn" onclick="promptLogBassemTime()">+ Log Study Time (30 / 60 / 90 min)</button>'
+    +   '<button class="btn secondary" onclick="quickCompleteBassemDaily(30)">&#10003; Quick Complete 30m Daily Quest</button>'
     + '</div>';
 
   def.phases.forEach(function(ph, pIdx){
@@ -393,7 +393,7 @@ function renderBassemRaidBossDetailedView(){
       + '</div>'
       + '<div class="bar thin" style="margin:4px 0 12px 0;"><i style="width:' + pPct + '%;background:var(--sys-blue);"></i></div>'
 
-      + '<div id="bassem_p_' + ph.id + '" class="bassem-courses-grid">';
+      + '<div id="bassem_p_' + ph.id + '" class="bassem-courses-grid" style="display:none">';
 
     ph.courses.forEach(function(c){
       var cp = getBassemCourseProgress(c.id);

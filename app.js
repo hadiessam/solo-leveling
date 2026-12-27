@@ -179,7 +179,8 @@ function growShadow(){
     if(newStage.name !== (oldStage && oldStage.name)){
       setTimeout(()=>{
         ceremonyCard({
-          kicker:'SHADOW EVOLVED',
+          kicker:'[NOTIFICATION] SHADOW EVOLVED',
+          arise:true,
           big:ic(newStage.icon,44) + '  ' + newStage.name,
           sub:newStage.desc,
           stat:'Your Shadow grows with every mission you complete.',
@@ -1183,8 +1184,9 @@ if(!S.foundationProfile){
       const bonus = b.reward || 0;
       setTimeout(()=>{
         ceremonyCard({
-          kicker:'BOSS RAID CLEARED',
-          big:b.name,
+          kicker:'[NOTIFICATION] BOSS RAID CLEARED',
+          big:'ARISE',
+          arise:true,
           sub:'Every milestone conquered. The raid is finished.',
           stat: bonus ? 'Completion bonus: <b>+'+bonus.toLocaleString()+' XP</b>' : 'The raid is complete.',
           rare:true

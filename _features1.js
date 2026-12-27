@@ -21,7 +21,7 @@ function doPrestige(){
   if(!confirm('Prestige will reset your XP to 0 and level to 1.\n\n'
     + 'You keep: badges, shadow characters, class, courses, books, vocab.\n'
     + 'You gain: +' + PRESTIGE_STEP.toFixed(1) + ' permanent XP multiplier.\n\n'
-    + 'Current multiplier: x' + getPrestigeMult().toFixed(1) + '\n'
+    + 'Current multiplier: x' + getPrestigeMult().toFixed(2) + '\n'
     + 'New multiplier:     x' + (getPrestigeMult() + PRESTIGE_STEP).toFixed(1) + '\n\n'
     + 'Continue?')) return;
 
@@ -43,10 +43,10 @@ function doPrestige(){
   save();
   sfx('levelup');
   overlay('PRESTIGE ' + S.prestige,
-    'x' + S.prestigeMult.toFixed(1) + ' XP MULTIPLIER',
+    'x' + S.prestigeMult.toFixed(2) + ' XP MULTIPLIER',
     'You have awakened again. Badges kept. Multiplier increased.',
     false);
-  log('PRESTIGE', 'Prestige <b>' + S.prestige + '</b>. Multiplier is now <b>x' + S.prestigeMult.toFixed(1) + '</b>.');
+  log('PRESTIGE', 'Prestige <b>' + S.prestige + '</b>. Multiplier is now <b>x' + S.prestigeMult.toFixed(2) + '</b>.');
   if(typeof reactTo === 'function') reactTo('prestige');
   renderAll();
 }
@@ -179,8 +179,8 @@ function rollCrit(){
 function drawPrestigeHUD(){
   const el = $('prestigeBadge');
   if(!el) return;
-  el.textContent = 'P' + (S.prestige || 0) + ' · x' + getPrestigeMult().toFixed(1);
-  el.title = 'Prestige ' + (S.prestige || 0) + '. Multiplier: x' + getPrestigeMult().toFixed(1) + '.';
+  el.textContent = 'P' + (S.prestige || 0) + ' · x' + getPrestigeMult().toFixed(2);
+  el.title = 'Prestige ' + (S.prestige || 0) + '. Multiplier: x' + getPrestigeMult().toFixed(2) + '.';
 }
 
 function drawPauseHUD(){

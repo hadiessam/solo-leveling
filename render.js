@@ -239,7 +239,7 @@ function openModal(title, sub, text){
 let ceremonyQueue = 0;
 function ceremonyCard(o){
   const el = document.createElement('div');
-  el.className = 'ceremony' + (o.rare ? ' rare' : '');
+  el.className = 'ceremony' + (o.rare ? ' rare' : '') + (o.arise ? ' arise' : '');
   el.innerHTML =
       '<div class="cRays"></div>'
     + '<div class="cInner">'
@@ -411,6 +411,11 @@ function popGuide(){
   setTimeout(()=>g.classList.remove('speak'), 2600);
 }
 
+function toggleGuideMini(){
+  const g = $('guidePop'); if(!g) return;
+  const mini = g.classList.toggle('mini');
+  S.guideMini = mini; save();
+}
 function toggleGuide(){
   const g = $('guidePop');
   if(!g) return;
@@ -496,7 +501,8 @@ function drawHUD(){
   }
   if($('bStatPts')) $('bStatPts').textContent = S.statPoints || 0;
 
-  if($('rankBadgeMini')) $('rankBadgeMini').textContent = (cur.name || 'E')[0];
+  if($('rankBadgeMini')){ $('rankBadgeMini').textContent = (cur.name || 'E')[0]; $('rankBadgeMini').dataset.rank = (cur.name || 'E')[0]; }
+  if($('vPool') && typeof VOCAB !== 'undefined') $('vPool').textContent = VOCAB.length;
   const avatarFrame = document.querySelector('.avatar-frame');
   if(avatarFrame){
     avatarFrame.classList.remove('aura-e', 'aura-d', 'aura-c', 'aura-b', 'aura-a', 'aura-s', 'aura-monarch');
@@ -554,14 +560,19 @@ function buildGuideIndex(){
   if(typeof DAILY !== 'undefined') DAILY.concat(typeof WEEKLY !== 'undefined' ? WEEKLY : []).forEach(m => { if(m.guide) GUIDE_TEXT[m.id] = m.guide; });
 }
 
+function openMissionHelp(id){
+  const h = (window.__missionHelp || {})[id];
+  if(h) openModal(h.name, 'Mission Steps', h.text);
+}
 function missionRow(m, kind){
   const isDaily = kind === 'daily';
   const store = isDaily ? (S.daily || {}) : (S.weekly || {});
   const on = !!store[m.id];
   const nm = esc(m.name).replace(/'/g, "\\'");
   const canReroll = isDaily && !on && ((S.questRerollsRemaining || 0) > 0);
-  const penaltyAmt = (m.xp || 20) * 2;
-  const stepsHtml = (m.steps && m.steps.length) ? esc(m.steps.join('\n')) : (GUIDE_TEXT[m.id] || '');
+  const penaltyAmt = (m.xp || 20);
+  const stepsText = (m.steps && m.steps.length) ? m.steps.join('\n') : (GUIDE_TEXT[m.id] || '');
+  if(stepsText){ window.__missionHelp = window.__missionHelp || {}; window.__missionHelp[m.id] = {name:m.name, text:stepsText}; }
   return '<div class="q '+(on?'done':'')+'">'
     + '<div class="box" onclick="toggleMission(\''+kind+'\',\''+m.id+'\',event)"></div>'
     + '<div class="qmain" onclick="toggleMission(\''+kind+'\',\''+m.id+'\',event)">'
@@ -570,7 +581,7 @@ function missionRow(m, kind){
     + '</div>'
     + '<div class="xp" onclick="toggleMission(\''+kind+'\',\''+m.id+'\',event)">+'+m.xp+' XP</div>'
     + (canReroll ? '<button class="xbtn reroll-btn" title="Swap this mission (1 free/day)" onclick="event.stopPropagation(); if(window.TaskEngine) TaskEngine.rerollTask(\''+m.id+'\');">🎲</button>' : '')
-    + (stepsHtml ? '<button class="xbtn" onclick="event.stopPropagation();openModal(\''+nm+'\',\'Mission Steps\',\''+stepsHtml.replace(/'/g,"\\'")+'\')">?</button>' : '')
+    + (stepsText ? '<button class="xbtn" onclick="event.stopPropagation();openMissionHelp(\''+m.id+'\')">?</button>' : '')
     + '</div>';
 }
 
@@ -586,7 +597,7 @@ function drawDaily(){
   const listEl = $('dailyList');
   if(listEl){
     let html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">'
-      + '<div style="font-size:12.5px;color:var(--muted);"><b>'+doneCount+' / '+missions.length+'</b> Missions Completed Today &bull; Rotates daily at 00:00 Cairo &bull; Unchecked at midnight: <span style="color:var(--red)">-2&times; Base XP</span></div>'
+      + '<div style="font-size:12.5px;color:var(--muted);"><b>'+doneCount+' / '+missions.length+'</b> Missions Completed Today &bull; Rotates daily at 00:00 Cairo &bull; Unchecked at midnight: <span style="color:var(--red)">-1&times; Base XP (waived at 50%+ cleared)</span></div>'
       + '<button class="btn" style="padding:6px 12px;font-size:12px;" onclick="openTaskModal()">+ Add Custom Mission</button>'
       + '</div>';
     html += '<div class="bar thin" style="margin-bottom:14px;"><i style="width:'+pct+'%;"></i></div>';
@@ -743,12 +754,26 @@ function togglePodcastListened(id){
 /* ---------------------------------------------------------------------
    BOSSES
    --------------------------------------------------------------------- */
+let bossFilter = {group:'all', status:'all', q:''};
+function setBossFilter(k,v){ bossFilter[k]=v; drawBosses(); }
+function bossToolbar(){
+  const chip=(k,v,label)=>'<button class="catBtn'+(bossFilter[k]===v?' on':'')+'" onclick="setBossFilter(\''+k+'\',\''+v+'\')">'+label+'</button>';
+  return '<div class="boss-filter">'
+    + chip('group','all','[ALL GATES]') + chip('group','weekly','[WEEKLY]') + chip('group','main','[MAIN RAID]')
+    + chip('group','side','[SIDE RAIDS]') + chip('group','mastery','[MASTERY]')
+    + chip('status','all','ALL') + chip('status','active','ACTIVE') + chip('status','cleared','CLEARED')
+    + '<input type="search" placeholder="Search raids / steps..." value="'+esc(bossFilter.q)+'" oninput="bossFilter.q=this.value;drawBosses();this.focus();this.setSelectionRange(this.value.length,this.value.length)">'
+    + '</div>';
+}
 function drawBosses(){
   const wb = typeof getActiveWeeklyBoss === 'function' ? getActiveWeeklyBoss() : null;
-  let html = '';
+  let html = bossToolbar();
+  const showWeekly = bossFilter.group==='all' || bossFilter.group==='weekly';
+  const showMastery = bossFilter.group==='all' || bossFilter.group==='mastery';
+  const showRaids = ['all','main','side'].includes(bossFilter.group);
 
   /* ===== ACTIVE WEEKLY RAID BOSS SECTION ===== */
-  if(wb){
+  if(wb && showWeekly){
     const wbState = (S.weeklyBoss && S.weeklyBoss[wb.id]) || [false, false, false, false];
     let damageDealt = 0;
     wb.phases.forEach((p, idx) => {
@@ -800,20 +825,30 @@ function drawBosses(){
               }).join('')
           + '</div>'
 
-          + (isDefeated ? '<div class="wb-victory-banner">🏆 <b>GATE PURGED!</b> Weekly Raid Boss Defeated &middot; +' + wb.reward + ' XP Victory Loot Awarded!</div>' : '')
+          + (isDefeated ? '<div class="wb-victory-banner">◆ <b>GATE PURGED!</b> Weekly Raid Boss Defeated &middot; +' + wb.reward + ' XP Victory Loot Awarded!</div>' : '')
           + '</div>';
   }
 
   /* ===== PARALLEL S-RANK MASTERY RAID: BASSEM SCHOOL ===== */
-  if(typeof renderBassemRaidBossDetailedView === 'function'){
+  if(showMastery && typeof renderBassemRaidBossDetailedView === 'function'){
     html += renderBassemRaidBossDetailedView();
   }
 
   /* ===== GRAND CAMPAIGN RAIDS SECTION ===== */
-  html += '<div class="st" style="margin-top:34px"><h2>The 4 Sovereign Master Boss Raids</h2><span class="tag">STRATEGIC MILESTONES</span></div>';
-  html += '<div class="hint">The 4 primary developmental campaigns guiding your progression. Complete milestones to trigger systemic unlocks and advance your real-world trajectory.</div>';
+  if(showRaids) html += '<div class="st" style="margin-top:34px"><h2>Main Raid + Side Raids</h2><span class="tag">INCOME FIRST</span></div>';
+  if(showRaids) html += '<div class="hint">One Main Raid (first income) and three Side Raids. Side raids unlock their real value after first income - do not let them outrank the job hunt and client acquisition.</div>';
 
-  html += BOSSES.map(b => {
+  const orderedBosses = BOSSES.slice().sort((a,b)=>(a.id==='b5'?-1:b.id==='b5'?1:0));
+  const visibleBosses = !showRaids ? [] : orderedBosses.filter(b=>{
+    if(bossFilter.group==='main' && b.id!=='b5') return false;
+    if(bossFilter.group==='side' && b.id==='b5') return false;
+    if(bossFilter.status==='active' && bossDone(b.id)) return false;
+    if(bossFilter.status==='cleared' && !bossDone(b.id)) return false;
+    if(bossFilter.q){ const hay=(b.name+' '+b.desc+' '+b.steps.join(' ')).toLowerCase(); if(!hay.includes(bossFilter.q.toLowerCase())) return false; }
+    return true;
+  });
+  if(showRaids && !visibleBosses.length) html += '<div class="hint">[NOTIFICATION] No gates match this filter.</div>';
+  html += visibleBosses.map(b => {
     const st = S.boss[b.id] || b.steps.map(()=>false);
     const pct = bossPct(b.id);
     const fin = bossDone(b.id);
@@ -823,8 +858,9 @@ function drawBosses(){
     const left = remaining * b.xp;
     const total = b.steps.length * b.xp + (b.reward || 0);
 
-    return '<div class="boss '+(fin?'done':'')+'">'
-      + '<h3>'+(fin?ic('check',16) + ' ':'')+esc(b.name)+'</h3>'
+    const collapseSteps = fin || b.id !== 'b5';
+    return '<div class="boss '+(fin?'done':'')+'" data-boss-id="'+b.id+'">'
+      + '<h3 class="boss-head-toggle" onclick="this.parentNode.querySelector(\'.steps\').classList.toggle(\'collapsed\')" title="Show/hide steps">'+(fin?ic('check',16) + ' ':'')+esc(b.name)+' <span style="color:var(--sys-cyan);font-size:12px">[steps &#9662;]</span></h3>'
       + '<div class="ds">'+esc(b.desc)+'</div>'
 
       + '<div class="bossPayout">'
@@ -839,7 +875,7 @@ function drawBosses(){
       + '</div>'
       + '<div class="bar thin"><i style="width:'+pct+'%"></i></div>'
 
-      + '<div class="steps">'
+      + '<div class="steps'+(collapseSteps?' collapsed':'')+'">'
       + b.steps.map((s, i) => {
           const isDone = !!st[i];
           const isGated = false;
@@ -2069,6 +2105,9 @@ function boot(){
   resumePomodoro();
   showPhrase();
 
+  if(S.guideMini || (S.guideMini === undefined && window.innerWidth <= 820)){
+    const g0 = $('guidePop'); if(g0) g0.classList.add('mini');
+  }
   if(S.guideHidden){
     const g = $('guidePop');
     if(g) g.classList.add('hidden');
@@ -2117,7 +2156,7 @@ function drawDashboardLifeOS(){
   if($('dashThresholdStatus')){
     $('dashThresholdStatus').className = 'quest-threshold-status ' + (doneCount === 0 ? 'tier-danger' : (pct >= 100 ? 'tier-srank' : 'tier-cleared'));
     $('dashThresholdStatus').innerHTML = doneCount === 0
-      ? '⚠️ Complete at least <b>1 mission</b> to keep your streak active. Unchecked missions cost <b>-2&times; XP</b> at midnight.'
+      ? '⚠️ Complete at least <b>1 mission</b> to keep your streak active. Unchecked missions cost <b>-1&times; XP</b> at midnight (waived if you clear half the day).'
       : (pct >= 100
         ? '👑 <b>All ' + totalCount + ' Daily Missions Cleared!</b> Active Day secured.'
         : '⚔️ <b>' + doneCount + ' / ' + totalCount + ' Missions Cleared</b> &bull; Active Day secured!');
