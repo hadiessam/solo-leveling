@@ -350,6 +350,7 @@ const TaskEngine = (function(){
       if(ev && ev.clientX && typeof floatXP === 'function') floatXP(ev.clientX, ev.clientY, finalXP, false);
       if(typeof growShadow === 'function') growShadow();
       if(typeof SystemEvents !== 'undefined') SystemEvents.emit('TASK_COMPLETED', { taskId, title: task.title, xp: finalXP });
+      if(typeof reactTo === 'function') reactTo('missionDone');
       if(typeof log === 'function') log('MISSION COMPLETE', `<b>${typeof esc === 'function' ? esc(task.title) : task.title}</b> cleared. <b>+${finalXP} XP</b>.`);
     }
 

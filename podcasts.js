@@ -206,7 +206,7 @@ const WHY_LINES = [
   "Why are you doing this? Because nobody is coming to save you. The invoice is yours to send.",
   "Your dream is to be the person who decides, not the person who waits.",
   "Remember the number: 11,406 leads. You have already done work most people never will.",
-  "You are 25 and you have 27 campaigns behind you. The gap is not skill. It is sending the message.",
+  "You are 25, with 27 programs and 39 campaigns behind you. The gap is not skill. It is sending the message.",
   "Every mission you clear is a step away from the version of you that does nothing.",
   "The goal is not perfection. The goal is that next month is better than this one.",
   "Why? Because your family deserves better, and you are the one who has to build it.",
@@ -215,37 +215,37 @@ const WHY_LINES = [
   "Your dream is not a destination. Your dream is financial independence and the freedom to choose your work.",
   "The person you want to be already did these missions. You are catching up to him.",
   "Why are you doing this? So that one day you choose where you live.",
-  "You have been away from money for two months. You know what that feels like. Use it.",
-  "The goal: a stable salary, then an income in dollars, then your own agency. One at a time.",
-  "Stop asking if you can. You already managed 171K lira of ad spend. You can.",
+  "You know what an unstable income feels like. Use that memory as fuel, not as a verdict.",
+  "The goal: first income, then stability, then your own agency. One gate at a time.",
+  "Stop asking if you can. You already managed TL 170,000+ of ad spend. You can.",
   "Your dream is to build something that pays you while you sleep. This is how it starts.",
   "Why? Because you promised yourself you would not stay here."
 ];
 
 const GOAL_LINES = [
-  "GOAL: Land a paid marketing job in Egypt. That is boss raid b1. You have done 0 of 10 steps.",
-  "GOAL: 20 applications a month. This week's mission is 5. Send them.",
-  "GOAL: English B2. Writing is at 33. That is the whole gap — 30 pieces on Write & Improve.",
-  "GOAL: Stop the bleeding. Money XP is 114. Self-development is 1,664. That imbalance is the problem.",
-  "GOAL: Earn 100 EGP this week. Not from a salary — from an invoice you send yourself.",
-  "GOAL: 12 perfect days so far. The next one is today.",
-  "GOAL: Build the portfolio. One case study with real numbers beats ten descriptions.",
-  "GOAL: One company researched properly. w6. You keep skipping it.",
-  "GOAL: 20 days streak. Two more and you hit the first freeze earn.",
-  "GOAL: Rank S. You are at A, 896 XP away."
+  "GOAL: First income. A signed offer or a first paying client — that is the Main Raid.",
+  "GOAL: EGP 20,000-30,000 a month first. Then 30,000-50,000. Numbers, not wishes.",
+  "GOAL: English B2. Writing is the gap — close it one recorded answer at a time.",
+  "GOAL: Three client touches a day. Quality over volume, every day.",
+  "GOAL: Check the job pipeline daily. Replies and interviews are boss damage.",
+  "GOAL: One perfect day. Six missions cleared. Today can be that day.",
+  "GOAL: Proof over promises — one case study, one post, one visible result each week.",
+  "GOAL: Google Ads, GA4 and TikTok from theory to hands-on. One lab session at a time.",
+  "GOAL: Protect the streak. One mission on a bad day beats a broken chain.",
+  "GOAL: Rank up by clearing quests, not by watching the XP bar."
 ];
 
 const DREAM_LINES = [
-  "DREAM: You decide where you work. Egypt, Dubai, remote — your choice, not theirs.",
-  "DREAM: Your own digital agency serving clients worldwide. It starts with one client you found yourself.",
-  "DREAM: An income in dollars while you sleep in Egypt. It starts with one gig.",
-  "DREAM: The MBA in Germany. It needs money first. That is why this is not optional.",
+  "DREAM: You build from Egypt, on your terms — remote reach, local roots.",
+  "DREAM: Your own digital agency for Egypt and GCC clients. It starts with one client you found yourself.",
+  "DREAM: Income that does not depend on one employer. It starts with one invoice.",
+  "DREAM: A name in performance marketing that people associate with results.",
   "DREAM: To be the person your parents can rely on instead of worry about.",
   "DREAM: Never having to ask anyone for permission again.",
-  "DREAM: Building a name in performance marketing that people associate with results.",
   "DREAM: Freedom. Not luxury — the ability to say no.",
   "DREAM: Your own team. People who report to you because you built it.",
-  "DREAM: To look back at this period and be glad you did not stop."
+  "DREAM: To look back at this period and be glad you did not stop.",
+  "DREAM: The Shadow Monarch of your own life — every shadow earned, none given."
 ];
 
 /* Jin-Woo's lines when a mission is missed — explains the CONSEQUENCE */

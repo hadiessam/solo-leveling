@@ -758,6 +758,7 @@ function togglePodcastListened(id){
   const i = S.podcastsListened.indexOf(id);
   if(i >= 0){
     S.podcastsListened.splice(i, 1);
+    if(typeof subXP === 'function') subXP(4, 'selfdev', 'bonus');
     log('PODCAST','Removed from your listened list.');
   } else {
     S.podcastsListened.push(id);
@@ -1069,7 +1070,7 @@ function drawLibrary(){
         + '<div class="bkFoot">'
         +   '<span class="bkSrc">'+(b.src ? esc(b.src) : '')+'</span>'
         +   '<span class="bkXp">+'+b.xp+' XP</span>'
-        +   (b.read && /^https:\/\/www\.gutenberg\.org\/ebooks\/\d+\/?$/.test(b.read) ? '<a class="btn readBtn" href="'+b.read+'" target="_blank" rel="noopener">READ FREE &#8599;</a>' : '')
+        +   (b.read && /^https:\/\/(www\.gutenberg\.org|openstax\.org|en\.wikisource\.org|www\.hindawi\.org)\//.test(b.read) ? '<a class="btn readBtn" href="'+b.read+'" target="_blank" rel="noopener">READ FREE &#8599;</a>' : '')
         +   '<button class="btn doneBtn '+(done?'on':'')+'" onclick="toggleBook(\''+k+'\')">'
         +     (done ? ic('check',14) + ' READ' : 'MARK AS READ')+'</button>'
         + '</div>'
@@ -2243,7 +2244,7 @@ function drawHabitsSection(){
   const totalCount = list.length;
 
   const morning = list.filter(h => (h.timeOfDay || '').includes('morn'));
-  const day     = list.filter(h => (h.timeOfDay || '').includes('day') || (!h.timeOfDay && !h.custom));
+  const day     = list.filter(h => !h.custom && ((h.timeOfDay || '').includes('day') || !h.timeOfDay));
   const night   = list.filter(h => (h.timeOfDay || '').includes('even') || (h.timeOfDay || '').includes('night'));
   const custom  = list.filter(h => !!h.custom);
 

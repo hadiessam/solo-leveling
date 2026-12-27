@@ -690,9 +690,11 @@ function drawMoney(){
 
 function advanceMoneyStep(ideaId){
   S.moneyProgress = S.moneyProgress || {};
-  S.moneyProgress[ideaId] = (S.moneyProgress[ideaId] || 0) + 1;
   const idea = MONEY_IDEAS.find(m => m.id === ideaId);
-  if(idea && S.moneyProgress[ideaId] >= idea.steps.length){
+  if(!idea) return;
+  if((S.moneyProgress[ideaId] || 0) >= idea.steps.length) return; /* already complete: no repeat XP */
+  S.moneyProgress[ideaId] = (S.moneyProgress[ideaId] || 0) + 1;
+  if(S.moneyProgress[ideaId] >= idea.steps.length){
     addXP(50, 'money', false, 'money');
     overlay('MONEY IDEA COMPLETE', idea.n, '+50 XP — You are building income from Egypt with remote reach!', false);
     log('MONEY', 'Completed: <b>' + esc(idea.n) + '</b> (+50 XP)');
@@ -1421,7 +1423,7 @@ function smartPhrase(){
     return pickLine(WISDOM_PHRASES);
 
   /* otherwise a random motivational line, avoiding an immediate repeat */
-  const pool = GENERAL_PHRASES.length > 0 ? GENERAL_PHRASES : GUIDE_PHRASES;
+  const pool = GUIDE_PHRASES.concat(GENERAL_PHRASES); /* personal lines revived */
   let line = pool[Math.floor(Math.random() * pool.length)];
   let guard = 0;
   while(line === lastLine && guard++ < 12){

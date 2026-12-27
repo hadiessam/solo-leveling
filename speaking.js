@@ -641,6 +641,6 @@ function getSpeakingProgress(){
     totalWords: totalWords,
     recordings: recordings,
     wordPct: totalWords ? Math.round(wordsDone / totalWords * 100) : 0,
-    overallPct: maxScore ? Math.round(score / maxScore * 100) : 0
+    overallPct: maxScore ? Math.min(100, Math.round(score / maxScore * 100)) : 0
   };
 }

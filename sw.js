@@ -4,7 +4,7 @@
    Bump CACHE when you change any file, otherwise the phone serves the old one.
    ===================================================================== */
 
-const CACHE   = 'solo-leveling-v56-gate-monarch';
+const CACHE   = 'solo-leveling-v57-audit-fixes';
 
 /* code + markup — these MUST always be fresh */
 const CORE = [

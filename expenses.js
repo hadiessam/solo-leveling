@@ -103,6 +103,8 @@ function selectExpenseDate(dateKey){
 function onExpenseSearch(val){
   expSearchQuery = (val || '').trim();
   drawExpenseSearchLedger();
+  const inp = document.getElementById('expSearchInput');
+  if(inp){ inp.focus(); const n = inp.value.length; try{ inp.setSelectionRange(n, n); }catch(e){} }
 }
 
 function setExpenseFilterCat(catKey){

@@ -94,7 +94,7 @@ filesToTest.forEach(file => {
 assert(!secretFound, 'No legacy JSONBin credential signature in active scripts');
 
 const swContent = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-assert(/const CACHE\s*=\s*'solo-leveling-v56-gate-monarch'/.test(swContent), 'Service Worker uses the v56 gate-monarch cache');
+assert(/const CACHE\s*=\s*'solo-leveling-v57-audit-fixes'/.test(swContent), 'Service Worker uses the v56 gate-monarch cache');
 assert(!swContent.includes('life_career.js') && !swContent.includes('life_brain.js'), 'Service Worker excludes removed career/brain modules');
 
 const manifestContent = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
