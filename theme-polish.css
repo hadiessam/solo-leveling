@@ -1,0 +1,92 @@
+/* ============================================================
+   SOLO LEVELING — DESIGN POLISH PASS (29 Dec 2026)
+   Principles (Impeccable refinement + Unslop): quiet chrome,
+   one bright element, deliberate spacing/type/color.
+   Identity preserved: navy/cyan System aesthetic, Orbitron HUD,
+   Rajdhani body, Jin-Woo companion, hero key visual.
+   Loaded LAST. CSS only — no IDs, keys or content changed.
+   ============================================================ */
+:root{
+  --muted:#a9bedd;            /* raise small-text contrast on navy */
+  --line:#24466e;
+  --panel:rgba(11,19,36,.92);
+  --space-1:8px; --space-2:12px; --space-3:16px; --space-4:24px;
+}
+/* Calm the backdrop: art stays, competing gradients/glow recede */
+#lines{opacity:.06}
+#veil{background:linear-gradient(180deg,rgba(2,6,16,.62),rgba(2,6,16,.88) 55%,rgba(2,6,16,.95))!important}
+#bgLayer.on{opacity:.5}
+/* Panels: one quiet surface, hairline border, no inner glow stack.
+   Corner brackets stay — they are the System identity. */
+.panel{background:var(--panel);border-color:var(--line);border-radius:8px;
+  padding:20px;margin-bottom:var(--space-3);
+  box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.panel::before,.panel::after{border-color:rgba(0,229,255,.55);width:14px;height:14px}
+/* Hero remains THE bright element; trim its halo so type reads first */
+.hero-gate{filter:none;border-color:rgba(0,229,255,.35)}
+.hero-kicker{text-shadow:none;letter-spacing:.28em}
+.hero-copy h1{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hero-copy h1 .violet{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.sec-banner{border-color:rgba(0,229,255,.28)}
+.sec-banner .sb-title{text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.sec-banner.violet .sb-title{text-shadow:0 2px 14px rgba(0,0,0,.6)}
+/* HUD: quieter avatar/badge chrome, numbers carry the color */
+.avatar{box-shadow:none;border-color:rgba(0,229,255,.5)}
+.badge{background:rgba(10,24,46,.6)}
+.badge .k{font-size:11px;letter-spacing:.14em}
+.hudid .nm{letter-spacing:.06em}
+/* XP bar: the one glowing progress moment, kept deliberate */
+.bar>i{box-shadow:0 0 8px rgba(0,180,255,.45)}
+.meta{font-size:13px;letter-spacing:.04em}
+/* Tabs: no shine sweep, no lift; active state = solid accent only */
+.tab{letter-spacing:.12em;padding:11px 16px;transition:color .18s,border-color .18s,background .18s}
+.tab::before{display:none}
+.tab:hover{transform:none;border-color:rgba(0,229,255,.6)}
+.tab.active{background:linear-gradient(135deg,#0077ff,#6d28d9);box-shadow:none}
+/* Section titles: hierarchy by size/weight, less tracking shout */
+.st h2{font-size:16px;letter-spacing:.14em}
+.tag{font-size:11px;letter-spacing:.08em}
+.hint{font-size:15px;line-height:1.6}
+/* Quest rows: remove shine sweep, generous tap area, clearer states */
+.q{padding:14px 12px;transition:background .18s}
+.q::before{display:none}
+.q:hover{background:rgba(0,119,255,.08)}
+.qnm{font-size:16px;line-height:1.35}
+.qsb{font-size:12px;letter-spacing:.06em;text-transform:none}
+.q.done .box{box-shadow:none}
+.xp{letter-spacing:.04em}
+/* Boss cards: quiet surface, accent edge only */
+.boss{background:rgba(16,12,40,.55)}
+.boss h3{letter-spacing:.06em;font-size:15px}
+.boss .ds{font-size:14px;line-height:1.55}
+.boss .pc{color:#cfa6ff;letter-spacing:.06em}
+/* Buttons: one primary accent, no glow competition */
+.btn{letter-spacing:.1em;transition:background .18s,border-color .18s,color .18s}
+.btn:hover{box-shadow:none}
+/* Companion: keep professional window, soften neon frame */
+#gFigWrap{border-color:rgba(168,85,247,.45)}
+#gFigWrap::after{box-shadow:none}
+#gRankTag{text-shadow:none}
+#gBubble{border-color:rgba(0,229,255,.4)!important}
+.gbHead{letter-spacing:.2em!important}
+#gBubbleText .cursor{box-shadow:none}
+/* Toasts/modals: calm surface */
+.msg{border-color:rgba(0,229,255,.45)!important}
+.mbox h3{letter-spacing:.1em}
+.msub,.mbox .msub{letter-spacing:.12em}
+/* Focus visibility (keyboard + switch access) */
+:focus-visible{outline:2px solid #00e5ff;outline-offset:2px}
+.tab:focus-visible,.q:focus-visible,.btn:focus-visible{outline:2px solid #00e5ff;outline-offset:2px}
+/* Mobile: readable type, companion never covers the quest list */
+@media(max-width:768px){
+  .wrap{padding:14px 12px 96px}
+  .panel{padding:16px}
+  .qnm{font-size:15.5px}
+  .tab{padding:10px 13px;font-size:11px}
+  #guidePop{max-width:calc(100vw - 16px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .page{animation:none}
+  .bar>i{transition:none}
+  .tab,.q,.btn{transition:none}
+}
