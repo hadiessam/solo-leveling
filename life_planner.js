@@ -21,11 +21,11 @@ const PlannerSystem = (function(){
           '20:00': { category: 'Evening Review', title: 'Income Review, Expense Logging & Reflection', active: true }
         },
         goalsHierarchy: {
-          vision: 'Independent Performance Marketing Professional & Future Digital Agency Founder',
+          vision: 'Founder of a multinational advertising agency built from Egypt',
           yearly: [
             {
               id: 'g_year_1',
-              title: 'Build a Hybrid Career with 30,000–50,000 EGP Monthly Income',
+              title: 'Build a Multinational Advertising Agency from Egypt (Dollar Income)',
               targetDate: '2027',
               progress: 0,
               status: 'in_progress',

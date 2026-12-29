@@ -1014,7 +1014,7 @@ const CHAPTERS = [
 
   {id:'c8', lvl:85, name:'Chapter 8 — Financial Independence',
    req:'Create durable financial stability and long-term options through profitable work and disciplined saving.',
-   missions:['Reach 50,000 EGP monthly income','Build a three-month emergency reserve','Maintain recurring revenue','Review business profitability quarterly','Invest in sustainable long-term growth'],
+   missions:['Reach recurring dollar income from retainers','Build a three-month emergency reserve','Maintain recurring revenue','Review business profitability quarterly','Invest in sustainable long-term growth'],
    paths:[
      {n:'EGYPT', w:'Maintain a stable home base, controlled expenses, and a growing professional reputation.'},
      {n:'REMOTE', w:'Keep access to global opportunities and diversify income sources.'},
@@ -2621,7 +2621,7 @@ function drawFinanceSection(){
       + '<div class="runway-widget">'
       + (target ? '<div class="bar" style="height:14px;margin-bottom:14px;"><i style="width:' + pct + '%;background:linear-gradient(90deg,var(--gold),#ffe066);"></i></div>' : '')
       + '<div class="runway-breakdown-grid">'
-      + '<div class="rb-item"><span class="rb-title">Monthly income target</span><span class="rb-val">30,000–50,000 EGP</span><span class="rb-sub">Monthly collected-income target</span></div>'
+      + '<div class="rb-item"><span class="rb-title">Monthly income target</span><span class="rb-val">Dollar income</span><span class="rb-sub">Multiple streams → multinational agency</span></div>'
       + '<div class="rb-item"><span class="rb-title">Home base</span><span class="rb-val">Egypt</span><span class="rb-sub">Local and remote work model</span></div>'
       + '<div class="rb-item"><span class="rb-title">Financial priority</span><span class="rb-val">Emergency reserve</span><span class="rb-sub">Build toward 3 months of essential expenses</span></div>'
       + '</div>'

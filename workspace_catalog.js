@@ -4,7 +4,7 @@ const AgencyCatalog = {
     ['Position the agency','Strategy','Compare three Egypt-based competitors and interview two buyers.','Write a positioning statement naming the buyer, problem and measurable value.'],
     ['Choose a profitable niche','Research','Estimate the addressable niche and typical ad budget.','Document an ideal client profile, disqualifiers and a validated buying trigger.'],
     ['Package the services','Offer design','Define channels, deliverables and scope exclusions.','Publish a scoped offer with cadence, success criteria and revision terms.'],
-    ['Model pricing and margin','Finance','Estimate delivery hours, tools and acquisition costs in EGP.','Document a price floor, margin and client count needed for 30,000–50,000 EGP monthly.'],
+    ['Model pricing and margin','Finance','Estimate delivery hours, tools and acquisition costs in EGP.','Document a price floor, margin and client count needed for dollar retainers and agency scale.'],
     ['Build a professional presence','Brand','Set the name, identity and contact channel.','Publish a working agency page with offer, contact form and privacy information.'],
     ['Build a genuine portfolio','Creative strategy','Collect permission for real work or label an original demonstration clearly.','Publish a case study with attribution, method and only substantiated results.'],
     ['Build a prospect list','Prospecting','Define signals for Egyptian prospects and optional GCC or remote expansion.','Qualify ten prospects with source, fit and next action.'],

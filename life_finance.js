@@ -56,7 +56,7 @@ const FinanceSystem = (function(){
     return `
       <div class="panel" style="margin-top:20px;">
         <div class="st"><h2>Egypt-Based Financial Planning</h2><span class="tag">FINANCIAL STABILITY</span></div>
-        <div class="hint">Track real collected income, actual expenses, and available savings. The monthly income target is 30,000–50,000 EGP. Unpaid invoices and proposals do not count as collected income.</div>
+        <div class="hint">Track real collected income, actual expenses, and available savings. The goal is dollar income and multiple streams on the road to a multinational agency — EGP salary is step one, not the ceiling. Unpaid invoices and proposals do not count as collected income.</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0;">
           <div style="background:rgba(37,224,122,0.06);border:1px solid var(--line);border-radius:6px;padding:12px;">
             <div style="font-size:10.5px;color:var(--muted);font-family:var(--hud);">MONTHLY INCOME TARGET</div>

@@ -14,7 +14,7 @@ const STATS = [
   {key:'skills',   name:'Skills',           icon:'skills',  start:4,
    why:'Strong in paid media and analytics. The gap is Google Ads depth, TikTok/Snapchat, and measurement rigour.'},
   {key:'money',    name:'Money',            icon:'money', start:1,
-   why:'Leaving IRA end of Dec 2026. Target: EGP 20,000-30,000/mo role first, then 30,000-50,000+ with clients. Income is the #1 priority.'},
+   why:'Leaving IRA end of Dec 2026. Real goal: multinational advertising agency from Egypt, dollar income, multiple streams. EGP 20,000/mo role is step one, not the destination.'},
   {key:'selfdev',  name:'Self-Development', icon:'selfdev', start:5,
    why:'Degree plus five certifications. English measured: Listening 63 (C1), Speaking 50, Reading 48, Writing 33 (A2). Writing is the whole gap.'},
   {key:'health',   name:'Health',           icon:'health', start:2,
@@ -605,9 +605,9 @@ const BOSSES = [
   {
     id: 'b5',
     raidId: 'raid_egypt_remote',
-    name: 'MAIN RAID — First Income: Job + First Client (EGP 20-30k to 50k)',
+    name: 'MAIN RAID — Multinational Agency: Dollar Income from Egypt',
     nameAr: 'Boss Raid 2 — Income Breakthrough & Remote Work from Egypt',
-    desc: 'THE main quest: land an EGP 20,000-30,000/mo role and/or first paid client, then build collected income to 30,000-50,000 EGP/mo from Egypt.',
+    desc: 'THE main quest: job + first client first, then retainers, AI automation, personal brand and faceless channels — building an Egypt-based agency that becomes multinational, paid in dollars.',
     descAr: 'Define services and pricing, win paying clients in Egypt, and build a stable remote income source.',
     xp: 175,
     reward: 3000,
@@ -627,12 +627,12 @@ const BOSSES = [
       'Send 30 personalized outreach messages to business owners and decision-makers',
       'Complete at least 5 discovery calls or serious client conversations',
       'Send 5 tailored proposals with clear scope, price, and expected deliverables',
-      'Sign the job offer (EGP 20-30k) OR close the first paid client and collect first payment',
+      'Sign the job offer OR close the first paid client and collect first payment',
       'Deliver the first project professionally and document measurable outcomes',
       'Request a testimonial and propose an ongoing monthly management retainer',
       'Build GCC-remote pipeline: freelance profiles + 10 tailored Egypt/GCC proposals',
       'Build a repeatable weekly pipeline for prospecting, follow-ups, referrals, and proposals',
-      'Reach 30,000 EGP in collected monthly income, then build toward 50,000 EGP'
+      'Reach first recurring dollar income, then stack retainers toward agency scale'
     ]
   },
   {

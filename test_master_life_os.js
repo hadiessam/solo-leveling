@@ -94,7 +94,14 @@ filesToTest.forEach(file => {
 assert(!secretFound, 'No legacy JSONBin credential signature in active scripts');
 
 const swContent = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-assert(/const CACHE\s*=\s*'solo-leveling-v57-audit-fixes'/.test(swContent), 'Service Worker uses the v56 gate-monarch cache');
+assert(/const CACHE\s*=\s*'solo-leveling-v59-compass'/.test(swContent), 'Service Worker uses the v59 compass cache');
+assert(swContent.includes('compass.js') && swContent.includes('compass.css'), 'Service Worker precaches compass layer');
+const compassContent = fs.readFileSync(path.join(ROOT, 'compass.js'), 'utf8');
+assert(compassContent.includes('soloCompassV1') && !compassContent.includes("localStorage.setItem('soloV6'"), 'Compass uses own storage, never writes soloV6');
+assert(compassContent.includes('NO EXCUSES. NO SHORTCUTS. JUST EXECUTION.') && compassContent.includes('تأخر الطريق'), 'Compass motto + Arabic quotes present');
+assert(compassContent.includes('multinational') && compassContent.includes('3-DAY RESTART'), 'Compass vision + restart challenge present');
+const idxHtml = fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+assert(idxHtml.includes('compass.css') && idxHtml.includes('compass.js') && idxHtml.includes('MULTINATIONAL AGENCY'), 'Compass wired into index.html');
 assert(!swContent.includes('life_career.js') && !swContent.includes('life_brain.js'), 'Service Worker excludes removed career/brain modules');
 
 const manifestContent = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));

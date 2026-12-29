@@ -337,7 +337,7 @@ function repairState(state){
     ['yearly','quarterly','monthly'].forEach(tier => {
       (Array.isArray(hierarchy[tier]) ? hierarchy[tier] : []).forEach(goal => {
         if(goal && /saudi|riyadh|jeddah|السعودية|الرياض|جدة/i.test(JSON.stringify(goal))){
-          goal.title = tier === 'yearly' ? 'Build a Hybrid Career with 30,000–50,000 EGP Monthly Income' : 'Acquire Paying Egyptian Clients and Build Remote Income';
+          goal.title = tier === 'yearly' ? 'Build a Multinational Advertising Agency from Egypt (Dollar Income)' : 'Acquire Paying Egyptian Clients and Build Remote Income';
           goal.why = 'Build reliable income through Egyptian clients, remote employment, and recurring freelance retainers.';
           goal.progress = 0;
           goal.status = 'in_progress';

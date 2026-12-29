@@ -224,7 +224,7 @@ const WHY_LINES = [
 
 const GOAL_LINES = [
   "GOAL: First income. A signed offer or a first paying client — that is the Main Raid.",
-  "GOAL: EGP 20,000-30,000 a month first. Then 30,000-50,000. Numbers, not wishes.",
+  "GOAL: multinational agency from Egypt, dollar income, multiple streams. Numbers, not wishes.",
   "GOAL: English B2. Writing is the gap — close it one recorded answer at a time.",
   "GOAL: Three client touches a day. Quality over volume, every day.",
   "GOAL: Check the job pipeline daily. Replies and interviews are boss damage.",
