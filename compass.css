@@ -37,3 +37,21 @@
 .cmp-vocab td[dir=rtl]{font-family:Cairo,sans-serif;text-align:right}
 @media(max-width:560px){.cmp-table th:nth-child(4),.cmp-table td:nth-child(4){display:none}.cmp-panel{padding:15px}}
 @media(prefers-reduced-motion:reduce){.cmp-btn{transition:none}}
+/* v60: wallet, shop, review */
+.cmp-mission .gold{color:#ffd76a;font-weight:800}
+.cmp-wallet{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.cmp-stat{border:1px solid rgba(255,215,106,.25);border-radius:12px;padding:13px;background:rgba(6,11,24,.55)}
+.cmp-stat .n{display:block;color:#ffd76a;font-size:19px;font-weight:900;line-height:1.25}
+.cmp-stat .l{display:block;color:var(--cmp-muted);font-size:12.5px;margin-top:4px;line-height:1.5}
+.cmp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cmp-actions .cmp-btn{margin-top:0}
+.cmp-btn:disabled{opacity:.45;cursor:not-allowed}
+.cmp-buy{display:block;margin-top:12px;border-color:rgba(255,215,106,.55);color:#ffd76a}
+.cmp-shop-item.locked{opacity:.72}
+.cmp-why{color:#ffcf7d;font-size:12.5px;margin-top:10px;line-height:1.55}
+.cmp-done{color:#7dffb0;font-weight:700;font-size:13px}
+.cmp-review-row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:14px;background:rgba(6,11,24,.55);margin-top:10px}
+.cmp-review-row b{color:#fff;font-size:17px}
+.cmp-review-row .cmp-btn{flex:none;margin-top:0}
+.vcAr{font-family:Cairo,sans-serif;direction:rtl;text-align:right;font-size:17px;font-weight:800;color:#00F0FF;margin:8px 0 4px;line-height:1.8}
+@media(max-width:560px){.cmp-review-row{flex-direction:column}.cmp-review-row .cmp-btn{width:100%}}

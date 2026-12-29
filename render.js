@@ -1420,7 +1420,7 @@ function drawVocab(){
 
   const words = typeof todaysVocab === 'function' ? todaysVocab() : [];
   const learnedCount = typeof vocabLearnedTodayCount === 'function' ? vocabLearnedTodayCount() : 0;
-  const totalBase = Math.min(words.length, typeof VOCAB_PER_DAY !== 'undefined' ? VOCAB_PER_DAY : 15);
+  const totalBase = Math.min(words.length, typeof VOCAB_PER_DAY !== 'undefined' ? VOCAB_PER_DAY : 5);
 
   const vt = $('vocabTag');
   if(vt){
@@ -1452,6 +1452,7 @@ function drawVocab(){
       +   '</div>'
       +   '<div class="vcPhonetic" style="font-size:0.8rem;color:var(--muted);font-style:italic;">' + esc(w.phonetic || '') + '</div>'
       + '</div>'
+      + (w.ar ? '<div class="vcAr" dir="rtl" lang="ar">' + esc(w.ar) + '</div>' : '')
       + '<div class="vcDef">' + esc(w.def) + '</div>'
       + '<div class="vcEx">&ldquo;' + esc(w.ex) + '&rdquo;</div>'
       + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);flex-wrap:wrap;gap:8px;">'
@@ -1491,7 +1492,7 @@ function drawVocab(){
           return '<div class="vbRow ' + st + '">'
             + '<span class="vbWord">' + esc(w.w) + '</span>'
             + '<button class="speak-btn-mini" onclick="speakVocabWord(\'' + cleanW + '\')" style="background:transparent;border:none;color:var(--glow);cursor:pointer;font-size:0.8rem;padding:0 2px;">🔊</button>'
-            + '<span class="vbAr">' + esc((w.def || '').split(':')[0]) + '</span>'
+            + '<span class="vbAr" dir="rtl" lang="ar">' + esc(w.ar || (w.def || '').split(':')[0]) + '</span>'
             + (on ? '<span class="vbTick">' + ic('check',14) + '</span>' : '')
             + '</div>';
         }).join('')
@@ -1915,7 +1916,8 @@ const PORTALS = {
     bg: 'assets/bg/bg-dashboard.jpg',
     tabs: [
       { id: 'dash', label: 'Dashboard' },
-      { id: 'lifestatus', label: 'Overview' }
+      { id: 'lifestatus', label: 'Overview' },
+      { id: 'shop', label: '🛒 Reward Shop' }
     ]
   },
   quests: {
@@ -1960,7 +1962,7 @@ const PORTALS = {
     tabs: [
       { id: 'knowledge', label: 'Knowledge Base' },
       { id: 'skills', label: 'Skills' },
-      { id: 'vocab', label: 'Vocabulary (15/day)' },
+      { id: 'vocab', label: 'Vocabulary (5/day + Review)' },
       { id: 'speaking', label: 'Speaking' },
       { id: 'podcasts', label: 'Podcasts' },
       { id: 'library', label: 'Library' }
@@ -2074,6 +2076,7 @@ function drawTab(page){
     case 'knowledge':  drawKnowledgeBaseSection(); break;
     case 'skills':     drawSkillsSection(); break;
     case 'vocab':      drawVocab(); break;
+    case 'shop':       if(window.Compass) Compass.renderShop(); break;
     case 'expenses':   drawFinanceSection(); break;
     case 'journal':    drawJournalSection(); break;
     case 'weekly':     drawWeekly(); break;

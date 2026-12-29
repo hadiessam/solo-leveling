@@ -94,7 +94,7 @@ filesToTest.forEach(file => {
 assert(!secretFound, 'No legacy JSONBin credential signature in active scripts');
 
 const swContent = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-assert(/const CACHE\s*=\s*'solo-leveling-v59-compass'/.test(swContent), 'Service Worker uses the v59 compass cache');
+assert(/const CACHE\s*=\s*'solo-leveling-v60-reward-shop'/.test(swContent), 'Service Worker uses the v60 reward-shop cache');
 assert(swContent.includes('compass.js') && swContent.includes('compass.css'), 'Service Worker precaches compass layer');
 const compassContent = fs.readFileSync(path.join(ROOT, 'compass.js'), 'utf8');
 assert(compassContent.includes('soloCompassV1') && !compassContent.includes("localStorage.setItem('soloV6'"), 'Compass uses own storage, never writes soloV6');
@@ -102,6 +102,55 @@ assert(compassContent.includes('NO EXCUSES. NO SHORTCUTS. JUST EXECUTION.') && c
 assert(compassContent.includes('multinational') && compassContent.includes('3-DAY RESTART'), 'Compass vision + restart challenge present');
 const idxHtml = fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
 assert(idxHtml.includes('compass.css') && idxHtml.includes('compass.js') && idxHtml.includes('MULTINATIONAL AGENCY'), 'Compass wired into index.html');
+/* v60 economy + vocab integration (pure logic, no DOM) */
+const CompassApi = require(path.join(ROOT, 'compass.js'));
+const ECO = CompassApi.economy;
+assert(CompassApi.shop.length === 19 && CompassApi.caps.day === 150 && CompassApi.caps.week === 500, 'Reward Shop catalog + leisure caps present');
+{
+  const e = ECO.defaultState(); e.gold = 1000;
+  const anime = CompassApi.shop.find(i => i.id === 'anime');
+  assert(!ECO.canBuy(e, anime, '2026-12-30', 2).ok, 'Shop locked until all 3 core missions done');
+  assert(ECO.canBuy(e, anime, '2026-12-30', 3).ok, 'Shop unlocks at 3/3 core missions');
+  assert(ECO.applyBuy(e, anime, '2026-12-30', 3).ok && e.gold === 960, 'Buy deducts Gold exactly once');
+  ECO.applyBuy(e, anime, '2026-12-30', 3);
+  assert(!ECO.canBuy(e, anime, '2026-12-30', 3).ok, 'Per-item daily limit enforced (anime max 2/day)');
+  const movie = CompassApi.shop.find(i => i.id === 'movie');
+  assert(!ECO.canBuy(e, movie, '2026-12-30', 3).ok, 'Daily leisure cap 150G enforced');
+  const book = CompassApi.shop.find(i => i.id === 'book');
+  assert(ECO.canBuy(e, book, '2026-12-30', 3).ok, 'Special savings goals exempt from leisure caps');
+  const poor = ECO.defaultState();
+  assert(!ECO.canBuy(poor, anime, '2026-12-30', 3).ok && poor.gold === 0, 'No negative balance / no borrowing');
+  const e2 = ECO.defaultState();
+  assert(ECO.awardGold(e2, 50, 'core', 'core:2026-12-30:revenue', '2026-12-30'), 'Core mission Gold awarded');
+  assert(!ECO.awardGold(e2, 50, 'core', 'core:2026-12-30:revenue', '2026-12-30') && e2.gold === 50, 'No double-pay on refresh/re-click (claim key)');
+  assert(ECO.reverseGold(e2, 50, 'uncheck', 'core:2026-12-30:revenue', '2026-12-30') && e2.gold === 0, 'Uncheck reverses Gold exactly once');
+  const days = {}; let d = '2026-12-24';
+  for (let i = 0; i < 7; i++) { days[d] = { revenue: 1, skill: 1, asset: 1 }; d = ECO.addDays(d, 1); }
+  const e3 = ECO.defaultState();
+  const awarded = ECO.checkStreakBonuses(e3, { days }, '2026-12-30');
+  assert(awarded.length === 2 && e3.gold === 125, 'Streak bonuses 3d+7d awarded once per streak (25+100)');
+  assert(ECO.checkStreakBonuses(e3, { days }, '2026-12-30').length === 0 && e3.gold === 125, 'Streak bonuses never double-pay');
+  const e4 = ECO.defaultState(); e4.gold = 1000;
+  const token = CompassApi.shop.find(i => i.id === 'token');
+  ECO.applyBuy(e4, token, '2026-12-30', 3);
+  assert(e4.tokens === 1 && !ECO.canBuy(e4, token, '2026-12-30', 3).ok, 'Shadow Protection Token max 1 held');
+  const e5 = ECO.defaultState();
+  e5.vocab['v_ROAS'] = { word: 'ROAS', firstSeen: '2026-12-29', stage: 0, reviews: 0, nextDue: '2026-12-30' };
+  assert(ECO.vocabDue(e5, '2026-12-30').length === 1, 'SRS word due after 1 day');
+  ECO.reviewWord(e5, 'ROAS', '2026-12-30');
+  assert(e5.vocab['v_ROAS'].nextDue === '2027-01-02' && ECO.vocabDue(e5, '2026-12-30').length === 0, 'SRS review advances interval 1d -> 3d');
+}
+{
+  const vocabSrc = fs.readFileSync(path.join(ROOT, 'vocab.js'), 'utf8');
+  const pool = eval(vocabSrc.match(/const VOCAB = (\[[\s\S]*?\n\]);/)[1]);
+  assert(pool.length >= 260, 'Merged vocab pool expanded (old + agency/AI/content): ' + pool.length);
+  assert(new Set(pool.map(v => v.w.toLowerCase())).size === pool.length, 'Vocab pool has zero duplicate words');
+  assert(pool.every(v => v.ar && v.def && v.ex), 'Every vocab word has Arabic meaning, definition, example');
+  assert(/const VOCAB_PER_DAY = 5;/.test(vocabSrc), 'Vocabulary is 5 new words/day');
+  assert(vocabSrc.includes('NO cycle reset'), 'Seen vocabulary never resets — seen words never return as new');
+}
+assert(compassContent.includes('soloEconomyV1') && compassContent.includes('Reward Shop'), 'Gold economy in own storage key');
+assert(compassContent.includes('cmpVocabReview') && compassContent.includes('cmpCourses') && compassContent.includes('cmpBooks'), 'Compass content distributed into native sections');
 assert(!swContent.includes('life_career.js') && !swContent.includes('life_brain.js'), 'Service Worker excludes removed career/brain modules');
 
 const manifestContent = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
@@ -112,7 +161,7 @@ assert(!htmlContent.includes('id="career"') && !htmlContent.includes('id="brain"
 assert(!htmlContent.includes('class="vitals-row"') && !htmlContent.includes('id="hpVal"') && !htmlContent.includes('id="manaVal"'), 'HP & Mana vitals removed from HUD');
 assert(htmlContent.includes('class="hunter-progress-panel"') && htmlContent.includes('id="hpLevelVal"'), 'Hunter Progress Summary bar present in index.html');
 assert(!htmlContent.includes('slPageStamp') && !htmlContent.includes('STALE_MS'), 'Removed manual/timer page-reload hacks (except SW controllerchange)');
-assert(htmlContent.includes('0 / 15'), 'Vocabulary UI displays 15 words/day');
+assert(htmlContent.includes('0 / 5 LEARNED') && htmlContent.includes('id="shop"'), 'Vocabulary UI displays 5 new words/day + Reward Shop page exists');
 
 const diagContent = fs.readFileSync(path.join(ROOT, 'ui_diagnostics.js'), 'utf8');
 assert(!diagContent.includes('|| 8028') && !diagContent.includes(': 32;') && !diagContent.includes('|| 21'), 'Fake UI fallbacks removed from DiagnosticsModal');
@@ -275,7 +324,7 @@ assert(roll1.rolledOver === true, 'Scenario 1: Rolled over from 2026-11-11 to 20
 const day1Missions = TaskEngine.getDailyMissions('2026-11-12');
 assert(day1Missions.length >= 5 && day1Missions.length <= 7, `Scenario 1: Generated 5-7 daily missions (${day1Missions.length})`);
 assert(day1Missions.every(m => !/Second Brain|HP Damage/i.test(m.name)), 'Scenario 1: Clear realistic daily mission titles');
-assert(todaysVocab('2026-11-12').length === 15, 'Scenario 1: Selected 15 vocabulary words for today');
+assert(todaysVocab('2026-11-12').length === 5, 'Scenario 1: Selected 5 new vocabulary words for today');
 assert(Object.keys(S.habitsToday).length === 0, 'Scenario 1: Daily habits reset unchecked');
 assert(S.dailyHistory['2026-11-11'] && S.dailyHistory['2026-11-11'].activeDay === true, 'Scenario 1: Yesterday archived into dailyHistory');
 
@@ -369,10 +418,10 @@ console.log('\n--- Scenarios 10–11: Vocab 15/Day Rotation & Daily Habits Histo
 const vDayA1 = todaysVocab('2026-11-14').map(w => w.w);
 const vDayA2 = todaysVocab('2026-11-14').map(w => w.w);
 const vDayB  = todaysVocab('2026-11-15').map(w => w.w);
-assert(vDayA1.length === 15, `Scenario 10: Exactly 15 vocab words selected today (${vDayA1.length})`);
+assert(vDayA1.length === 5, `Scenario 10: Exactly 5 new vocab words selected today (${vDayA1.length})`);
 assert(JSON.stringify(vDayA1) === JSON.stringify(vDayA2), 'Scenario 10: Refresh keeps exact same 15 words on same date');
 const overlapAB = vDayA1.filter(w => vDayB.includes(w)).length;
-assert(overlapAB < 15 && vDayB.length === 15, `Scenario 10: Tomorrow rotates to a new 15-word set (overlap=${overlapAB})`);
+assert(overlapAB === 0 && vDayB.length === 5, `Scenario 10: Tomorrow rotates to 5 brand-new words, zero overlap (overlap=${overlapAB})`);
 
 S.xp = 500;
 setVocabStatus(vDayA1[0], 'mastered');

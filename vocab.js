@@ -1448,16 +1448,746 @@ const VOCAB = [
     "ar": "يكتشف ويفهم الحل بذكاء",
     "def": "To discover or understand the solution to a problem through thought and investigation.",
     "ex": "Analyze the click-to-lead drop-off to figure out why mobile visitors are abandoning the page."
+  },
+  {
+    "w": "Campaign",
+    "cat": "Agency & Clients",
+    "phonetic": "/kæmˈpeɪn/",
+    "ar": "حملة إعلانية",
+    "def": "A coordinated set of ads with one objective, audience and budget.",
+    "ex": "We launched a new lead generation campaign for the diploma."
+  },
+  {
+    "w": "Lead Generation",
+    "cat": "Performance Marketing",
+    "phonetic": "/liːd ˌdʒenəˈreɪʃn/",
+    "ar": "توليد العملاء المحتملين",
+    "def": "Attracting people who show interest and leave their contact details.",
+    "ex": "Our specialty is lead generation for education brands."
+  },
+  {
+    "w": "Qualified Lead",
+    "cat": "Performance Marketing",
+    "phonetic": "/ˈkwɒlɪfaɪd liːd/",
+    "ar": "عميل محتمل مؤهل",
+    "def": "A lead who matches the criteria and is likely to buy.",
+    "ex": "Only 35% of the form leads were qualified leads."
+  },
+  {
+    "w": "Sales Qualified Lead",
+    "cat": "Agency & Clients",
+    "phonetic": "/seɪlz ˈkwɒlɪfaɪd liːd/",
+    "ar": "عميل مؤهل للمبيعات",
+    "def": "A lead the sales team accepted as ready for a real conversation.",
+    "ex": "Sales qualified leads matter more than raw lead volume."
+  },
+  {
+    "w": "Lead Quality",
+    "cat": "Performance Marketing",
+    "phonetic": "/liːd ˈkwɒləti/",
+    "ar": "جودة العملاء المحتملين",
+    "def": "How likely leads are to become paying customers.",
+    "ex": "Cheap leads hurt if lead quality is low."
+  },
+  {
+    "w": "Instant Form",
+    "cat": "Performance Marketing",
+    "phonetic": "/ˈɪnstənt fɔːm/",
+    "ar": "نموذج فوري داخل المنصة",
+    "def": "A Meta lead form that opens inside Facebook or Instagram.",
+    "ex": "The Instant Form collected 11,406 leads."
+  },
+  {
+    "w": "Landing Page",
+    "cat": "Performance Marketing",
+    "phonetic": "/ˈlændɪŋ peɪdʒ/",
+    "ar": "صفحة هبوط",
+    "def": "The page a visitor reaches after clicking an ad, built to convert.",
+    "ex": "The landing page conversion rate is 12%."
+  },
+  {
+    "w": "Creative Testing",
+    "cat": "Performance Marketing",
+    "phonetic": "/kriˈeɪtɪv ˈtestɪŋ/",
+    "ar": "اختبار الإعلانات الإبداعية",
+    "def": "Systematically testing ad angles, hooks and formats to find winners.",
+    "ex": "Creative testing found the winning hook in three days."
+  },
+  {
+    "w": "Hook Rate",
+    "cat": "Performance Marketing",
+    "phonetic": "/hʊk reɪt/",
+    "ar": "معدل جذب الانتباه في أول ثوانٍ",
+    "def": "Share of viewers who watch the first 3 seconds of a video ad.",
+    "ex": "A low hook rate means the opening is weak."
+  },
+  {
+    "w": "Hold Rate",
+    "cat": "Performance Marketing",
+    "phonetic": "/həʊld reɪt/",
+    "ar": "معدل الاستمرار في المشاهدة",
+    "def": "Share of viewers who keep watching after the hook.",
+    "ex": "Good storytelling raises the hold rate."
+  },
+  {
+    "w": "Offer",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈɒfə/",
+    "ar": "العرض التجاري",
+    "def": "What you sell, to whom, at what price and with what promise.",
+    "ex": "A clear offer beats a clever ad."
+  },
+  {
+    "w": "Angle",
+    "cat": "Performance Marketing",
+    "phonetic": "/ˈæŋɡl/",
+    "ar": "زاوية الإعلان",
+    "def": "The specific reason or story used to sell the same product.",
+    "ex": "We tested three angles: price, career and prestige."
+  },
+  {
+    "w": "Customer Avatar",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈkʌstəmə ˈævətɑː/",
+    "ar": "شخصية العميل المثالي",
+    "def": "A detailed profile of the ideal customer you target.",
+    "ex": "Our customer avatar is a 28-year-old professional."
+  },
+  {
+    "w": "Funnel",
+    "cat": "Performance Marketing",
+    "phonetic": "/ˈfʌnl/",
+    "ar": "قمع المبيعات",
+    "def": "The stages from first click to paying customer.",
+    "ex": "Most leads drop in the middle of the funnel."
+  },
+  {
+    "w": "Webinar",
+    "cat": "Content & Brand",
+    "phonetic": "/ˈwebɪnɑː/",
+    "ar": "ندوة عبر الإنترنت",
+    "def": "A live online seminar used to teach and sell.",
+    "ex": "The webinar converted 20% of attendees."
+  },
+  {
+    "w": "Show-Up Rate",
+    "cat": "Agency & Clients",
+    "phonetic": "/ʃəʊ ʌp reɪt/",
+    "ar": "معدل الحضور الفعلي",
+    "def": "Share of booked people who actually attend.",
+    "ex": "Reminders raised the show-up rate to 70%."
+  },
+  {
+    "w": "No-Show",
+    "cat": "Agency & Clients",
+    "phonetic": "/nəʊ ʃəʊ/",
+    "ar": "عدم الحضور",
+    "def": "Someone who booked but did not attend.",
+    "ex": "Every no-show wastes a sales slot."
+  },
+  {
+    "w": "Appointment",
+    "cat": "Agency & Clients",
+    "phonetic": "/əˈpɔɪntmənt/",
+    "ar": "موعد محجوز",
+    "def": "A scheduled meeting or call with a prospect.",
+    "ex": "We booked 40 appointments this week."
+  },
+  {
+    "w": "Closing",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈkləʊzɪŋ/",
+    "ar": "إغلاق الصفقة",
+    "def": "Getting the prospect to agree and pay.",
+    "ex": "Closing starts with clear value, not pressure."
+  },
+  {
+    "w": "Objection",
+    "cat": "Agency & Clients",
+    "phonetic": "/əbˈdʒekʃn/",
+    "ar": "اعتراض العميل",
+    "def": "A reason a prospect gives for not buying yet.",
+    "ex": "Price is the most common objection."
+  },
+  {
+    "w": "Guarantee",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˌɡærənˈtiː/",
+    "ar": "ضمان",
+    "def": "A promise that reduces the buyer's risk.",
+    "ex": "The guarantee made the offer easier to accept."
+  },
+  {
+    "w": "Testimonial",
+    "cat": "Content & Brand",
+    "phonetic": "/ˌtestɪˈməʊniəl/",
+    "ar": "شهادة عميل",
+    "def": "A customer's statement praising your work.",
+    "ex": "One strong testimonial beats ten claims."
+  },
+  {
+    "w": "Case Study",
+    "cat": "Agency & Clients",
+    "phonetic": "/keɪs ˈstʌdi/",
+    "ar": "دراسة حالة",
+    "def": "A documented story of results you achieved for a client.",
+    "ex": "The case study shows CPL dropping 61%."
+  },
+  {
+    "w": "Portfolio",
+    "cat": "Agency & Clients",
+    "phonetic": "/pɔːtˈfəʊliəʊ/",
+    "ar": "معرض الأعمال",
+    "def": "A collection of your best work and proof.",
+    "ex": "Send your portfolio with every proposal."
+  },
+  {
+    "w": "Personal Brand",
+    "cat": "Content & Brand",
+    "phonetic": "/ˈpɜːsənl brænd/",
+    "ar": "العلامة الشخصية",
+    "def": "The reputation and audience built around your name.",
+    "ex": "A personal brand brings inbound clients."
+  },
+  {
+    "w": "Audience",
+    "cat": "Content & Brand",
+    "phonetic": "/ˈɔːdiəns/",
+    "ar": "الجمهور",
+    "def": "The people who follow and consume your content.",
+    "ex": "Build an audience before you need it."
+  },
+  {
+    "w": "Engagement",
+    "cat": "Content & Brand",
+    "phonetic": "/ɪnˈɡeɪdʒmənt/",
+    "ar": "التفاعل",
+    "def": "Likes, comments, shares and saves on content.",
+    "ex": "Saves are the strongest engagement signal."
+  },
+  {
+    "w": "Impressions",
+    "cat": "Performance Marketing",
+    "phonetic": "/ɪmˈpreʃnz/",
+    "ar": "مرات الظهور",
+    "def": "How many times an ad was shown, including repeats.",
+    "ex": "The campaign delivered 8 million impressions."
+  },
+  {
+    "w": "Reach",
+    "cat": "Performance Marketing",
+    "phonetic": "/riːtʃ/",
+    "ar": "الوصول",
+    "def": "How many unique people saw the ad.",
+    "ex": "Reach was 1.4 million accounts."
+  },
+  {
+    "w": "Frequency",
+    "cat": "Performance Marketing",
+    "phonetic": "/ˈfriːkwənsi/",
+    "ar": "تكرار الظهور",
+    "def": "Average times each person saw the ad.",
+    "ex": "High frequency causes ad fatigue."
+  },
+  {
+    "w": "Budget Allocation",
+    "cat": "Performance Marketing",
+    "phonetic": "/ˈbʌdʒɪt ˌæləˈkeɪʃn/",
+    "ar": "توزيع الميزانية",
+    "def": "How spend is split across campaigns and audiences.",
+    "ex": "Budget allocation follows the data, not opinions."
+  },
+  {
+    "w": "Optimization",
+    "cat": "Performance Marketing",
+    "phonetic": "/ˌɒptɪmaɪˈzeɪʃn/",
+    "ar": "التحسين المستمر",
+    "def": "Improving campaigns based on performance data.",
+    "ex": "Weekly optimization keeps CPL stable."
+  },
+  {
+    "w": "Audience Segmentation",
+    "cat": "Performance Marketing",
+    "phonetic": "/ˈɔːdiəns ˌseɡmenˈteɪʃn/",
+    "ar": "تقسيم الجمهور",
+    "def": "Splitting audiences into meaningful groups.",
+    "ex": "Segmentation by program improved lead quality."
+  },
+  {
+    "w": "Broad Targeting",
+    "cat": "Performance Marketing",
+    "phonetic": "/brɔːd ˈtɑːɡɪtɪŋ/",
+    "ar": "الاستهداف الواسع",
+    "def": "Letting the algorithm find buyers with minimal restrictions.",
+    "ex": "Broad targeting outperformed narrow interests."
+  },
+  {
+    "w": "Pixel Event",
+    "cat": "Performance Marketing",
+    "phonetic": "/ˈpɪksl ɪˈvent/",
+    "ar": "حدث التتبع",
+    "def": "A tracked action like Lead or Purchase sent to Meta.",
+    "ex": "Fire the Lead pixel event on form submit."
+  },
+  {
+    "w": "Tracking",
+    "cat": "Performance Marketing",
+    "phonetic": "/ˈtrækɪŋ/",
+    "ar": "التتبع والقياس",
+    "def": "Measuring user actions across ads, site and CRM.",
+    "ex": "Without tracking, optimization is guessing."
+  },
+  {
+    "w": "UTM Parameters",
+    "cat": "Performance Marketing",
+    "phonetic": "/juː tiː em pəˈræmɪtəz/",
+    "ar": "معلمات تتبع الروابط",
+    "def": "Tags added to URLs to identify traffic source and campaign.",
+    "ex": "UTM parameters show which ad brought the lead."
+  },
+  {
+    "w": "CRM",
+    "cat": "Agency & Clients",
+    "phonetic": "/siː ɑː em/",
+    "ar": "نظام إدارة علاقات العملاء",
+    "def": "Software that stores leads, deals and follow-ups.",
+    "ex": "Every lead goes into the CRM the same day."
+  },
+  {
+    "w": "Sales Pipeline",
+    "cat": "Agency & Clients",
+    "phonetic": "/seɪlz ˈpaɪplaɪn/",
+    "ar": "خط سير المبيعات",
+    "def": "The stages a deal moves through before closing.",
+    "ex": "A full sales pipeline means predictable revenue."
+  },
+  {
+    "w": "Automation Workflow",
+    "cat": "AI Automation",
+    "phonetic": "/ˌɔːtəˈmeɪʃn ˈwɜːkfləʊ/",
+    "ar": "سير عمل مؤتمت",
+    "def": "A sequence of automatic steps triggered by an event.",
+    "ex": "The automation workflow alerts sales instantly."
+  },
+  {
+    "w": "AI Agent",
+    "cat": "AI Automation",
+    "phonetic": "/eɪ aɪ ˈeɪdʒənt/",
+    "ar": "وكيل ذكاء اصطناعي",
+    "def": "An AI system that plans and executes multi-step tasks.",
+    "ex": "The AI agent qualifies leads before the call."
+  },
+  {
+    "w": "System Prompt",
+    "cat": "AI Automation",
+    "phonetic": "/ˈsɪstəm prɒmpt/",
+    "ar": "تعليمات النظام للنموذج",
+    "def": "The standing instructions that define an AI's role and rules.",
+    "ex": "A clear system prompt keeps answers on brand."
+  },
+  {
+    "w": "Chatbot",
+    "cat": "AI Automation",
+    "phonetic": "/ˈtʃætbɒt/",
+    "ar": "روبوت محادثة",
+    "def": "An automated chat assistant on a site or messaging app.",
+    "ex": "The chatbot answers FAQs in seconds."
+  },
+  {
+    "w": "Integration",
+    "cat": "AI Automation",
+    "phonetic": "/ˌɪntɪˈɡreɪʃn/",
+    "ar": "الربط بين الأنظمة",
+    "def": "Connecting two tools so data flows automatically.",
+    "ex": "The integration syncs leads to the sheet."
+  },
+  {
+    "w": "Lead Scoring",
+    "cat": "AI Automation",
+    "phonetic": "/liːd ˈskɔːrɪŋ/",
+    "ar": "تقييم العملاء بالنقاط",
+    "def": "Ranking leads by fit and intent signals.",
+    "ex": "Lead scoring puts hot leads first."
+  },
+  {
+    "w": "Nurturing",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈnɜːtʃərɪŋ/",
+    "ar": "رعاية العميل المحتمل",
+    "def": "Staying in touch until a lead is ready to buy.",
+    "ex": "Nurturing turns cold leads into clients."
+  },
+  {
+    "w": "Email Sequence",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈiːmeɪl ˈsiːkwəns/",
+    "ar": "سلسلة رسائل بريدية",
+    "def": "A planned series of emails sent automatically.",
+    "ex": "The email sequence warms new leads for 7 days."
+  },
+  {
+    "w": "Content Calendar",
+    "cat": "Content & Brand",
+    "phonetic": "/ˈkɒntent ˈkælɪndə/",
+    "ar": "تقويم المحتوى",
+    "def": "A schedule of planned posts and videos.",
+    "ex": "The content calendar keeps posting consistent."
+  },
+  {
+    "w": "Carousel",
+    "cat": "Content & Brand",
+    "phonetic": "/ˌkærəˈsel/",
+    "ar": "منشور متعدد الشرائح",
+    "def": "A swipeable multi-slide post on LinkedIn or Instagram.",
+    "ex": "The carousel teaches one idea per slide."
+  },
+  {
+    "w": "Short-Form Video",
+    "cat": "Content & Brand",
+    "phonetic": "/ʃɔːt fɔːm ˈvɪdiəʊ/",
+    "ar": "فيديو قصير",
+    "def": "Vertical video under 60 seconds, like Shorts and Reels.",
+    "ex": "Short-form video grows the channel fastest."
+  },
+  {
+    "w": "Watch Time",
+    "cat": "Content & Brand",
+    "phonetic": "/wɒtʃ taɪm/",
+    "ar": "وقت المشاهدة",
+    "def": "Total minutes viewers spend watching your videos.",
+    "ex": "Watch time decides monetization eligibility."
+  },
+  {
+    "w": "Subscriber",
+    "cat": "Content & Brand",
+    "phonetic": "/səbˈskraɪbə/",
+    "ar": "مشترك في القناة",
+    "def": "Someone who follows your channel for new videos.",
+    "ex": "Every subscriber is future reach you own."
+  },
+  {
+    "w": "Monetization",
+    "cat": "Content & Brand",
+    "phonetic": "/ˌmʌnɪtaɪˈzeɪʃn/",
+    "ar": "تحقيق الربح",
+    "def": "Turning audience attention into revenue.",
+    "ex": "YouTube monetization needs 1,000 subscribers."
+  },
+  {
+    "w": "Sponsorship",
+    "cat": "Content & Brand",
+    "phonetic": "/ˈspɒnsəʃɪp/",
+    "ar": "رعاية إعلانية",
+    "def": "A brand paying to be featured in your content.",
+    "ex": "Sponsorship comes after audience trust."
+  },
+  {
+    "w": "Digital Product",
+    "cat": "Content & Brand",
+    "phonetic": "/ˈdɪdʒɪtl ˈprɒdʌkt/",
+    "ar": "منتج رقمي",
+    "def": "A course, template or ebook sold online.",
+    "ex": "A digital product sells while you sleep."
+  },
+  {
+    "w": "Course Launch",
+    "cat": "Content & Brand",
+    "phonetic": "/kɔːs lɔːntʃ/",
+    "ar": "إطلاق كورس",
+    "def": "The planned release and promotion of a course.",
+    "ex": "The course launch starts with a free webinar."
+  },
+  {
+    "w": "Waitlist",
+    "cat": "Content & Brand",
+    "phonetic": "/ˈweɪtlɪst/",
+    "ar": "قائمة الانتظار",
+    "def": "People registered before a product opens.",
+    "ex": "The waitlist proved demand before building."
+  },
+  {
+    "w": "Upsell",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈʌpsel/",
+    "ar": "البيع الإضافي الأعلى",
+    "def": "Offering a bigger or premium version to a buyer.",
+    "ex": "The upsell doubled average order value."
+  },
+  {
+    "w": "Cross-Sell",
+    "cat": "Agency & Clients",
+    "phonetic": "/krɒs sel/",
+    "ar": "البيع المتقاطع",
+    "def": "Offering a related product to an existing customer.",
+    "ex": "Cross-sell automation to ads clients."
+  },
+  {
+    "w": "Checkout",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈtʃekaʊt/",
+    "ar": "صفحة الدفع",
+    "def": "The final step where the customer pays.",
+    "ex": "A slow checkout kills conversions."
+  },
+  {
+    "w": "Invoice",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈɪnvɔɪs/",
+    "ar": "فاتورة",
+    "def": "A bill requesting payment for work delivered.",
+    "ex": "Send the invoice before starting the work."
+  },
+  {
+    "w": "Contract",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈkɒntrækt/",
+    "ar": "عقد",
+    "def": "A written agreement defining work, price and terms.",
+    "ex": "No contract, no work — protect yourself."
+  },
+  {
+    "w": "Deposit",
+    "cat": "Agency & Clients",
+    "phonetic": "/dɪˈpɒzɪt/",
+    "ar": "دفعة مقدمة",
+    "def": "Part of the price paid before work begins.",
+    "ex": "Take a 50% deposit from new clients."
+  },
+  {
+    "w": "Deadline",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈdedlaɪn/",
+    "ar": "الموعد النهائي",
+    "def": "The date work must be delivered by.",
+    "ex": "Agree the deadline in writing."
+  },
+  {
+    "w": "Revision",
+    "cat": "Agency & Clients",
+    "phonetic": "/rɪˈvɪʒn/",
+    "ar": "طلب تعديل",
+    "def": "A requested change to delivered work.",
+    "ex": "Two revisions are included in the package."
+  },
+  {
+    "w": "Client Acquisition",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈklaɪənt ˌækwɪˈzɪʃn/",
+    "ar": "اكتساب العملاء",
+    "def": "The process of winning new paying clients.",
+    "ex": "Client acquisition comes before infrastructure."
+  },
+  {
+    "w": "Outreach",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈaʊtriːtʃ/",
+    "ar": "التواصل التسويقي المباشر",
+    "def": "Contacting prospects directly to start a conversation.",
+    "ex": "Daily outreach fills the pipeline."
+  },
+  {
+    "w": "Referral",
+    "cat": "Agency & Clients",
+    "phonetic": "/rɪˈfɜːrəl/",
+    "ar": "إحالة من عميل",
+    "def": "A new client sent by an existing happy customer.",
+    "ex": "Referrals close faster than cold leads."
+  },
+  {
+    "w": "Partnership",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈpɑːtnəʃɪp/",
+    "ar": "شراكة",
+    "def": "Working with another business for mutual benefit.",
+    "ex": "A partnership with a design studio expands offers."
+  },
+  {
+    "w": "Negotiation",
+    "cat": "Agency & Clients",
+    "phonetic": "/nɪˌɡəʊʃiˈeɪʃn/",
+    "ar": "التفاوض",
+    "def": "Discussing price and terms to reach agreement.",
+    "ex": "Negotiation starts after value is clear."
+  },
+  {
+    "w": "Pricing",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈpraɪsɪŋ/",
+    "ar": "التسعير",
+    "def": "How you set and present your prices.",
+    "ex": "Pricing by value beats pricing by hours."
+  },
+  {
+    "w": "Package",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈpækɪdʒ/",
+    "ar": "باقة خدمات",
+    "def": "A bundled set of services at one price.",
+    "ex": "The growth package includes ads and reporting."
+  },
+  {
+    "w": "Premium",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈpriːmiəm/",
+    "ar": "فاخر / أعلى قيمة",
+    "def": "Higher quality and higher price than standard.",
+    "ex": "Premium positioning attracts better clients."
+  },
+  {
+    "w": "Free Trial",
+    "cat": "Agency & Clients",
+    "phonetic": "/friː ˈtraɪəl/",
+    "ar": "تجربة مجانية",
+    "def": "A limited free period to prove value.",
+    "ex": "The free trial converted 30% to paid."
+  },
+  {
+    "w": "Audit",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈɔːdɪt/",
+    "ar": "تدقيق ومراجعة",
+    "def": "A structured review of an ad account or funnel.",
+    "ex": "Offer a free audit to open doors."
+  },
+  {
+    "w": "Consultation",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˌkɒnsəlˈteɪʃn/",
+    "ar": "استشارة",
+    "def": "A focused advice session with an expert.",
+    "ex": "Book a consultation before buying ads."
+  },
+  {
+    "w": "Strategy Call",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈstrætədʒi kɔːl/",
+    "ar": "مكالمة استراتيجية",
+    "def": "A call to diagnose problems and plan next steps.",
+    "ex": "The strategy call ends with a clear plan."
+  },
+  {
+    "w": "Prospect",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈprɒspekt/",
+    "ar": "عميل محتمل مستهدف",
+    "def": "A potential customer who fits your target profile.",
+    "ex": "I built a list of 50 qualified prospects."
+  },
+  {
+    "w": "Discovery Call",
+    "cat": "Agency & Clients",
+    "phonetic": "/dɪˈskʌvəri kɔːl/",
+    "ar": "مكالمة استكشافية",
+    "def": "A first call to understand the client's goals and problems.",
+    "ex": "Let's book a 20-minute discovery call."
+  },
+  {
+    "w": "Pain Point",
+    "cat": "Agency & Clients",
+    "phonetic": "/peɪn pɔɪnt/",
+    "ar": "نقطة الألم",
+    "def": "The main problem your customer wants solved.",
+    "ex": "Their main pain point is low-quality leads."
+  },
+  {
+    "w": "Proposal",
+    "cat": "Agency & Clients",
+    "phonetic": "/prəˈpəʊzl/",
+    "ar": "عرض فني ومالي",
+    "def": "A document presenting your solution, scope and price.",
+    "ex": "I will send the proposal by tomorrow."
+  },
+  {
+    "w": "Scope of Work",
+    "cat": "Agency & Clients",
+    "phonetic": "/skəʊp ɒv wɜːk/",
+    "ar": "نطاق العمل",
+    "def": "Exactly what is included and excluded in a project.",
+    "ex": "The scope of work covers two campaigns monthly."
+  },
+  {
+    "w": "Retainer",
+    "cat": "Agency & Clients",
+    "phonetic": "/rɪˈteɪnə/",
+    "ar": "عقد شهري ثابت",
+    "def": "A fixed monthly fee for ongoing services.",
+    "ex": "We work on a monthly retainer."
+  },
+  {
+    "w": "Retention",
+    "cat": "Agency & Clients",
+    "phonetic": "/rɪˈtenʃn/",
+    "ar": "الاحتفاظ بالعملاء",
+    "def": "Keeping existing customers instead of losing them.",
+    "ex": "Retention is cheaper than acquisition."
+  },
+  {
+    "w": "Revenue",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈrevənjuː/",
+    "ar": "الإيرادات",
+    "def": "Total money earned before costs.",
+    "ex": "Revenue grew 30% this quarter."
+  },
+  {
+    "w": "Profit Margin",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈprɒfɪt ˈmɑːdʒɪn/",
+    "ar": "هامش الربح",
+    "def": "Profit as a percentage of revenue.",
+    "ex": "Our profit margin target is 40%."
+  },
+  {
+    "w": "Recurring Revenue",
+    "cat": "Agency & Clients",
+    "phonetic": "/rɪˈkɜːrɪŋ ˈrevənjuː/",
+    "ar": "إيرادات متكررة",
+    "def": "Predictable income that repeats every month.",
+    "ex": "Retainers create recurring revenue."
+  },
+  {
+    "w": "Forecast",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈfɔːkɑːst/",
+    "ar": "توقع مستقبلي",
+    "def": "A prediction based on data and trends.",
+    "ex": "The forecast shows 500 leads next month."
+  },
+  {
+    "w": "Outsourcing",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈaʊtsɔːsɪŋ/",
+    "ar": "الاستعانة بمصادر خارجية",
+    "def": "Hiring outside help for tasks instead of staff.",
+    "ex": "We outsource design when workload grows."
+  },
+  {
+    "w": "Follow-Up",
+    "cat": "Agency & Clients",
+    "phonetic": "/ˈfɒləʊ ʌp/",
+    "ar": "المتابعة",
+    "def": "Contacting again after the first message or meeting.",
+    "ex": "Most deals close on the follow-up."
+  },
+  {
+    "w": "Data Sync",
+    "cat": "AI Automation",
+    "phonetic": "/ˈdeɪtə sɪŋk/",
+    "ar": "مزامنة البيانات",
+    "def": "Automatically keeping data updated across tools.",
+    "ex": "Data sync removes manual copying."
   }
 ];
 
 /* ---------------------------------------------------------------
-   DAILY VOCABULARY ENGINE & DETERMINISTIC ROTATION (15 WORDS/DAY)
+   DAILY VOCABULARY ENGINE & DETERMINISTIC ROTATION (5 NEW WORDS/DAY)
    Cairo-anchored deterministic selection with full history tracking:
    seenVocabulary, learnedVocabulary, masteredVocabulary, dailyVocabulary.
-   Same day + refresh = exact same 15 words. Next Cairo day = 15 new words.
+   Same day + refresh = exact same 5 words. Next Cairo day = 5 NEW words.
+   Seen words NEVER return as new — they move to the review collection below
+   (spaced repetition in compass.js). Old + new marketing/agency/AI pool merged.
    --------------------------------------------------------------- */
-const VOCAB_PER_DAY = 15;
+const VOCAB_PER_DAY = 5;
 
 function getCairoTodayKey(){
   if(typeof SystemClock !== 'undefined') return SystemClock.dayKey();
@@ -1514,12 +2244,14 @@ function generateDailyVocabulary(dateStr, forceNew){
   if(!S.vocabularyHistory) S.vocabularyHistory = {};
 
   // Return cached 15 words for today if already generated (prevents reshuffle on Refresh)
-  if(!forceNew && S.dailyVocabulary && S.dailyVocabulary.date === targetDate && Array.isArray(S.dailyVocabulary.words) && S.dailyVocabulary.words.length >= VOCAB_PER_DAY){
+  if(!forceNew && S.dailyVocabulary && S.dailyVocabulary.date === targetDate && Array.isArray(S.dailyVocabulary.words) && S.dailyVocabulary.words.length >= 1){
     const mapped = S.dailyVocabulary.words
       .map(term => VOCAB.find(v => v.w === term))
       .filter(Boolean);
-    if(mapped.length >= VOCAB_PER_DAY){
-      return mapped;
+    if(mapped.length >= 1){
+      // Transition: older sets held 15 — show 5 as today's new words;
+      // the rest stay seen and live in the review collection below.
+      return mapped.slice(0, VOCAB_PER_DAY);
     }
   }
 
@@ -1532,6 +2264,10 @@ function generateDailyVocabulary(dateStr, forceNew){
   );
 
   const seenSet = new Set(S.seenVocabulary);
+  // Every word ever shown/learned/mastered counts as seen — never new again.
+  Object.values(S.vocabularyHistory || {}).forEach(h => (h.shown || []).forEach(w => seenSet.add(vocabKey(w))));
+  Object.keys(S.learnedVocabulary || {}).forEach(k => seenSet.add(k));
+  Object.keys(S.masteredVocabulary || {}).forEach(k => seenSet.add(k));
   const seed = hashDateSeed(targetDate);
 
   // Deterministically order pool via date seed
@@ -1543,25 +2279,18 @@ function generateDailyVocabulary(dateStr, forceNew){
   // Prefer unseen words (and not shown yesterday)
   let candidates = indexed.filter(v => !seenSet.has(vocabKey(v.w)) && !yesterdaySet.has(v.w));
 
-  // If fewer than 15 unseen words remain, reset cycle smoothly excluding yesterday's words
-  if(candidates.length < VOCAB_PER_DAY){
-    const extras = indexed.filter(v => !candidates.includes(v) && !yesterdaySet.has(v.w));
-    candidates = candidates.concat(extras);
-    if(seenSet.size >= VOCAB.length - VOCAB_PER_DAY){
-      // Fresh rotation cycle once nearly full pool covered
-      S.seenVocabulary = [];
-    }
-  }
+  // NO cycle reset: seen words never come back as new. If the unseen pool
+  // runs dry, today simply has fewer new words and review takes over.
 
   // Pick 15 balanced across categories where possible
   const selected = [];
   const usedWords = new Set();
-  const categories = ['Performance Marketing', 'Executive English', 'Tech & AI', 'Advanced Idioms'];
+  const categories = ['Performance Marketing', 'Agency & Clients', 'AI Automation', 'Content & Brand', 'Executive English', 'Tech & AI', 'Advanced Idioms'];
 
-  // Pick at least 3 from each category first (12), then 3 more = 15
+  // One from each priority category first, then fill to 5
   categories.forEach(cat => {
     const catPool = candidates.filter(v => v.cat === cat && !usedWords.has(v.w));
-    for(let i = 0; i < Math.min(3, catPool.length) && selected.length < VOCAB_PER_DAY; i++){
+    for(let i = 0; i < Math.min(1, catPool.length) && selected.length < VOCAB_PER_DAY; i++){
       selected.push(catPool[i]);
       usedWords.add(catPool[i].w);
     }
@@ -1598,13 +2327,17 @@ function todaysVocab(dateStr){
 
   // Include extra grinded words for today deterministically
   const used = new Set(list.map(x => x.w));
+  const seenKeys = new Set(S.seenVocabulary || []);
   const extras = [];
   const seed = hashDateSeed((dateStr || getCairoTodayKey()) + '_extra');
   for(let i = 0; i < VOCAB.length && extras.length < extra; i++){
     const cand = VOCAB[(seed + i) % VOCAB.length];
-    if(!used.has(cand.w)){
+    // Extra words are also brand-new only — seen words stay in review.
+    if(!used.has(cand.w) && !seenKeys.has(vocabKey(cand.w))){
       extras.push(cand);
       used.add(cand.w);
+      if(!S.seenVocabulary) S.seenVocabulary = [];
+      if(!S.seenVocabulary.includes(vocabKey(cand.w))) S.seenVocabulary.push(vocabKey(cand.w));
     }
   }
   return list.concat(extras);

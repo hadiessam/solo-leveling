@@ -4,7 +4,7 @@
    Bump CACHE when you change any file, otherwise the phone serves the old one.
    ===================================================================== */
 
-const CACHE   = 'solo-leveling-v59-compass';
+const CACHE   = 'solo-leveling-v60-reward-shop';
 
 /* code + markup — these MUST always be fresh */
 const CORE = [

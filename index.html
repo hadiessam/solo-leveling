@@ -322,7 +322,7 @@
     <button type="button" class="portal-btn" data-portal="knowledge" onclick="switchPortal('knowledge', 'vocab')">
       <span class="p-icon">✦</span>
       <span class="p-name">KNOWLEDGE</span>
-      <span class="p-desc">Vocab (15/day) &amp; Skills</span>
+      <span class="p-desc">Vocab (5/day + Review) &amp; Skills</span>
     </button>
     <button type="button" class="portal-btn" data-portal="resources" onclick="switchPortal('resources', 'expenses')">
       <span class="p-icon">⬣</span>
@@ -675,8 +675,8 @@
   <!-- ============ VOCABULARY ============ -->
   <div class="page" id="vocab">
     <div class="panel">
-      <div class="st"><h2>Today's Vocabulary</h2><span class="tag" id="vocabTag">0 / 15 LEARNED</span></div>
-      <div class="hint">Fifteen new words a day for media buying, performance marketing, analytics, and client communication. Rotates automatically at Cairo midnight (00:00 AM).</div>
+      <div class="st"><h2>Today's Vocabulary</h2><span class="tag" id="vocabTag">0 / 5 LEARNED</span></div>
+      <div class="hint">Five NEW words a day from the merged pool (marketing, agency, AI automation, content, executive English). Words you have seen never return as new — they move to the Review Collection below for spaced repetition. Rotates at Cairo midnight.</div>
       <div id="vocabToday"></div>
       <button class="btn" style="margin-top:14px" onclick="learnAllVocab()">Mark All Learned Today</button>
     </div>
@@ -684,16 +684,21 @@
       <div class="st"><h2>Progress</h2><span class="tag" id="vocabTotalTag">0 WORDS</span></div>
       <div class="grid">
         <div class="stat"><div class="h"><span class="n">Words Mastered</span><span class="lv" id="vTotal">0</span></div><div class="sb">Mastered across all days</div></div>
-        <div class="stat"><div class="h"><span class="n">Today</span><span class="lv" id="vToday">0 / 15</span></div><div class="sb">Rotates at midnight Cairo</div></div>
+        <div class="stat"><div class="h"><span class="n">Today</span><span class="lv" id="vToday">0 / 5</span></div><div class="sb">Rotates at midnight Cairo</div></div>
         <div class="stat"><div class="h"><span class="n">Days Practiced</span><span class="lv" id="vDays">0</span></div><div class="sb">Daily sets recorded in history</div></div>
         <div class="stat"><div class="h"><span class="n">Vocabulary Pool</span><span class="lv" id="vPool">—</span></div><div class="sb">Total words available in the system</div></div>
       </div>
     </div>
     <div class="panel">
       <div class="st"><h2>Word Bank</h2><span class="tag" id="bankTag">ALL</span></div>
-      <div class="hint">Every word in the system, grouped by category. Unseen words are prioritized in each day's 15-word rotation.</div>
+      <div class="hint">Every word in the system, grouped by category. Only unseen words enter each day's 5 new words; seen words live in the Review Collection above.</div>
       <div id="vocabBank"></div>
     </div>
+  </div>
+
+  <!-- ============ REWARD SHOP ============ -->
+  <div class="page" id="shop">
+    <div class="panel" id="cmpShop"></div>
   </div>
 
   <!-- ============ SHADOW ARMY, VISION & RELICS ============ -->
